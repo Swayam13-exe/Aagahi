@@ -61,3 +61,47 @@ Over 1,300 winter mornings, ERA5's minimum never fell to 6 °C in any of the six
 The record is long enough to forecast temperature, but not to test a Danger warning with a frost threshold at these points. Some nearby places do get frost (Naliya in Kutch: 26 mornings at or below 4 °C; Churu in Rajasthan: 173).
 
 **Not yet decided.** No modelling has started.
+
+## 2026-12-17: Scope changed to places that get cold (option 1, modified)
+
+**What we found.** The six original points had no frost in nine winters. ERA5 never fell to 6 °C at any of them, and thermometers at Deesa, Bhuj and Rajkot never reached 4 °C. ERA5 also reads warmer than those stations on their coldest nights, by 0.7 to 1.9 °C, so it would hide some of the cold that does happen. A frost warning could not have been learned or tested there. Numbers: [data_coverage.md](data_coverage.md).
+
+**Decision.** A cold and frost-night warning for mustard and cumin farmers in western Rajasthan and north Gujarat.
+
+- Deployed: Churu, Bikaner, Jaisalmer, Jodhpur, Barmer (Rajasthan) and Deesa (Gujarat).
+- Training only: Naliya and Bhuj.
+- Dropped: Patan, Mehsana, Surendranagar and Rajkot.
+- Target: the thermometer's dawn minimum, not ERA5.
+- Season: November to February. No station had a morning of 6 °C or lower in March.
+- The forecast table is now keyed by location and date, since not every location is a district.
+
+## 2026-12-17: The target is the 08:30 IST minimum report, not the daily summary's MIN
+
+We meant to use the MIN column of NOAA's daily summary (GSOD). Its day is counted in UTC, and where no minimum was reported NOAA rebuilds it from readings over that day, which can pick up the following night. At Churu on 6 January 2019 it gives 7.4 °C, read at 02:30 IST on the 7th, while the morning minimum reported for the 6th was 9.0 °C. It disagrees with the morning report by more than 1 °C on up to 6.8% of mornings.
+
+So the target is the minimum-temperature group in the 03:00 UTC (08:30 IST) report, from NOAA's hourly files, which the daily summary is built from. It covers the 12 or 24 hours before the report, so it includes that date's dawn. Where there is no such report, the morning is left missing. NOAA's own documentation could not be opened (its server timed out), so this rests on comparing the two files.
+
+Quality checks drop values NOAA marks suspect, values outside -10 to 35 °C, and "minimums" warmer than the air at the time of the report. None of those occurred. Unusual jumps are flagged and kept.
+
+NOAA's files stop on 24 August 2025, so there is no station target for 2025-26.
+
+## 2026-12-17: Tiers are assumptions
+
+Watch at 6 °C, Danger at 4 °C, Severe at 2 °C or lower, for both crops. No crop-specific damage temperature for cumin or Indian mustard could be cited. See [SOURCES.md](SOURCES.md). Thermometer readings are air temperature above the ground; ground frost can occur at higher readings.
+
+## 2026-12-17: Recent temperature comes from ERA5, never from the station
+
+The station archive is months behind, so it will not exist when we forecast for real. The station reading is only ever the target.
+
+## 2026-12-17: Evaluation is fixed before modelling
+
+- Leave one winter out, over nine winters.
+- Leave one station out: Churu, Bikaner, Jaisalmer, Jodhpur and Naliya in turn.
+- Both at once. Stations share cold waves, so leaving out only the station flatters the model.
+- Every result with and without Churu and Bikaner, at all three tiers, per station.
+- Cold spells (consecutive cold mornings) and regional episodes are counted, not only mornings.
+- Settings are chosen with folds taken from the training data only.
+
+This replaces the earlier proposal to train on 2016-17 to 2022-23 and test on 2025-26.
+
+**What the data already says about its limits.** Churu has most of the cold: 171 of 222 Danger mornings. Without Churu and Bikaner there are only 2 regional Severe episodes, too few to judge that tier. Barmer and Deesa have no Danger mornings at all, so Danger warnings there cannot be checked. Bikaner has large gaps before 2022-23.

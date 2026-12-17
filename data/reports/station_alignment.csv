@@ -1,0 +1,9 @@
+station,mornings,gsod_rebuilt_pct,same_pct,differ_over_1c_pct,gsod_minus_report_c
+churu,1066,10.7,90.1,5.4,-0.14
+bikaner,445,3.4,96.4,2.2,-0.06
+jaisalmer,1065,3.0,97.2,1.8,-0.04
+jodhpur,1070,9.1,91.5,3.3,-0.11
+barmer,1064,2.0,98.2,0.8,-0.02
+deesa,784,2.2,97.8,1.1,-0.03
+naliya,1066,7.0,93.2,3.4,-0.11
+bhuj,1067,12.1,88.0,6.8,-0.18

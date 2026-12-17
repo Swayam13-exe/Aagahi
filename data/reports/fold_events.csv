@@ -1,0 +1,15 @@
+test fold,test mornings,watch mornings,watch spells,danger mornings,danger spells,severe mornings,severe spells
+station=churu,1066,345,93,171,58,82,35
+station=bikaner,498,56,28,19,10,5,3
+station=jaisalmer,1065,46,26,7,2,0,0
+station=jodhpur,1070,19,12,0,0,0,0
+station=naliya,1066,100,48,25,17,3,2
+winter=2016-17,849,27,13,7,3,6,3
+winter=2017-18,852,51,15,25,9,10,5
+winter=2018-19,858,63,21,28,7,15,7
+winter=2019-20,751,67,27,26,13,7,3
+winter=2020-21,709,78,28,34,13,13,6
+winter=2021-22,877,74,26,22,12,4,1
+winter=2022-23,958,116,33,55,18,30,11
+winter=2023-24,947,46,21,11,8,1,1
+winter=2024-25,919,48,27,14,4,4,3

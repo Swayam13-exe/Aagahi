@@ -2,7 +2,7 @@
 
 # Aagahi
 
-**A nightly frost early-warning for jeera (cumin) farmers in Gujarat**
+**A nightly cold and frost warning for mustard and jeera (cumin) farmers in western Rajasthan and north Gujarat**
 
 Team Cold Start · WeMakeDevs × AWS Builder Center Winter Hacks 2026
 
@@ -15,10 +15,20 @@ Team Cold Start · WeMakeDevs × AWS Builder Center Winter Hacks 2026
 
 ## What we are building
 
-For 6 districts in Gujarat, Aagahi will forecast the next night's minimum temperature with calibrated uncertainty, turn it into **Safe**, **Watch** or **Danger**, and give a plain-language advisory in English, Gujarati and Hindi, with Hindi audio.
+For Churu, Bikaner, Jaisalmer, Jodhpur, Barmer and Deesa, Aagahi will forecast the next morning's minimum temperature with calibrated uncertainty, turn it into a risk tier, and give a crop-specific advisory in plain English, Gujarati and Hindi, with Hindi audio.
+
+| Tier | Forecast minimum air temperature |
+| --- | --- |
+| Safe | above 6 °C |
+| Watch | 6 °C or lower |
+| Danger | 4 °C or lower |
+| Severe | 2 °C or lower |
+
+The tiers are [assumptions](docs/SOURCES.md), not validated damage thresholds. Ground frost can occur while a thermometer still reads above zero.
 
 **Status:** the data layer is built. There is no model, no forecast skill result and no deployment yet.
-See the [data coverage report](docs/data_coverage.md) for what the data can and cannot support.
+See the [station data report](docs/station_data.md) for what the data can and cannot support, and the
+earlier [feasibility study](docs/data_coverage.md) for why the scope changed.
 
 ## Layout
 
@@ -46,19 +56,22 @@ pip install -e .
 ## Data pipeline
 
 ```powershell
-python scripts/download_data.py      # cached in data/raw; over an hour on an empty cache (rate limits)
+python scripts/download_data.py      # NOAA station files, then ERA5 and forecasts; cached in data/raw
 python scripts/build_features.py     # writes data/processed/features.parquet
+python scripts/describe_stations.py  # writes docs/station_data.md
 python scripts/verify_lead_time.py   # checks no forecast value comes from after issue time
-python scripts/target_check.py       # ERA5 against weather stations
-python scripts/coverage_report.py    # writes docs/data_coverage.md (run target_check.py first)
 pytest
+
+# The earlier six-district feasibility study (large download)
+python scripts/download_data.py --feasibility
+python scripts/target_check.py; python scripts/coverage_report.py
 ```
 
 ## Data attribution
 
 - Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Contains modified Copernicus Climate Change Service information 2026 (ERA5 and ERA5-Land). Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains.
-- Station observations from [NOAA NCEI Global Summary of the Day](https://www.ncei.noaa.gov/data/global-summary-of-the-day/).
+- Station observations from NOAA NCEI: [Integrated Surface Database](https://registry.opendata.aws/noaa-isd/) and [Global Summary of the Day](https://registry.opendata.aws/noaa-gsod/), read from the AWS Open Data buckets.
 
 ## License
 
