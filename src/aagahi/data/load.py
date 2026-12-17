@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-from aagahi.config import RAW_DIR
+from aagahi.config import PRIMARY_MODEL, RAW_DIR
 from aagahi.data.openmeteo import read_cache
 
 
@@ -38,3 +38,11 @@ def grid_point(model: str, district: str) -> tuple:
     """Coordinates of the grid cell the API answered with."""
     payload = read_cache(_files(RAW_DIR / "previous_runs" / model / district)[-1])
     return payload["latitude"], payload["longitude"]
+
+
+def load_station_forecast(station: str) -> pd.DataFrame:
+    return _concat(RAW_DIR / "station_runs" / PRIMARY_MODEL / station, "hourly")
+
+
+def load_station_era5(station: str) -> pd.Series:
+    return _concat(RAW_DIR / "station_era5" / station, "daily")["temperature_2m_min"].rename("era5_tmin_c")

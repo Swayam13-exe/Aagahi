@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Aagahi - nightly frost early-warning for jeera farmers
+Description: Aagahi - nightly cold and frost warning for mustard and jeera farmers
 
 Globals:
   Function:
@@ -15,12 +15,12 @@ Resources:
     Properties:
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
-        - AttributeName: district
+        - AttributeName: location
           AttributeType: S
         - AttributeName: forecast_date
           AttributeType: S
       KeySchema:
-        - AttributeName: district
+        - AttributeName: location
           KeyType: HASH
         - AttributeName: forecast_date
           KeyType: RANGE

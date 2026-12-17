@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aagahi"
 version = "0.1.0"
-description = "Nightly frost early-warning for jeera farmers in Gujarat"
+description = "Nightly cold and frost warning for mustard and jeera farmers in Rajasthan and north Gujarat"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"

@@ -9,7 +9,9 @@ import requests
 from aagahi.config import RAW_DIR
 
 # Free tier is 600/minute, 5,000/hour, 10,000/day. We stop a little short of each.
-LIMITS = {60: 500, 3600: 4500, 86400: 9500}
+LIMITS = {60: 500, 3600: 4500}  # rolling windows, in seconds
+DAILY_LIMIT = 9500  # resets at 00:00 UTC
+DAY = 86400
 CALL_LOG = RAW_DIR / "_call_log.json"
 
 
@@ -21,7 +23,7 @@ def call_weight(n_variables: int, n_days: int) -> float:
 def _read_log() -> list:
     if not CALL_LOG.exists():
         return []
-    cutoff = time.time() - max(LIMITS)
+    cutoff = time.time() - DAY
     return [entry for entry in json.loads(CALL_LOG.read_text()) if entry[0] > cutoff]
 
 
@@ -29,6 +31,9 @@ def _wait_for_room(weight: float) -> None:
     """Sleep until a request of this weight fits in every window, then record it."""
     while True:
         log, now, delay = _read_log(), time.time(), 0.0
+        midnight = now - now % DAY  # Unix time counts from a UTC midnight
+        if sum(used for stamp, used in log if stamp >= midnight) + weight > DAILY_LIMIT:
+            raise RuntimeError(f"Daily Open-Meteo limit reached; resets in {(midnight + DAY - now) / 3600:.1f} h")
         for window, cap in LIMITS.items():
             inside = sorted(e for e in log if e[0] > now - window)
             excess = sum(w for _, w in inside) + weight - cap
@@ -39,8 +44,6 @@ def _wait_for_room(weight: float) -> None:
                 delay = max(delay, stamp + window - now)
         if delay <= 0:
             break
-        if delay > 3700:
-            raise RuntimeError(f"Daily Open-Meteo limit reached; retry in {delay / 3600:.1f} h")
         print(f"rate limit: waiting {delay:.0f} s", flush=True)
         time.sleep(delay + 1)
     CALL_LOG.parent.mkdir(parents=True, exist_ok=True)

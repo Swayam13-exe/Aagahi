@@ -50,8 +50,14 @@ def forecast_feature_names() -> list:
     ]
 
 
-def build_features(forecast: pd.DataFrame, tmin: pd.Series, target_dates: pd.DatetimeIndex) -> pd.DataFrame:
-    """Build rows for `target_dates`. Missing inputs stay NaN so they can be counted."""
+def build_features(forecast: pd.DataFrame, tmin: pd.Series, target_dates: pd.DatetimeIndex,
+                   observed: pd.Series = None) -> pd.DataFrame:
+    """Build rows for `target_dates`. Missing inputs stay NaN so they can be counted.
+
+    `tmin` is the target. `observed` is the past-temperature series that will also be available
+    when forecasting for real; it defaults to `tmin`.
+    """
+    observed = tmin if observed is None else observed
     check_no_lookahead(target_dates)
     columns = {"tmin_c": tmin.reindex(target_dates).to_numpy()}
     for label, hour in FEATURE_HOURS.items():
@@ -63,7 +69,7 @@ def build_features(forecast: pd.DataFrame, tmin: pd.Series, target_dates: pd.Dat
 
     calendar = pd.date_range(target_dates.min() - pd.Timedelta(days=30), target_dates.max())
     recent = (
-        tmin.reindex(calendar)
+        observed.reindex(calendar)
         .rolling(OBS_WINDOW_DAYS, min_periods=OBS_WINDOW_DAYS - 2)
         .mean()
         .shift(OBS_LAG_DAYS)

@@ -1,1 +1,1 @@
-"""Aagahi: nightly frost early-warning for jeera farmers in Gujarat."""
+"""Aagahi: nightly cold and frost warning for mustard and jeera farmers."""

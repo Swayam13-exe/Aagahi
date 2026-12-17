@@ -1,5 +1,6 @@
 """Shared settings for the data layer."""
 
+from dataclasses import dataclass
 from datetime import timedelta
 from pathlib import Path
 
@@ -65,6 +66,41 @@ OBS_LAG_DAYS = 7
 OBS_WINDOW_DAYS = 7
 
 WINTER_MONTHS = (11, 12, 1, 2)
+
+
+# --- Stations: the current scope (see docs/DECISIONS.md). DISTRICTS above is the earlier study. ---
+
+
+@dataclass(frozen=True)
+class Station:
+    noaa_id: str
+    latitude: float
+    longitude: float
+    elevation_m: float
+    deployed: bool  # False: used for training only
+    crops: tuple  # crops the advisory covers there; sources in docs/SOURCES.md
+
+
+STATIONS = {
+    "churu": Station("42170099999", 28.250, 74.917, 291, True, ("mustard",)),
+    "bikaner": Station("42165099999", 28.000, 73.300, 224, True, ("mustard", "jeera")),
+    "jaisalmer": Station("42328099999", 26.900, 70.917, 231, True, ("mustard", "jeera")),
+    "jodhpur": Station("42339099999", 26.251, 73.049, 219, True, ("mustard", "jeera")),
+    "barmer": Station("42435099999", 25.750, 71.383, 194, True, ("mustard", "jeera")),
+    "deesa": Station("42539099999", 24.200, 72.200, 136, True, ("mustard", "jeera")),
+    "naliya": Station("42631099999", 23.250, 68.850, 21, False, ()),
+    "bhuj": Station("42634099999", 23.288, 69.670, 82, False, ()),
+}
+STATION_YEARS = range(2016, 2026)  # NOAA daily files stop on 2025-08-24
+STATION_WINTERS = range(2016, 2025)  # first year of each winter: 2016-17 to 2024-25
+
+# Forecast minimum air temperature (C, at screen height) at or below which a tier applies.
+# These are assumptions informed by docs/SOURCES.md, not validated damage thresholds.
+TIERS = {"watch": 6.0, "danger": 4.0, "severe": 2.0}
+
+# Evaluation design, fixed before any model exists.
+HELD_OUT_STATIONS = ("churu", "bikaner", "jaisalmer", "jodhpur", "naliya")
+SENSITIVITY_EXCLUDE = ("churu", "bikaner")
 
 
 def districts_for(model: str) -> list:

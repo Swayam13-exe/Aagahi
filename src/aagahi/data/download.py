@@ -4,8 +4,8 @@ from datetime import date, timedelta
 
 from tqdm import tqdm
 
-from aagahi.config import (DISTRICTS, ERA5_START, LEADS, MODELS, RAW_DIR, VARIABLES,
-                           districts_for)
+from aagahi.config import (DISTRICTS, ERA5_START, LEADS, MODELS, PRIMARY_MODEL, RAW_DIR,
+                           STATION_WINTERS, STATIONS, VARIABLES, districts_for)
 from aagahi.data.openmeteo import call_weight, fetch
 
 ERA5_URL = "https://archive-api.open-meteo.com/v1/archive"
@@ -61,4 +61,34 @@ def download_all(end: date = None) -> None:
     pending = sum(weight for _, _, path, weight in jobs if not path.exists())
     print(f"{len(jobs)} files up to {end}; about {pending:.0f} weighted API calls still to make")
     for url, params, path, weight in tqdm(jobs, desc="download"):
+        fetch(url, params, path, weight)
+
+
+def station_requests():
+    """Winter-only requests at station points: ERA5 (offset and past observations) and forecasts."""
+    columns = forecast_columns()
+    for key, station in STATIONS.items():
+        for year in STATION_WINTERS:
+            last = date(year + 1, 3, 1) - timedelta(days=1)
+            point = {"latitude": station.latitude, "longitude": station.longitude,
+                     "end_date": last.isoformat()}
+
+            first = date(year, 10, 15)  # early enough for the lagged-observation window
+            params = {**point, "start_date": first.isoformat(), "daily": "temperature_2m_min",
+                      "timezone": "Asia/Kolkata", "models": "era5"}
+            path = RAW_DIR / "station_era5" / key / f"{first}_{last}.json.gz"
+            yield ERA5_URL, params, path, call_weight(1, (last - first).days + 1)
+
+            first = date(year, 10, 31)  # the evening before 1 November
+            params = {**point, "start_date": first.isoformat(), "hourly": ",".join(columns),
+                      "timezone": "GMT", "models": PRIMARY_MODEL}
+            path = RAW_DIR / "station_runs" / PRIMARY_MODEL / key / f"{first}_{last}.json.gz"
+            yield PREVIOUS_RUNS_URL, params, path, call_weight(len(columns), (last - first).days + 1)
+
+
+def download_stations() -> None:
+    jobs = list(station_requests())
+    pending = sum(weight for _, _, path, weight in jobs if not path.exists())
+    print(f"{len(jobs)} files; about {pending:.0f} weighted API calls still to make")
+    for url, params, path, weight in tqdm(jobs, desc="stations"):
         fetch(url, params, path, weight)
