@@ -1,0 +1,13 @@
+model,lead,mornings,bias_c,mae_c,mae_after_bias_c
+ecmwf_ifs025,1,261,0.69,1.11,0.88
+icon_seamless,1,261,0.79,1.22,0.91
+gem_seamless,1,261,-1.22,1.55,1.03
+cma_grapes_global,1,261,3.56,3.58,1.07
+jma_gsm,1,261,1.29,1.83,1.13
+gfs_global,1,261,3.1,3.15,1.22
+ecmwf_ifs025,2,261,0.65,1.14,0.94
+icon_seamless,2,261,0.77,1.28,1.01
+cma_grapes_global,2,261,3.45,3.47,1.08
+gem_seamless,2,261,-1.32,1.67,1.11
+jma_gsm,2,261,1.47,1.96,1.2
+gfs_global,2,261,3.26,3.34,1.29
