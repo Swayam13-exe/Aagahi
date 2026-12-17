@@ -1,0 +1,35 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+
+# Data (small artifacts elsewhere under data/ may be committed)
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Local notes
+CLAUDE.md
+study-notes/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# AWS SAM
+.aws-sam/
+
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
