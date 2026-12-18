@@ -29,8 +29,8 @@
  "body": {
   "safe": "No warning level reached a 30% chance. This does not mean frost is impossible.",
   "watch": "Keep watching tomorrow evening's forecast and check your fields at dawn.",
-  "frost_possible": "Frost can form on calm, clear nights. Check your fields at dawn. Light irrigation in the evening is commonly advised before a frost night; ask your local agriculture office whether it suits your crop and its stage.",
-  "frost_likely": "Frost is likely on calm, clear nights. Check your fields at dawn and look for damage. Light irrigation in the evening is commonly advised before a frost night; ask your local agriculture office what suits your crop and its stage."
+  "frost_possible": "Frost can form on calm, clear nights. Check your fields at dawn.",
+  "frost_likely": "Frost is likely on calm, clear nights. Check your fields at dawn and look for damage."
  },
  "caveat": "This is the forecast air temperature in a weather shelter. Ground frost can occur even when this reading is higher, and on calm nights ground level can be 1 to 6 °C colder than the thermometer.",
  "label_names": {

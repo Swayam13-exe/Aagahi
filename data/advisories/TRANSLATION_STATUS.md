@@ -7,8 +7,6 @@ reads these languages has proofread them yet. Please proofread every string befo
 see them, especially:
 
 - the frost words: पाला (Hindi) and હિમ (પાલો) (Gujarati);
-- the sentence on light irrigation in the evening, which is generic and not from a crop-specific
-  source (no such source was found, see docs/SOURCES.md): an agronomist should confirm or remove it;
 - the evidence sentences ("tested" means enough cases to judge, not that the warning works).
 
 Placeholders in braces, such as `{median}`, are filled at runtime and must be kept exactly.

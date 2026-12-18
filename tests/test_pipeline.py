@@ -119,3 +119,11 @@ def test_templates_keep_every_placeholder_in_every_language():
     english = dict(walk(templates["en"]))
     for lang in LANGUAGES:
         assert dict(walk(templates[lang])) == english, lang
+
+
+def test_no_template_gives_unsourced_irrigation_advice():
+    """Advice follows docs/SOURCES.md only; it has no source for irrigation."""
+    for lang in LANGUAGES:
+        text = (ROOT / "data" / "advisories" / f"templates_{lang}.json").read_text(encoding="utf-8").lower()
+        for word in ("irrigat", "सिंचाई", "સિંચાઈ"):
+            assert word not in text, (lang, word)
