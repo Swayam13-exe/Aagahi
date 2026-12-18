@@ -1,0 +1,46 @@
+{
+ "_status": "Written by the Aagahi team.",
+ "crops": {
+  "mustard": "mustard",
+  "jeera": "cumin (jeera)"
+ },
+ "join": " and ",
+ "stations": {
+  "churu": "Churu",
+  "bikaner": "Bikaner",
+  "jaisalmer": "Jaisalmer",
+  "jodhpur": "Jodhpur",
+  "barmer": "Barmer",
+  "deesa": "Deesa"
+ },
+ "tier_names": {
+  "safe": "Safe",
+  "watch": "Watch",
+  "frost_possible": "Frost possible",
+  "frost_likely": "Frost likely"
+ },
+ "headline": {
+  "safe": "No cold warning for {crops} at {station} tonight.",
+  "watch": "Watch: a cold night is possible at {station} for {crops}.",
+  "frost_possible": "Frost possible at {station} for {crops}.",
+  "frost_likely": "Frost likely at {station} for {crops}."
+ },
+ "numbers": "Forecast minimum air temperature on the morning of {date}: {median} °C (80% range {low} to {high} °C). Chance of {threshold} °C or lower: {pct}%.",
+ "body": {
+  "safe": "No warning level reached a 30% chance. This does not mean frost is impossible.",
+  "watch": "Keep watching tomorrow evening's forecast and check your fields at dawn.",
+  "frost_possible": "Frost can form on calm, clear nights. Check your fields at dawn. Light irrigation in the evening is commonly advised before a frost night; ask your local agriculture office whether it suits your crop and its stage.",
+  "frost_likely": "Frost is likely on calm, clear nights. Check your fields at dawn and look for damage. Light irrigation in the evening is commonly advised before a frost night; ask your local agriculture office what suits your crop and its stage."
+ },
+ "caveat": "This is the forecast air temperature in a weather shelter. Ground frost can occur even when this reading is higher, and on calm nights ground level can be 1 to 6 °C colder than the thermometer.",
+ "label_names": {
+  "tested": "tested",
+  "thin": "thinly tested",
+  "untested": "untested"
+ },
+ "evidence": {
+  "tested": "How well this warning has been tested here: {label}. In past tests over {winters} of 9 winters: {spells} cold spells, {caught} caught, {false_alarms} false-alarm spells. 'Tested' means enough cases to judge, not that the warning works.",
+  "thin": "How well this warning has been tested here: {label}. Only {spells} cold spells in {winters} of 9 winters, {caught} caught, {false_alarms} false-alarm spells: too few to judge.",
+  "untested": "This warning has never been checked at this location: no cold spell of this level in 9 winters."
+ }
+}
