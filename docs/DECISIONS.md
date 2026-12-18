@@ -198,3 +198,35 @@ It was also about 1.2 °C above the earlier average at Naliya. It was lower than
 **What it means.** If JMA was also warmer than the thermometers that winter, the model would have forecast too warm, and missed cold mornings, at those stations. The comparison cannot say whether that happened. ERA5 is warm-biased against these stations, so this measures JMA's drift relative to ERA5, not its error at the thermometer. We did not look for a cause.
 
 **What to do.** Check the model against station data for 2025-26 as soon as NOAA publishes it, before trusting the evidence labels for the current winter. Meanwhile, compare live forecasts with ERA5 as it arrives.
+
+## 2026-12-18: Winter 2026-27 drift check: inside the earlier range, but Churu and Deesa sit near the top
+
+Same method as the 2025-26 check, run on 1 November to 12 December 2026 (42 mornings; ERA5 publishes about five days late, so 12 December was the latest date available). Because this is a partial winter, each earlier winter is averaged over the same calendar window (1 November to 12 December), not the whole season. JMA's raw minimum minus ERA5, in °C (`scripts/diagnose_2025.py`, `data/reports/jma_drift_2026.csv`). It used about 55 weighted calls, well inside the daily allowance.
+
+| Station | Earlier winters (min to max) | 2026-27 so far | Warmer than this many of 9 earlier winters |
+| --- | --- | --- | --- |
+| Churu | -7.20 to -1.50 | -2.62 | 8 |
+| Deesa | -1.03 to 2.80 | 0.87 | 8 |
+| Jodhpur | -2.73 to 2.13 | -0.56 | 6 |
+| Naliya | -4.10 to 0.59 | -1.44 | 5 |
+| Bikaner | -1.49 to 3.24 | -0.74 | 4 |
+| Barmer | -1.40 to 4.16 | -1.15 | 2 |
+| Bhuj | -2.03 to 1.03 | -1.36 | 2 |
+| Jaisalmer | -0.05 to 3.42 | 0.33 | 1 |
+
+At all eight stations the value is inside the range of the earlier winters, so unlike 2025-26 nothing is outside it. But Churu and Deesa are again close to the warm end (eighth highest of nine). The same two stations were outside the range last winter, so a warm lean in JMA at Churu and Deesa may be persisting. That would make forecasts there too warm and cold mornings more likely to be missed.
+
+**Limits.** This is JMA against ERA5, not against a thermometer. ERA5 itself reads 3 to 5 °C warm at Churu, so it says JMA's drift relative to ERA5, not the error at the station. Six weeks is a short sample. Nothing here is used for training or to adjust the model. The real check is against station readings once NOAA publishes them.
+
+## 2026-12-18: Where warnings are and are not evidenced
+
+The evidence labels (leave one winter out, nine winters) say how many cold spells each warning was tested on. They do not say the warning works. From the labels file and the trigger table in [model_results.md](model_results.md):
+
+- **Churu: strong.** Watch caught 81 of 93 spells, Frost possible 43 of 58, Frost likely 24 of 35, across all nine winters. This is the only place where the model's cold-night warnings are well supported, and Churu is the mustard-only station.
+- **Bikaner: Watch is weak and Frost possible is nearly useless.** Frost possible was tested on 10 spells in 4 winters and caught 1 of 10. Watch caught 14 of 28. Frost likely has only 3 spells (thin), none caught.
+- **Jaisalmer: Watch caught 11 of 26.** Frost possible has 2 spells (thin) and Frost likely none.
+- **Jodhpur: Watch caught 4 of 12.** Frost tiers have never been tested because it never reached 4 °C in nine winters.
+- **Barmer and Deesa:** Watch is thin (3 spells and 1 spell, none caught); frost tiers are untested.
+- **Final test, away from Churu and Bikaner: 0 of 10 Watch spells caught.** That is the most recent evidence for the other four stations, and it is poor, with no false-alarm spells either, so the model simply stayed quiet.
+
+So "tested" only means we had enough cold spells to judge, and in several places the judgement is that the warning mostly misses. The app has to show each station's summary text next to the label. The trigger table (a descriptive result, not a claim) shows that lowering the trigger from 30% to 10% catches more spells at the cost of many more false-alarm spells (all deployed stations, Watch: 141 caught and 106 false-alarm spells at 10%, against 110 and 35 at 30%). Changing the trigger is a product decision; it stays at 30% for now.
