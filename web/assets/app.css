@@ -40,11 +40,14 @@ a { color: var(--ink); }
 
 /* ---------- header ---------- */
 .site { background: var(--sky-top); color: var(--on-sky); transition: background-color .3s; }
-.bar { display: flex; align-items: center; gap: var(--s4); min-height: 64px; }
-.brand { display: flex; align-items: center; gap: var(--s2); color: var(--on-sky); text-decoration: none; margin-right: auto; }
-.brand img { width: 40px; height: 40px; display: block; }
-.word { font-family: var(--display); font-stretch: 95%; font-weight: 700; font-size: 1.6rem; letter-spacing: .01em; line-height: 1; }
-.word-hi { font-weight: 500; font-size: 1.05rem; color: var(--on-sky-soft); margin-left: var(--s1); }
+.bar { display: flex; align-items: center; gap: var(--s4); min-height: 56px; }
+/* The brand links to Tonight: a slim mark in the header; the full lockup sits in the Tonight hero. */
+.brand { display: flex; align-items: center; gap: var(--s2); color: var(--on-sky); text-decoration: none; margin-right: auto;
+  cursor: pointer; border-radius: var(--r-sm); padding: 2px 4px 2px 0; }
+.brand:focus-visible { outline-offset: 4px; }
+.brand img { width: 32px; height: 32px; display: block; }
+.word { font-family: var(--display); font-stretch: 95%; font-weight: 700; font-size: 1.35rem; letter-spacing: .01em; line-height: 1; }
+body[data-route="tonight"] .brand .word { display: none; }
 .topnav { display: none; }
 .seg { display: inline-flex; border: 1px solid rgba(255, 255, 255, .4); border-radius: 999px; padding: 3px; gap: 2px; }
 .seg button { min-width: 44px; height: 36px; padding: 0 var(--s3); border: 0; border-radius: 999px; background: transparent; color: var(--on-sky);
@@ -65,6 +68,10 @@ a { color: var(--ink); }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M30 18v24M19.6 24l20.8 12M19.6 36l20.8-12M27 21l3 3 3-3M27 39l3-3 3 3'/%3E%3Cpath d='M90 74v20M81.3 79l17.4 10M81.3 89l17.4-10'/%3E%3Ccircle cx='70' cy='30' r='1.2'/%3E%3Ccircle cx='20' cy='92' r='1'/%3E%3Ccircle cx='106' cy='42' r='1'/%3E%3C/g%3E%3C/svg%3E"); }
 .hero .horizon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 110px; display: block; pointer-events: none; }
 .hero > .wrap { position: relative; z-index: 1; }
+.lockup { margin-bottom: var(--s4); }
+.lockup-word { font-family: var(--display); font-stretch: 95%; font-weight: 700; font-size: 1.9rem; line-height: 1.1; letter-spacing: .01em; color: var(--on-sky); }
+.lockup-word [lang="hi"] { font-weight: 500; font-size: .6em; color: var(--on-sky-soft); margin-left: var(--s1); letter-spacing: 0; }
+.lockup-tag { font-size: .8rem; color: var(--on-sky-soft); margin-top: 2px; }
 .eyebrow { font-size: .92rem; font-weight: 600; color: var(--on-sky-soft); }
 .place { font-family: var(--display); font-stretch: 90%; font-weight: 700; font-size: 2.5rem; line-height: 1.05; color: var(--on-sky); margin-top: var(--s1); }
 .hero .meta { font-size: .95rem; color: var(--on-sky-soft); margin-top: var(--s1); }
@@ -242,8 +249,11 @@ tr.grp th { background: var(--page); font-size: .82rem; color: var(--ink); }
 @media (min-width: 1000px) {
   body { padding-bottom: 0; }
   .tabs { display: none; }
-  .bar { min-height: 72px; gap: var(--s6); }
-  .brand img { width: 44px; height: 44px; }
+  .bar { min-height: 60px; gap: var(--s6); padding-top: var(--s2); }
+  .brand img { width: 36px; height: 36px; }
+  .lockup { margin-bottom: var(--s3); }
+  .lockup-word { font-size: 2.3rem; }
+  .lockup-tag { font-size: 1rem; margin-top: 2px; }
   .topnav { display: flex; align-items: flex-end; gap: var(--s5); }
   .topnav a { color: var(--on-sky-soft); text-decoration: none; font-weight: 600; font-size: 1rem; padding: 6px 2px; border-bottom: 3px solid transparent; }
   .topnav a:hover { color: var(--on-sky); }
@@ -282,12 +292,14 @@ main > .stack { max-width: 1200px; margin: 0 auto; padding: var(--s5) var(--s4) 
 html:lang(hi) h1, html:lang(hi) h2, html:lang(hi) h3, html:lang(hi) h4, html:lang(hi) .place, html:lang(hi) .tier .name,
 html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lang(gu) .place, html:lang(gu) .tier .name { line-height: 1.35; }
 @media (min-width: 1000px) {
-  .hero { padding-top: var(--s4); }
-  .place { font-size: 3rem; }
+  .hero { padding-top: var(--s3); }
+  /* On desktop the lockup's tagline and the date line already say what this is; the eyebrow stays for screen readers. */
+  .lockup + .eyebrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .place { font-size: 2.7rem; }
   .hero-grid { margin-top: var(--s4); }
   .summary { padding: var(--s5) var(--s6); }
   .tier .name { font-size: 2.9rem; }
-  .temp-big { font-size: 5.4rem; }
+  .temp-big { font-size: 5rem; }
   .sum-grid { margin-top: var(--s4); }
   /* one line per level: label, bar, percentage */
   .sum-chances .chances li { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: var(--s3); align-items: center; }
@@ -325,3 +337,9 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
 
 /* The rules card in the Replay grid: only as tall as its own content. */
 .rulecard { align-self: start; }
+
+/* Tonight details: two stacks of cards, each card only as tall as its content. */
+.dgrid { display: grid; gap: var(--s5); align-items: start; }
+.dcol { display: flex; flex-direction: column; gap: var(--s5); min-width: 0; }
+@media (min-width: 640px) { .dgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dgrid .band { max-width: 440px; margin-left: auto; margin-right: auto; }

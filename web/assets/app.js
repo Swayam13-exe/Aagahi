@@ -68,7 +68,8 @@
   // ---------- shared chrome ----------
   function setChrome() {
     document.documentElement.lang = state.lang;
-    $("tagline").textContent = t("tagline");
+    $("brand").setAttribute("aria-label", t("brand_home"));
+    document.body.setAttribute("data-route", state.route); // the header wordmark hides on Tonight, where the hero carries it
     $("skip").textContent = t("skip");
     $("langs").setAttribute("aria-label", t("lang_label"));
     Array.prototype.forEach.call(document.querySelectorAll("#langs button"), function (b) {
@@ -208,8 +209,8 @@
       esc(t("band_title") + ": " + L.fmtTemp(lo) + " \u2013 " + L.fmtTemp(hi) + " \u00B0C, " + t("band_median") + " " + L.fmtTemp(med) + " \u00B0C") + '">';
     L.TRIGGER_TIERS.forEach(function (tt) {
       var x = y(tt[1]), c = L.TIER_STYLE[tt[0]];
-      s += '<line x1="' + x + '" x2="' + x + '" y1="30" y2="112" stroke="' + c.color + '" stroke-width="4" stroke-dasharray="7 4"/>' +
-           '<text x="' + x + '" y="22" text-anchor="middle" fill="' + c.color + '" stroke="#16224A" stroke-width=".8" style="paint-order:stroke;font-size:18px">' + c.glyph + "</text>" +
+      s += '<line x1="' + x + '" x2="' + x + '" y1="36" y2="112" stroke="' + c.color + '" stroke-width="4" stroke-dasharray="7 4"/>' +
+           '<text x="' + x + '" y="32" text-anchor="middle" fill="' + c.color + '" stroke="#16224A" stroke-width=".8" style="paint-order:stroke;font-size:18px">' + c.glyph + "</text>" +
            '<text x="' + x + '" y="12" text-anchor="middle" style="font-size:12px;font-weight:700">' + tt[1] + "\u00B0</text>";
     });
     s += '<rect class="rng" x="' + y(lo) + '" y="52" width="' + Math.max(3, y(hi) - y(lo)) + '" height="44" rx="4"/>' +
@@ -295,22 +296,23 @@
     var crops = (item.crops || []).map(function (c) { return '<span class="chip">' + esc(t("crop_" + c)) + "</span>"; }).join("");
     var warm = L.WARM_NOTE_STATIONS.indexOf(item.location) >= 0
       ? '<div class="note warn" role="note"><strong>' + esc(t("warm_note_title")) + "</strong> " + esc(t("warm_note")) + "</div>" : "";
-    return '<div class="wrap body fade"><div class="stack">' + warm + '<div class="grid3">' +
+    // Two stacks of cards, each card as tall as its own content (no stretched, empty bottoms).
+    return '<div class="wrap body fade"><div class="stack">' + warm + '<div class="dgrid"><div class="dcol">' +
       '<section class="card" aria-labelledby="bd-h"><h2 id="bd-h">' + esc(t("band_title")) + "</h2>" + bandSvg(item) +
       '<p class="issued">' + esc(f("issued", { issued: L.fmtIssued(item.issued_at, t("months")) })) + "</p></section>" +
       '<section class="card" aria-labelledby="ad-h"><h2 id="ad-h">' + esc(t("advice_title")) + "</h2>" +
       '<h3>' + esc(t("crops_title")) + "</h3><div>" + crops + "</div>" +
       '<p class="small" style="margin-top:6px">' + esc(t("crops_note")) + "</p>" +
       '<details style="margin-top:8px"><summary>' + esc(t("full_advisory")) + '</summary><p class="advisory" lang="' + state.lang + '">' +
-      esc(item.advisory[state.lang] || item.advisory.en) + "</p></details></section>" +
-      evidenceHtml(item) +
-      '<section class="card span3" aria-labelledby="cv-h"><h2 id="cv-h">' + esc(t("caveat_title")) + "</h2>" +
+      esc(item.advisory[state.lang] || item.advisory.en) + "</p></details></section></div>" +
+      '<div class="dcol">' + evidenceHtml(item) +
+      '<section class="card" aria-labelledby="cv-h"><h2 id="cv-h">' + esc(t("caveat_title")) + "</h2>" +
       "<p>" + esc(t("caveat")) + '</p><p style="margin-top:12px"><strong>' + esc(t("safe_note")) + "</strong></p></section>" +
-      "</div>" + footNotes(item) + "</div></div>";
+      "</div></div>" + footNotes() + "</div></div>";
   }
-  function footNotes(item) {
-    return '<div class="foot-notes">' + (state.lang !== "en" ? '<p class="small">' + esc(t("draft_note")) + "</p>" : "") +
-      (item && item.model_version ? '<p class="small">' + esc(f("model_line", { model: item.model_version })) + "</p>" : "") + "</div>";
+  // Only the translation draft note; the model version is in small print on About.
+  function footNotes() {
+    return state.lang !== "en" ? '<div class="foot-notes"><p class="small">' + esc(t("draft_note")) + "</p></div>" : "";
   }
 
   // The out-of-date forecast, shown only inside a collapsed block and labelled.
@@ -336,7 +338,8 @@
   }
 
   function heroHtml(station, meta, right) {
-    return '<section class="hero">' + horizonSvg() + '<div class="wrap"><p class="eyebrow">' + esc(t("tonight_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
+    var lockup = '<div class="lockup"><p class="lockup-word"><span lang="en">Aagahi</span> <span lang="hi">आगाही</span></p><p class="lockup-tag">' + esc(t("tagline")) + "</p></div>";
+    return '<section class="hero">' + horizonSvg() + '<div class="wrap">' + lockup + '<p class="eyebrow">' + esc(t("tonight_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
       (meta ? '<p class="meta">' + meta + "</p>" : "") + pickerHtml() +
       '<div class="hero-grid">' + mapCardHtml() + '<div class="hero-right">' + right + "</div></div></div></section>";
   }
@@ -359,7 +362,7 @@
       document.body.setAttribute("data-tier", kind === "current" ? item.warned_tier : "stale");
       seedBanner(res.seed);
       if (kind === "current") main.innerHTML = heroHtml(station, metaLine(item), summaryHtml(item, res.seed)) + detailsHtml(item);
-      else main.innerHTML = heroHtml(station, "", problemHtml(kind, item, station)) + '<div class="wrap body">' + footNotes(null) + "</div>";
+      else main.innerHTML = heroHtml(station, "", problemHtml(kind, item, station)) + '<div class="wrap body">' + footNotes() + "</div>";
       drawMap();
       refocus();
     }).catch(function () {
@@ -656,9 +659,15 @@
       '<div class="stack"><section class="card"><p class="lead">' + esc(t("about_1")) + "</p><p style=\"margin-top:12px\">" + esc(t("about_2")) + "</p><p style=\"margin-top:12px\">" + esc(t("about_3")) + "</p></section>" +
       '<section class="card"><h3>' + esc(t("about_for_title")) + "</h3><p>" + esc(t("about_for")) + "</p></section>" +
       '<section class="card"><h3>' + esc(t("about_credits_title")) + "</h3><ul class=\"limits\"><li>" + esc(t("cr_openmeteo")) + "</li><li>" + esc(t("cr_era5")) + "</li><li>" + esc(t("cr_noaa")) + "</li></ul></section>" +
-      '<section class="card"><p><strong>' + esc(t("built_by")) + "</strong></p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("draft_note")) + "</p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("not_official")) + "</p></section></div>" +
+      '<section class="card"><p><strong>' + esc(t("built_by")) + "</strong></p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("draft_note")) + "</p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("not_official")) + "</p>" +
+      '<p class="small" id="about-model" style="margin-top:6px" hidden></p></section></div>' +
       '<section class="card"><h3>' + esc(t("about_how_title")) + "</h3><p>" + esc(t("about_how")) + "</p>" + archSvg() + "</section>" +
       "</div></div>";
+    // Small print: the model version, as reported with the selected place's forecast (nothing shown if it cannot be read).
+    getForecast(state.station).then(function (res) {
+      var el = $("about-model");
+      if (el && res.item && res.item.model_version) { el.textContent = f("model_line", { model: res.item.model_version }); el.hidden = false; }
+    }, function () {});
   }
 
   // ---------- routing and events ----------
