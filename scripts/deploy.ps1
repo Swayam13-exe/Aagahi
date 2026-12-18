@@ -49,13 +49,15 @@ $outputs = @{}
 
 # The API is also the site, so one address serves both. Public values, safe to commit.
 $config = [ordered]@{ apiBaseUrl = $outputs.ApiUrl; siteUrl = $outputs.ApiUrl; region = "ap-south-1" }
-$config | ConvertTo-Json | Set-Content -Path (Join-Path $Root "web\config.json") -Encoding utf8
+[System.IO.File]::WriteAllText((Join-Path $Root "web\config.json"), (($config | ConvertTo-Json) + "`n"), (New-Object System.Text.UTF8Encoding($false)))
 
 # Keep only the newest 3 images in the SAM-managed repository (best effort).
 $repo = aws ecr describe-repositories --query "repositories[?contains(repositoryName, 'aagahi')].repositoryName | [0]" --output text
 if ($repo -and $repo -ne "None") {
-    $policy = '{"rules":[{"rulePriority":1,"description":"keep 3","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":3},"action":{"type":"expire"}}]}'
-    aws ecr put-lifecycle-policy --repository-name $repo --lifecycle-policy-text $policy | Out-Null
+    $policyFile = Join-Path $env:TEMP "aagahi-ecr-lifecycle.json"
+    '{"rules":[{"rulePriority":1,"description":"keep 3","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":3},"action":{"type":"expire"}}]}' |
+        Set-Content -Path $policyFile -Encoding ascii
+    aws ecr put-lifecycle-policy --repository-name $repo --lifecycle-policy-text "file://$policyFile" | Out-Null
 }
 
 Write-Host "`nAPI base URL : $($outputs.ApiUrl)"

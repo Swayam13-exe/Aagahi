@@ -15,7 +15,7 @@ $identity = aws sts get-caller-identity | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw "aws sts get-caller-identity failed" }
 if ($identity.Account -ne $ExpectedAccount) { throw "wrong AWS account $($identity.Account), expected $ExpectedAccount" }
 
-$answer = Read-Host "Type '$StackName' to delete the stack, its audio files, DynamoDB data and ECR images"
+$answer = Read-Host "Type '$StackName' to delete the stack, its audio files, DynamoDB data and the image repository"
 if ($answer -ne $StackName) { Write-Host "Cancelled."; exit 1 }
 
 $bucket = aws cloudformation describe-stacks --stack-name $StackName `
@@ -28,10 +28,15 @@ if ($LASTEXITCODE -ne 0) { throw "delete-stack failed" }
 aws cloudformation wait stack-delete-complete --stack-name $StackName
 if ($LASTEXITCODE -ne 0) { throw "stack did not delete cleanly; check the CloudFormation console" }
 
-# The image repository and the artifact bucket are created by 'sam deploy' outside the stack.
-$repos = aws ecr describe-repositories --query "repositories[?contains(repositoryName, '$StackName')].repositoryName" --output text
-foreach ($repo in ($repos -split "\s+" | Where-Object { $_ })) {
-    aws ecr delete-repository --repository-name $repo --force | Out-Null
-    Write-Host "deleted ECR repository $repo"
+# 'sam deploy --resolve-image-repos' keeps the image repository in a companion stack
+# ("<stack>-<hash>-CompanionStack"). Delete that stack, not the repository by hand, or
+# CloudFormation and SAM disagree about whether the repository exists.
+$companions = aws cloudformation list-stacks --stack-status-filter CREATE_COMPLETE UPDATE_COMPLETE ROLLBACK_COMPLETE `
+    --query "StackSummaries[?starts_with(StackName, '$StackName-') && ends_with(StackName, '-CompanionStack')].StackName" --output text
+foreach ($companion in ($companions -split "\s+" | Where-Object { $_ })) {
+    aws cloudformation delete-stack --stack-name $companion
+    aws cloudformation wait stack-delete-complete --stack-name $companion
+    if ($LASTEXITCODE -ne 0) { throw "companion stack $companion did not delete cleanly" }
+    Write-Host "deleted companion stack $companion (image repository)"
 }
 Write-Host "Stack $StackName deleted. SAM's shared bucket stack ('aws-sam-cli-managed-default') was left in place."

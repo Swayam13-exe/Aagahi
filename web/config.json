@@ -1,5 +1,5 @@
 {
-  "apiBaseUrl": "",
-  "siteUrl": "",
-  "region": "ap-south-1"
+    "apiBaseUrl":  "https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com",
+    "siteUrl":  "https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com",
+    "region":  "ap-south-1"
 }

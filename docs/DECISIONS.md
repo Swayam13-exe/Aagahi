@@ -262,3 +262,15 @@ The first deploy rolled back because CloudFront refused to create a distribution
 **Audio.** The S3 bucket stays private, with no public access and no website hosting, and holds only `audio/{sha256}.mp3`. `GET /audio/{sha256}.mp3` answers 302 to a presigned S3 link valid for 15 minutes. Only names that look like a 64-character hash plus `.mp3` are accepted. The API role can read `audio/*` and nothing else. Forecast items keep the S3 keys, and the forecast response adds `audio_urls` with the matching `/audio/...` paths. A request for a hash that does not exist redirects to an S3 error page, because the role has no list permission to tell "missing" from "forbidden"; this is harmless since hashes are not guessable.
 
 **Cost of the change.** None worth counting: static files go through a Lambda (a few milliseconds per request), and API Gateway charges about $1 per million requests. There is no CDN caching, so heavy traffic would cost more; the cache headers let browsers cache assets for a day. If CloudFront is ever verified, the app can move there unchanged because it only uses relative URLs.
+
+## 2026-12-18: Phase 2 deployed and verified
+
+All three gates passed before the `phase-2-complete` tag:
+
+1. **Parity.** Serve-path inputs equal the training rows (tolerance 1e-6) on about 90 station-days; the full suite (53 tests) ran again as the first step of every deploy.
+2. **In-image model check.** The reference rows reproduce inside the Linux/Python 3.12 image with a maximum raw-quantile difference of 0.0 and no warned-tier change, so the 1e-9 allowance was not needed.
+3. **Live invocation** (18 December 2026, 16:13 IST, before that evening's 18:00 run; the inputs are the same because the 6 PM rule only needs the 12Z and 18Z runs). Six stations written, none failed, 19 s billed including a 3 s cold start, 160 MB used. Churu: Watch at 71% (Frost possible 29%, just under the 30% trigger), median 4.7 °C, 80% range 3.0 to 8.0 °C; the other five stations Safe. A second invocation wrote nothing new ("already_issued") and sent no second alert.
+
+Deployed addresses: the API and the site share one URL, written to `web/config.json`. Problems found and fixed on the way: the presigned audio link used S3's global endpoint, which does not work for an ap-south-1 bucket (now the regional endpoint is pinned); `teardown.ps1` deleted the image repository by hand, which confused SAM's companion stack (it now deletes the companion stack instead); `deploy.ps1` wrote a byte-order mark into `config.json` and mangled the ECR lifecycle policy JSON (both fixed).
+
+**Cost.** Measured and estimated, per month: Lambda about 19 GB-seconds a day for the nightly run (free tier covers 400,000), API Gateway and DynamoDB cents, ECR about $0.10 for a 1 GB image, Polly neural about $0.07 for today's 12 files. Typical total under $1 a month; a worst case where all six stations warn every night and every text is new is about $3. The Budgets API shows $0.00 actual spend so far, but billing data lags by up to a day, and Cost Explorer is not enabled on this account (needs enabling in the console), so $0.00 should be read as "not yet billed".

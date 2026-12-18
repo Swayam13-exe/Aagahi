@@ -28,7 +28,10 @@ def s3():
     global _s3
     if _s3 is None:
         from botocore.config import Config
-        _s3 = boto3.client("s3", config=Config(signature_version="s3v4"))
+        # Regional endpoint: the global one makes signed links for an ap-south-1 bucket fail.
+        region = os.environ.get("AWS_REGION", "ap-south-1")
+        _s3 = boto3.client("s3", region_name=region, endpoint_url=f"https://s3.{region}.amazonaws.com",
+                           config=Config(signature_version="s3v4", s3={"addressing_style": "virtual"}))
     return _s3
 
 
