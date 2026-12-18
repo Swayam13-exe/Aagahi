@@ -109,3 +109,57 @@ test("the bundled seed snapshot has the shapes the app reads and is marked as sa
     for (const m of ["model", "bias_corrected", "raw_jma"]) assert.ok(seed.metrics.primary[ev][scope][m].tiers.watch.brier !== undefined);
   assert.ok(seed.metrics.tradeoff_descriptive.final_test.watch.model["0.30"]);
 });
+
+test("the schematic map keeps real geography: east is right, north is up, all places inside", async () => {
+  const fs = await import("node:fs");
+  const seed = JSON.parse(fs.readFileSync(new URL("../../web/assets/seed.json", import.meta.url), "utf-8"));
+  const lay = Lib.mapLayout(seed.locations.stations, 380, 0.45);
+  const p = lay.points;
+  assert.ok(p.churu.x > p.barmer.x && p.churu.y < p.barmer.y, "Churu is north-east of Barmer");
+  assert.ok(p.deesa.y > p.jodhpur.y, "Deesa is south of Jodhpur");
+  for (const id of Lib.STATIONS) assert.ok(p[id].x > 0 && p[id].x < lay.w && p[id].y > 0 && p[id].y < lay.h, `${id} inside`);
+  assert.ok(Math.abs(lay.pxPerKm * 111.2 - (lay.y(25) - lay.y(26))) < 0.5, "scale bar matches one degree of latitude");
+});
+
+test("a map marker shows a tier only for a current forecast", () => {
+  const item = { status: "ok", freshness: "current", warned_tier: "watch" };
+  assert.deepEqual(Lib.mapMarker({ status: 200, item }), { kind: "tier", tier: "watch" });
+  assert.equal(Lib.mapMarker({ status: 200, item: { ...item, status: "stale", freshness: "stale" } }).kind, "stale");
+  assert.equal(Lib.mapMarker({ status: 404, item: { error: "none" } }).kind, "missing");
+  assert.equal(Lib.mapMarker(undefined).kind, "loading");
+  for (const k of ["stale", "missing", "loading"]) assert.equal(Lib.mapMarker(k === "loading" ? null : { status: k === "missing" ? 404 : 200, item: { status: "stale", freshness: "stale" } }).tier, undefined);
+});
+
+test("the 'What it does well' numbers come straight from the metrics", async () => {
+  const fs = await import("node:fs");
+  const m = JSON.parse(fs.readFileSync(new URL("../../data/artifacts/metrics.json", import.meta.url), "utf-8"));
+  const g = Lib.strengths(m), b = m.primary.leave_one_winter_out.all_deployed;
+  assert.equal(g.mae.model, b.model.mae_c);
+  assert.equal(g.mae.bias, b.bias_corrected.mae_c);
+  assert.equal(g.falseAlarms.model, ["watch", "frost_possible", "frost_likely"].reduce((a, k) => a + b.model.tiers[k].false_alarm_spells, 0));
+  assert.equal(g.caught.bias, ["watch", "frost_possible", "frost_likely"].reduce((a, k) => a + b.bias_corrected.tiers[k].spells_caught, 0));
+  assert.ok(g.brierBetter >= 0 && g.brierBetter <= 3);
+});
+
+test("on a Safe night the evidence line names the level, with the real counts, in every language", () => {
+  const ev = { label: "tested", spells: 12, spells_caught: 4, false_alarm_spells: 0 };
+  assert.equal(Lib.evidenceSentence(ev, "Jodhpur", t("en"), "Watch"),
+    "Watch warnings at Jodhpur: tested on 12 cold spells, caught 4; 0 false-alarm spells.");
+  for (const lang of ["hi", "gu"]) {
+    const s = Lib.evidenceSentence(ev, S[lang].st_jodhpur, t(lang), S[lang].tier_watch);
+    for (const part of ["12", "4", "0", S[lang].tier_watch, S[lang].st_jodhpur]) assert.ok(s.includes(part), `${lang}: ${part} in ${s}`);
+    assert.ok(!/\{\w+\}/.test(s), `${lang}: no unfilled placeholder`);
+  }
+  for (const label of ["thin", "untested"]) assert.ok(!/\{\w+\}/.test(Lib.evidenceSentence({ ...ev, label }, "X", t("en"), "Watch")));
+});
+
+test("the page head has a static title, icons and share text", async () => {
+  const fs = await import("node:fs");
+  const html = fs.readFileSync(new URL("../../web/index.html", import.meta.url), "utf-8");
+  assert.match(html, /<title>Aagahi \| Cold-night warning for farmers<\/title>/);
+  for (const needle of ['rel="icon" href="/assets/favicon.svg"', 'rel="apple-touch-icon" href="/assets/apple-touch-icon.png"', 'property="og:title"', 'property="og:description"'])
+    assert.ok(html.includes(needle), needle);
+  for (const f of ["favicon.svg", "logo.svg", "apple-touch-icon.png"]) assert.ok(fs.existsSync(new URL("../../web/assets/" + f, import.meta.url)), f);
+  const app = fs.readFileSync(new URL("../../web/assets/app.js", import.meta.url), "utf-8");
+  assert.ok(!/document\.title\s*=/.test(app), "the app does not change the title");
+});

@@ -6,8 +6,9 @@
   "use strict";
 
   // Tier order, shapes and colours. Colours were checked for colour-blind separation with the
-  // dataviz validator (light surface #F6F2E8). Colour is never the only signal: every tier is
-  // always shown with its printed name and a shape glyph.
+  // dataviz validator (light surfaces #FFFFFF and #EEF2F8). They fail on the dark hero sky, so they
+  // are only ever drawn on white (cards, badges, white map discs). Colour is never the only signal:
+  // every tier is always shown with its printed name and a shape glyph.
   var TIERS = ["safe", "watch", "frost_possible", "frost_likely"];
   var TIER_STYLE = {
     safe:           { glyph: "\u25CF", color: "#2C6FAF", shape: "circle" },
@@ -61,7 +62,10 @@
   }
 
   // One compact line about how well a warning was tested, built from the real counts.
-  function evidenceSentence(ev, station, t) {
+  // With tierName (a Safe night, where the evidence is about the Watch level), the sentence names the level.
+  function evidenceSentence(ev, station, t, tierName) {
+    if (tierName) return fill(t("evidence_named_" + ev.label), { tier: tierName, station: station, caught: ev.spells_caught,
+                                                               spells: ev.spells, false_alarms: ev.false_alarm_spells });
     if (ev.label === "untested") return fill(t("evidence_compact_untested"), { station: station });
     return fill(t("evidence_compact"), { label: t("label_" + ev.label), station: station, caught: ev.spells_caught,
                                        spells: ev.spells, false_alarms: ev.false_alarm_spells });
@@ -93,7 +97,51 @@
   // "2023-01-14" -> "14/01/23" for chart labels
   function shortDate(iso) { var p = iso.split("-"); return p[2] + "/" + p[1] + "/" + p[0].slice(2); }
 
-  return { TIER_OF_NAME: TIER_OF_NAME, sortNights: sortNights, findNight: findNight, shortDate: shortDate, TIERS: TIERS, TIER_STYLE: TIER_STYLE, TRIGGER_TIERS: TRIGGER_TIERS, STATIONS: STATIONS,
+  // Schematic map: an equirectangular projection of the stations' own latitude and longitude,
+  // corrected by cos(latitude) so distances look right. No borders or tiles: positions only.
+  // stations: [{id, latitude, longitude}]. Returns {w, h, points{id:{x,y}}, grid{lats,lons}, x(lon), y(lat), kmPerUnit}.
+  function mapLayout(stations, width, pad) {
+    var lats = stations.map(function (s) { return s.latitude; }), lons = stations.map(function (s) { return s.longitude; });
+    var la0 = Math.min.apply(null, lats) - pad, la1 = Math.max.apply(null, lats) + pad;
+    var lo0 = Math.min.apply(null, lons) - pad, lo1 = Math.max.apply(null, lons) + pad;
+    var k = Math.cos(((la0 + la1) / 2) * Math.PI / 180);
+    var unit = width / ((lo1 - lo0) * k); // pixels per degree of latitude
+    var height = Math.round((la1 - la0) * unit);
+    var x = function (lon) { return Math.round((lon - lo0) * k * unit * 10) / 10; };
+    var y = function (lat) { return Math.round((la1 - lat) * unit * 10) / 10; };
+    var points = {};
+    stations.forEach(function (s) { points[s.id] = { x: x(s.longitude), y: y(s.latitude) }; });
+    var grid = { lats: [], lons: [] };
+    for (var a = Math.ceil(la0); a <= Math.floor(la1); a++) grid.lats.push(a);
+    for (var o = Math.ceil(lo0); o <= Math.floor(lo1); o++) grid.lons.push(o);
+    return { w: width, h: height, points: points, grid: grid, x: x, y: y, pxPerKm: unit / 111.2 };
+  }
+
+  // What a map marker shows. Only a current forecast gets a tier colour and shape;
+  // stale, missing and not-yet-loaded places are drawn grey and say so.
+  function mapMarker(entry) {
+    if (!entry) return { kind: "loading" };
+    var v = viewState(entry.item, entry.status);
+    if (v !== "current") return { kind: v };
+    return { kind: "tier", tier: entry.item.warned_tier };
+  }
+
+  // Numbers for the Accuracy screen's "What it does well" tiles, read from /metrics (held-out winters,
+  // all six deployed places, warning at the product trigger). Nothing is typed in.
+  function strengths(metrics) {
+    var b = metrics.primary.leave_one_winter_out.all_deployed, m = b.model, bc = b.bias_corrected, raw = b.raw_jma;
+    var tiers = TRIGGER_TIERS.map(function (x) { return x[0]; });
+    var sum = function (block, key) { return tiers.reduce(function (acc, k) { return acc + block.tiers[k][key]; }, 0); };
+    return {
+      mae: { model: m.mae_c, bias: bc.mae_c, raw: raw.mae_c },
+      brierBetter: tiers.filter(function (k) { return m.tiers[k].brier < bc.tiers[k].brier; }).length,
+      brier: tiers.map(function (k) { return { tier: k, model: m.tiers[k].brier, bias: bc.tiers[k].brier }; }),
+      falseAlarms: { model: sum(m, "false_alarm_spells"), bias: sum(bc, "false_alarm_spells") },
+      caught: { model: sum(m, "spells_caught"), bias: sum(bc, "spells_caught"), spells: sum(m, "spells") }
+    };
+  }
+
+  return { strengths: strengths, mapLayout: mapLayout, mapMarker: mapMarker, TIER_OF_NAME: TIER_OF_NAME, sortNights: sortNights, findNight: findNight, shortDate: shortDate, TIERS: TIERS, TIER_STYLE: TIER_STYLE, TRIGGER_TIERS: TRIGGER_TIERS, STATIONS: STATIONS,
            WARM_NOTE_STATIONS: WARM_NOTE_STATIONS, SCALE: SCALE, viewState: viewState,
            evidenceTier: evidenceTier, pct: pct, fmtTemp: fmtTemp, fmtDate: fmtDate, fmtIssued: fmtIssued,
            scalePct: scalePct, fill: fill, evidenceSentence: evidenceSentence, reached: reached,

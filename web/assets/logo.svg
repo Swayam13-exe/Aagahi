@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aagahi">
+  <defs>
+    <clipPath id="above"><rect x="0" y="0" width="64" height="47"/></clipPath>
+    <radialGradient id="sun" cx="50%" cy="100%" r="95%"><stop offset="0" stop-color="#F7B46A"/><stop offset="1" stop-color="#E2693A"/></radialGradient>
+  </defs>
+  <circle cx="32" cy="47" r="26" fill="url(#sun)" clip-path="url(#above)"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M32.0 17.0L32.0 43.0M20.7 23.5L43.3 36.5M20.7 36.5L43.3 23.5M32.0 23.5L28.9 20.1M32.0 23.5L35.1 20.1M26.4 26.8L21.9 27.7M26.4 26.8L24.9 22.4M26.4 33.2L24.9 37.6M26.4 33.2L21.9 32.3M32.0 36.5L35.1 39.9M32.0 36.5L28.9 39.9M37.6 33.2L42.1 32.3M37.6 33.2L39.1 37.6M37.6 26.8L39.1 22.4M37.6 26.8L42.1 27.7" stroke="#16224A" stroke-width="5"/>
+    <path d="M32.0 17.0L32.0 43.0M20.7 23.5L43.3 36.5M20.7 36.5L43.3 23.5M32.0 23.5L28.9 20.1M32.0 23.5L35.1 20.1M26.4 26.8L21.9 27.7M26.4 26.8L24.9 22.4M26.4 33.2L24.9 37.6M26.4 33.2L21.9 32.3M32.0 36.5L35.1 39.9M32.0 36.5L28.9 39.9M37.6 33.2L42.1 32.3M37.6 33.2L39.1 37.6M37.6 26.8L39.1 22.4M37.6 26.8L42.1 27.7" stroke="#F3F6FC" stroke-width="2.4"/>
+  </g>
+  <path d="M3 48h58" stroke="#F3F6FC" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

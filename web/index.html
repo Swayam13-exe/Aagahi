@@ -3,36 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1B2A59">
-<title>Aagahi</title>
+<title>Aagahi | Cold-night warning for farmers</title>
+<meta name="description" content="A nightly cold and frost warning for mustard and cumin (jeera) farmers in western Rajasthan and north Gujarat, in English, Hindi and Gujarati, with how well each warning has been tested.">
+<meta property="og:title" content="Aagahi | Cold-night warning for farmers">
+<meta property="og:description" content="Tomorrow morning's lowest temperature, an honest range and a frost warning for six places in western Rajasthan and north Gujarat, with how well each warning has been tested.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E2150">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,500..800&family=Anek+Gujarati:wdth,wght@75..125,500..800&family=Anek+Latin:wdth,wght@75..125,500..800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
-<body>
+<body data-tier="none">
 <a class="skip" id="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="brand">
-    <h1 id="brand">Aagahi</h1>
-    <p id="tagline"></p>
-  </div>
-  <div class="langs" role="group" id="langs" aria-label="Language">
-    <button type="button" data-lang="en" lang="en">English</button>
-    <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
-    <button type="button" data-lang="gu" lang="gu">ગુજરાતી</button>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#/tonight">
+      <img src="/assets/logo.svg" width="44" height="44" alt="">
+      <span class="word">Aagahi <span class="word-hi" lang="hi">आगाही</span></span>
+      <span class="sr" id="tagline"></span>
+    </a>
+    <nav class="topnav" id="topnav" aria-label="Screens">
+      <a href="#/tonight" data-route="tonight"><span></span></a>
+      <div class="trust" role="group" aria-labelledby="trust-cap">
+        <span class="trust-cap" id="trust-cap"></span>
+        <div><a href="#/replay" data-route="replay"><span></span></a><a href="#/accuracy" data-route="accuracy"><span></span></a></div>
+      </div>
+      <a href="#/about" data-route="about"><span></span></a>
+    </nav>
+    <div class="seg" role="group" id="langs" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="hi" lang="hi" aria-label="हिन्दी">हिं</button><button type="button" data-lang="gu" lang="gu" aria-label="ગુજરાતી">ગુ</button>
+    </div>
   </div>
 </header>
 <div id="banner"></div>
-<main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
-<footer class="foot">
+<main id="main" tabindex="-1"><p class="loading wrap">Loading…</p></main>
+<footer class="foot wrap">
   <p id="credits"></p>
   <p id="not-official"></p>
 </footer>
 <nav class="tabs" id="tabs" aria-label="Screens">
   <a href="#/tonight" data-route="tonight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span></span></a>
-  <a href="#/replay" data-route="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg><span></span></a>
-  <a href="#/accuracy" data-route="accuracy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span></span></a>
+  <div class="tabs-trust"><span class="tabs-cap" id="tabs-cap"></span>
+    <a href="#/replay" data-route="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg><span></span></a>
+    <a href="#/accuracy" data-route="accuracy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span></span></a>
+  </div>
   <a href="#/about" data-route="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span></span></a>
 </nav>
 <noscript><p style="padding:1rem">Aagahi needs JavaScript. Cold and frost warnings for mustard and jeera farmers.</p></noscript>

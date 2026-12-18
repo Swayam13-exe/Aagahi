@@ -68,23 +68,28 @@
   // ---------- shared chrome ----------
   function setChrome() {
     document.documentElement.lang = state.lang;
-    document.title = t("app_name") + " \u2013 " + t("nav_" + state.route);
     $("tagline").textContent = t("tagline");
     $("skip").textContent = t("skip");
     $("langs").setAttribute("aria-label", t("lang_label"));
     Array.prototype.forEach.call(document.querySelectorAll("#langs button"), function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === state.lang));
     });
-    Array.prototype.forEach.call(document.querySelectorAll("#tabs a"), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll("#tabs a, #topnav a"), function (a) {
       var r = a.getAttribute("data-route");
       a.querySelector("span").textContent = t("nav_" + r);
       if (r === state.route) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    $("trust-cap").textContent = t("nav_trust_group");
+    $("tabs-cap").textContent = t("nav_trust_short");
     $("credits").textContent = t("credits");
     $("not-official").textContent = t("not_official");
+    if (state.route !== "tonight") document.body.setAttribute("data-tier", "none");
   }
 
   function setBanner(html) { $("banner").innerHTML = html || ""; }
+  function seedBanner(seed) {
+    setBanner(seed ? '<div class="banner" role="status"><strong>' + esc(f("seed_banner", { when: L.fmtIssued(seed.generated_at, t("months")) })) + "</strong></div>" : "");
+  }
 
   // ---------- Tonight ----------
   function tierName(tier, withEnglish) {
@@ -94,34 +99,123 @@
   }
   function style(tier) { return "--tc:" + L.TIER_STYLE[tier].color; }
   function glyph(tier) { return '<span class="g" aria-hidden="true">' + L.TIER_STYLE[tier].glyph + "</span>"; }
+  var PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+
+  // Forecasts are kept for the visit, so switching places is instant; Retry clears them.
+  state.cache = {};
+  var locationsPromise = null;
+  function getForecast(station) {
+    if (state.cache[station]) return Promise.resolve(state.cache[station]);
+    return loadForecast(station).then(function (res) { state.cache[station] = res; return res; });
+  }
+  function loadLocations() {
+    if (!locationsPromise) {
+      locationsPromise = getJSON("/locations").then(function (res) {
+        if (res.status >= 500 || !res.data.stations) throw new Error("locations");
+        return res.data;
+      }).catch(function () { return loadSeed().then(function (seed) { return seed.locations; }); });
+      locationsPromise.catch(function () { locationsPromise = null; });
+    }
+    return locationsPromise;
+  }
+  function wantsMap() { return !!(window.matchMedia && window.matchMedia("(min-width: 1000px)").matches); }
 
   function pickerHtml() {
     return '<div class="stations" role="radiogroup" aria-label="' + esc(t("station_label")) + '">' +
       L.STATIONS.map(function (id) {
         var on = id === state.station;
-        return '<button type="button" role="radio" aria-checked="' + on + '" data-station="' + id + '">' +
-          esc(t("st_" + id)) + "</button>";
+        return '<button type="button" role="radio" aria-checked="' + on + '" data-station="' + id + '">' + esc(t("st_" + id)) + "</button>";
       }).join("") + "</div>";
   }
 
+  // ---- schematic map: positions from latitude and longitude only ----
+  function shapeSvg(kind, tier) {
+    if (kind === "tier") {
+      var c = L.TIER_STYLE[tier].color, sh = L.TIER_STYLE[tier].shape;
+      if (sh === "circle") return '<circle class="shape" r="7.5" fill="' + c + '"/>';
+      if (sh === "triangle") return '<path class="shape" d="M0 -9L8.5 6H-8.5z" fill="' + c + '"/>';
+      if (sh === "diamond") return '<path class="shape" d="M0 -9.5L9 0L0 9.5L-9 0z" fill="' + c + '"/>';
+      return '<rect class="shape" x="-7" y="-7" width="14" height="14" fill="' + c + '"/>';
+    }
+    if (kind === "loading") return '<circle r="4" fill="#B7BFCE"/>';
+    return '<circle class="grey" r="8.5"/><path d="M-4 0h8" stroke="#2A3145" stroke-width="2"/>';
+  }
+  function markerWord(m) {
+    return m.kind === "tier" ? t("tier_" + m.tier) : m.kind === "stale" ? t("map_out") : m.kind === "missing" ? t("map_none") : t("map_loading");
+  }
+  // Label side per place, chosen so names never overlap (Bikaner sits just west of Churu).
+  var LABEL_LEFT = ["bikaner"];
+  function mapSvg(locations) {
+    var byId = {};
+    locations.stations.forEach(function (s) { byId[s.id] = s; });
+    var list = L.STATIONS.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id]; });
+    var lay = L.mapLayout(list, 380, 0.45), W = lay.w, H = lay.h;
+    var s = '<svg class="map" viewBox="-36 -24 ' + (W + 112) + " " + (H + 50) + '" aria-hidden="false" role="radiogroup" aria-label="' + esc(t("map_title")) + '">';
+    lay.grid.lats.forEach(function (a) {
+      var y = lay.y(a);
+      s += '<line class="grat" x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text class="gl" x="-6" y="' + (y + 4) + '" text-anchor="end">' + a + "\u00B0N</text>";
+    });
+    lay.grid.lons.forEach(function (o) {
+      var x = lay.x(o);
+      s += '<line class="grat" y1="0" y2="' + H + '" x1="' + x + '" x2="' + x + '"/><text class="gl" y="' + (H + 16) + '" x="' + x + '" text-anchor="middle">' + o + "\u00B0E</text>";
+    });
+    var km = 100 * lay.pxPerKm;
+    s += '<g transform="translate(' + (W - km - 4) + " " + (H - 14) + ')"><line class="scale" x1="0" x2="' + km.toFixed(1) + '" y1="0" y2="0"/><line class="scale" x1="0" x2="0" y1="-4" y2="4"/><line class="scale" x1="' + km.toFixed(1) +
+      '" x2="' + km.toFixed(1) + '" y1="-4" y2="4"/><text class="gl" x="' + (km / 2).toFixed(1) + '" y="-7" text-anchor="middle">100 km</text></g>';
+    s += '<g transform="translate(-14 -14)"><path d="M0 -2L6 12L0 9L-6 12z" fill="#E2E7F5"/><text class="gl" y="26" text-anchor="middle">N</text></g>';
+    list.forEach(function (st) {
+      var p = lay.points[st.id], m = L.mapMarker(state.cache[st.id]), on = st.id === state.station;
+      var left = LABEL_LEFT.indexOf(st.id) >= 0, tx = left ? -24 : 24, anchor = left ? "end" : "start";
+      s += '<g class="stn" transform="translate(' + p.x + " " + p.y + ')" role="radio" tabindex="0" aria-checked="' + on + '" data-station="' + st.id + '" aria-label="' +
+        esc(t("st_" + st.id) + ": " + markerWord(m)) + '"><circle r="26" fill="transparent"/><circle class="foc" r="25"/><circle class="sel" r="21"/><circle class="disc" r="16"/>' + shapeSvg(m.kind, m.tier) +
+        '<text class="nm" x="' + tx + '" y="-2" text-anchor="' + anchor + '">' + esc(t("st_" + st.id)) + '</text><text class="st" x="' + tx + '" y="17" text-anchor="' + anchor + '">' + esc(markerWord(m)) + "</text></g>";
+    });
+    return s + "</svg>";
+  }
+  function mapKey() {
+    return '<ul class="mapkey" aria-label="' + esc(t("map_key")) + '">' + L.TIERS.map(function (x) {
+      return '<li style="' + style(x) + '">' + glyph(x) + esc(t("tier_" + x)) + "</li>";
+    }).join("") + '<li><span aria-hidden="true" style="color:#59627A;margin-right:4px">\u25CC</span>' + esc(t("map_out")) + "</li></ul>";
+  }
+  function mapCardHtml() {
+    return '<section class="mapcard" aria-labelledby="map-h"><h2 id="map-h">' + esc(t("map_title")) + '</h2><p class="hint">' + esc(t("map_hint")) + "</p>" +
+      '<div id="map-slot"><div class="skeleton" style="height:22rem;margin-top:12px"></div></div>' + mapKey() + '<p class="note-map" style="margin-top:6px">' + esc(t("map_note")) + "</p></section>";
+  }
+  function drawMap() {
+    var slot = $("map-slot");
+    if (!slot || !state.locations) return;
+    var focused = document.activeElement && document.activeElement.closest && document.activeElement.closest("#map-slot [data-station]");
+    slot.innerHTML = mapSvg(state.locations);
+    if (focused) { var again = slot.querySelector('[data-station="' + focused.getAttribute("data-station") + '"]'); if (again) again.focus(); }
+  }
+
+  function horizonSvg() {
+    // Far ridge, a mid field and a near field with faint furrows, all darker than the sky above.
+    var furrows = "";
+    for (var i = -8; i <= 8; i++) furrows += '<path d="M' + (720 + i * 40) + " 112 L" + (720 + i * 190) + ' 132"/>';
+    return '<svg class="horizon" viewBox="0 0 1440 132" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M0 70 C120 58 220 52 340 60 C470 69 560 48 700 52 C840 56 930 74 1060 66 C1190 58 1300 46 1440 56 V132 H0Z" fill="rgba(10,12,36,.38)"/>' +
+      '<path d="M0 92 C160 82 300 88 460 84 C640 79 760 92 940 90 C1120 88 1280 80 1440 86 V132 H0Z" fill="rgba(8,10,30,.62)"/>' +
+      '<path d="M0 112 C240 106 480 110 720 108 C960 106 1200 110 1440 106 V132 H0Z" fill="rgba(6,8,24,.88)"/>' +
+      '<g stroke="rgba(255,255,255,.05)" stroke-width="1.2">' + furrows + "</g></svg>";
+  }
+
+  // ---- forecast blocks ----
   function bandSvg(item) {
     var W = 340, X0 = 12, X1 = 328, y = function (t0) { return X0 + (X1 - X0) * L.scalePct(t0) / 100; };
     var lo = item.interval_80_c[0], hi = item.interval_80_c[1], med = item.median_c;
     var s = '<svg class="band" viewBox="0 0 ' + W + ' 150" role="img" aria-label="' +
       esc(t("band_title") + ": " + L.fmtTemp(lo) + " \u2013 " + L.fmtTemp(hi) + " \u00B0C, " + t("band_median") + " " + L.fmtTemp(med) + " \u00B0C") + '">';
-    // tier lines: 6, 4 and 2 \u00B0C, each with its shape and value
     L.TRIGGER_TIERS.forEach(function (tt) {
       var x = y(tt[1]), c = L.TIER_STYLE[tt[0]];
       s += '<line x1="' + x + '" x2="' + x + '" y1="30" y2="112" stroke="' + c.color + '" stroke-width="4" stroke-dasharray="7 4"/>' +
-           '<text x="' + x + '" y="22" text-anchor="middle" fill="' + c.color + '" stroke="#14181F" stroke-width=".8" style="paint-order:stroke;font-size:18px">' + c.glyph + "</text>" +
+           '<text x="' + x + '" y="22" text-anchor="middle" fill="' + c.color + '" stroke="#16224A" stroke-width=".8" style="paint-order:stroke;font-size:18px">' + c.glyph + "</text>" +
            '<text x="' + x + '" y="12" text-anchor="middle" style="font-size:12px;font-weight:700">' + tt[1] + "\u00B0</text>";
     });
-    // 80% band and the most likely value
-    s += '<rect class="rng" x="' + y(lo) + '" y="52" width="' + Math.max(3, y(hi) - y(lo)) + '" height="44"/>' +
+    s += '<rect class="rng" x="' + y(lo) + '" y="52" width="' + Math.max(3, y(hi) - y(lo)) + '" height="44" rx="4"/>' +
          '<line class="rng-edge" x1="' + y(lo) + '" x2="' + y(lo) + '" y1="48" y2="100"/>' +
          '<line class="rng-edge" x1="' + y(hi) + '" x2="' + y(hi) + '" y1="48" y2="100"/>' +
          '<circle class="med" cx="' + y(med) + '" cy="74" r="12"/>';
-    // axis
     s += '<line class="ax" x1="' + X0 + '" x2="' + X1 + '" y1="116" y2="116"/>';
     for (var v = L.SCALE.min; v <= L.SCALE.max; v += 2) {
       var major = v % 4 === 0;
@@ -133,39 +227,56 @@
 
   function chancesHtml(item) {
     return '<ul class="chances">' + L.TRIGGER_TIERS.map(function (tt) {
-      var p = item.probabilities[tt[0]], reached = p >= 0.3;
+      var p = item.probabilities[tt[0]];
       return '<li style="' + style(tt[0]) + '"><div class="row"><span>' + glyph(tt[0]) +
-        esc(f("chance_row", { temp: tt[1] + " \u00B0C" })) + " \u00B7 " + esc(t("tier_" + tt[0])) + "</span><span>" +
-        L.pct(p) + "%" + "</span></div>" +
+        esc(f("chance_row", { temp: tt[1] + " \u00B0C" })) + " \u00B7 " + esc(t("tier_" + tt[0])) + "</span><span>" + L.pct(p) + "%</span></div>" +
         '<div class="track" role="img" aria-label="' + esc(t("tier_" + tt[0]) + " " + L.pct(p) + "%") + '"><div class="fill" style="width:' + L.pct(p) +
         '%"></div><div class="trigger" style="left:30%"></div></div></li>';
-    }).join("") + '</ul><p class="small" style="margin-top:.6rem">' + esc(f("trigger_note", { trigger: 30 })) + "</p>";
+    }).join("") + '</ul><p class="small" style="margin-top:12px">' + esc(f("trigger_note", { trigger: 30 })) + "</p>";
   }
 
-  function forecastBody(item) {
-    var months = t("months");
-    return headlineHtml(item) + evidenceLine(item) +
-      '<p class="airline">' + esc(t("air_line")) + "</p>" +
-      '<p class="kicker" style="margin-top:1rem">' + esc(t("median_label")) + '</p><p class="temp-big">' + esc(L.fmtTemp(item.median_c)) + " \u00B0C</p>" +
-      '<p class="small">' + esc(f("range_label", { low: L.fmtTemp(item.interval_80_c[0]) + " \u00B0C", high: L.fmtTemp(item.interval_80_c[1]) + " \u00B0C" })) + "</p>" +
-      bandSvg(item) +
-      '<h3 style="margin-top:1rem">' + esc(t("chances_title")) + "</h3>" + chancesHtml(item) +
-      '<p class="small" style="margin-top:.8rem">' + esc(f("issued", { issued: L.fmtIssued(item.issued_at, months) })) + "</p>";
-  }
-
-  function headlineHtml(item) {
-    var months = t("months"), tier = item.warned_tier;
+  function tierBlock(item) {
+    var tier = item.warned_tier;
     var why = tier === "safe" ? f("no_warning", { trigger: 30 })
       : f("warned_for", { pct: L.pct(item.probabilities[tier]), temp: L.TRIGGER_TIERS.filter(function (x) { return x[0] === tier; })[0][1] });
-    return '<p class="kicker">' + esc(f("morning_of", { date: L.fmtDate(item.forecast_date, months) })) + "</p>" +
-      '<div class="tier" style="' + style(tier) + '"><span class="glyph" aria-hidden="true">' + L.TIER_STYLE[tier].glyph +
-      '</span><h2 class="name" style="margin:0">' + tierName(tier, true) + '</h2><p class="why">' + esc(why) + "</p></div>";
+    return '<div class="tier" style="' + style(tier) + '"><span class="glyph" aria-hidden="true">' + L.TIER_STYLE[tier].glyph +
+      '</span><h2 class="name" id="tier-h"><span class="sr">' + esc(t("warning_for")) + ": </span>" + tierName(tier, true) + '</h2><p class="why">' + esc(why) + "</p></div>";
   }
-
+  function tempBlock(item) {
+    return '<p class="kicker">' + esc(t("median_label")) + '</p><p class="temp-big">' + esc(L.fmtTemp(item.median_c)) + '<span class="u">\u00B0C</span></p>' +
+      '<p class="range">' + esc(f("range_label", { low: L.fmtTemp(item.interval_80_c[0]) + " \u00B0C", high: L.fmtTemp(item.interval_80_c[1]) + " \u00B0C" })) + "</p>";
+  }
   // The one compact line under the warning block. The counts appear here and nowhere else.
   function evidenceLine(item) {
     var et = L.evidenceTier(item), ev = item.evidence[et];
-    return '<p class="evline" style="' + style(et) + '">' + glyph(et) + esc(L.evidenceSentence(ev, t("st_" + item.location), t)) + "</p>";
+    var named = item.warned_tier === "safe" ? t("tier_" + et) : null;
+    return '<p class="evline" style="' + style(et) + '">' + glyph(et) + esc(L.evidenceSentence(ev, t("st_" + item.location), t, named)) + "</p>";
+  }
+  function audioHtml(item) {
+    var ok = item.audio_status === "ok" && item.audio_urls && (item.audio_urls.hi || item.audio_urls.en);
+    var h = '<div class="audio" role="group" aria-label="' + esc(t("audio_title")) + '"><span class="lbl">' + esc(t("audio_title")) + "</span>";
+    if (ok) {
+      h += ["hi", "en"].filter(function (l) { return item.audio_urls[l]; }).map(function (l) {
+        return '<button type="button" class="btn alt" aria-pressed="false" data-audio="' + l + '" data-url="' + esc(item.audio_urls[l]) + '">' + PLAY +
+          esc(f("audio_play", { language: t("audio_" + l) })) + "</button>";
+      }).join("") + '<span class="small" id="audio-status" role="status"></span>';
+    } else {
+      h += '<span class="small">' + esc(t("audio_missing")) + "</span>";
+    }
+    h += "</div>";
+    if (state.lang === "gu") h += '<p class="small" style="margin-top:6px">' + esc(t("audio_gu_note")) + "</p>";
+    return h;
+  }
+
+  function summaryHtml(item, seed) {
+    return '<section class="card summary fade" aria-labelledby="tier-h">' +
+      (seed ? '<p style="margin-bottom:12px"><span class="label untested">' + esc(t("sample_label")) + "</span></p>" : "") +
+      tierBlock(item) +
+      '<div class="sum-grid"><div>' + tempBlock(item) + '</div><div><p class="kicker">' + esc(t("action_title")) + '</p><p class="action" lang="' + state.lang + '">' +
+      esc(t("action_" + item.warned_tier)) + "</p></div></div>" +
+      '<div class="sum-chances"><p class="kicker">' + esc(t("chances_title")) + "</p>" + chancesHtml(item) + "</div>" +
+      audioHtml(item) +
+      '<div class="sum-foot">' + evidenceLine(item) + '<p class="airline">' + esc(t("air_line")) + "</p></div></section>";
   }
 
   // Lower on the page: what the labels mean and the other levels at this place (no counts repeated).
@@ -176,80 +287,104 @@
       return '<li style="' + style(x) + '">' + glyph(x) + esc(t("tier_" + x)) + ": <strong>" + esc(t("label_" + e.label)) + "</strong></li>";
     }).join("");
     return '<section class="card" aria-labelledby="ev-h"><h2 id="ev-h">' + esc(t("evidence_title")) + "</h2>" +
-      '<p class="small" style="font-size:.9rem">' + esc(t("meaning_" + ev.label)) + "</p>" +
-      '<h3 style="margin-top:.8rem">' + esc(t("evidence_other")) + '</h3><ul class="small" style="margin:0;padding-left:0;list-style:none">' + others + "</ul></section>";
+      "<p>" + esc(t("meaning_" + ev.label)) + "</p>" +
+      '<h3 style="margin-top:16px">' + esc(t("evidence_other")) + '</h3><ul class="chances" style="margin:0">' + others + "</ul></section>";
   }
 
-  function audioHtml(item) {
-    var ok = item.audio_status === "ok" && item.audio_urls && (item.audio_urls.hi || item.audio_urls.en);
-    var h = '<section class="card" aria-labelledby="au-h"><h2 id="au-h">' + esc(t("audio_title")) + "</h2>";
-    if (ok) {
-      h += '<div class="row-btns">' + ["hi", "en"].filter(function (l) { return item.audio_urls[l]; }).map(function (l) {
-        return '<button type="button" class="btn alt" aria-pressed="false" data-audio="' + l + '" data-url="' + esc(item.audio_urls[l]) + '">' +
-          esc(f("audio_play", { language: t("audio_" + l) })) + "</button>";
-      }).join("") + '</div><p class="small" id="audio-status" role="status"></p>';
-    } else {
-      h += '<p class="small">' + esc(t("audio_missing")) + "</p>";
-    }
-    if (state.lang === "gu") h += '<p class="small" style="margin-top:.4rem">' + esc(t("audio_gu_note")) + "</p>";
-    return h + "</section>";
-  }
-
-  function currentHtml(item) {
+  function detailsHtml(item) {
     var crops = (item.crops || []).map(function (c) { return '<span class="chip">' + esc(t("crop_" + c)) + "</span>"; }).join("");
     var warm = L.WARM_NOTE_STATIONS.indexOf(item.location) >= 0
-      ? '<div class="note warn" role="note"><strong>' + esc(t("warm_note_title")) + "</strong><br>" + esc(t("warm_note")) + "</div>" : "";
-    return '<section class="card" aria-label="' + esc(t("nav_tonight")) + '">' + forecastBody(item) + "</section>" + warm +
-      '<section class="card" aria-labelledby="ad-h"><h2 id="ad-h">' + esc(t("action_title")) + "</h2>" +
-      '<p class="advisory action" lang="' + state.lang + '">' + esc(t("action_" + item.warned_tier)) + "</p>" +
-      '<p style="margin-top:.5rem"><strong>' + esc(t("safe_note")) + "</strong></p>" +
-      '<h3 style="margin-top:.8rem">' + esc(t("crops_title")) + "</h3><div>" + crops + "</div>" +
-      '<p class="small">' + esc(t("crops_note")) + "</p>" +
-      '<details style="margin-top:.6rem"><summary>' + esc(t("full_advisory")) + '</summary><p class="advisory" lang="' + state.lang + '">' +
+      ? '<div class="note warn" role="note"><strong>' + esc(t("warm_note_title")) + "</strong> " + esc(t("warm_note")) + "</div>" : "";
+    return '<div class="wrap body fade"><div class="stack">' + warm + '<div class="grid3">' +
+      '<section class="card" aria-labelledby="bd-h"><h2 id="bd-h">' + esc(t("band_title")) + "</h2>" + bandSvg(item) +
+      '<p class="issued">' + esc(f("issued", { issued: L.fmtIssued(item.issued_at, t("months")) })) + "</p></section>" +
+      '<section class="card" aria-labelledby="ad-h"><h2 id="ad-h">' + esc(t("advice_title")) + "</h2>" +
+      '<h3>' + esc(t("crops_title")) + "</h3><div>" + crops + "</div>" +
+      '<p class="small" style="margin-top:6px">' + esc(t("crops_note")) + "</p>" +
+      '<details style="margin-top:8px"><summary>' + esc(t("full_advisory")) + '</summary><p class="advisory" lang="' + state.lang + '">' +
       esc(item.advisory[state.lang] || item.advisory.en) + "</p></details></section>" +
-      audioHtml(item) + evidenceHtml(item) +
-      '<section class="card" aria-labelledby="cv-h"><h2 id="cv-h">' + esc(t("caveat_title")) + "</h2>" +
-      "<p>" + esc(t("caveat")) + "</p></section>" +
-      (state.lang !== "en" ? '<p class="small">' + esc(t("draft_note")) + "</p>" : "") +
-      '<p class="small">' + esc(f("model_line", { model: item.model_version })) + "</p>";
+      evidenceHtml(item) +
+      '<section class="card span3" aria-labelledby="cv-h"><h2 id="cv-h">' + esc(t("caveat_title")) + "</h2>" +
+      "<p>" + esc(t("caveat")) + '</p><p style="margin-top:12px"><strong>' + esc(t("safe_note")) + "</strong></p></section>" +
+      "</div>" + footNotes(item) + "</div></div>";
+  }
+  function footNotes(item) {
+    return '<div class="foot-notes">' + (state.lang !== "en" ? '<p class="small">' + esc(t("draft_note")) + "</p>" : "") +
+      (item && item.model_version ? '<p class="small">' + esc(f("model_line", { model: item.model_version })) + "</p>" : "") + "</div>";
   }
 
+  // The out-of-date forecast, shown only inside a collapsed block and labelled.
+  function ghostHtml(item) {
+    return tierBlock(item) + '<div style="margin-top:16px">' + tempBlock(item) + "</div>" + chancesHtml(item) +
+      '<p class="issued">' + esc(f("issued", { issued: L.fmtIssued(item.issued_at, t("months")) })) + "</p>";
+  }
   // A stale or missing forecast: say so, show no tier or number as current.
   function problemHtml(kind, item, station) {
     var months = t("months"), name = t("st_" + station);
     if (kind === "missing") {
-      return '<div class="alert" role="alert"><h2>' + esc(t("missing_title")) + "</h2><p>" + esc(f("missing_body", { station: name })) + "</p></div>";
+      return '<div class="alert fade" role="alert"><h2>' + esc(t("missing_title")) + "</h2><p>" + esc(f("missing_body", { station: name })) + "</p></div>";
     }
-    var h = '<div class="alert" role="alert"><h2>' + esc(t("stale_title")) + "</h2><p>" +
-      esc(f("stale_body", { station: name, issued: L.fmtIssued(item.issued_at, months), date: L.fmtDate(item.forecast_date, months) })) +
-      "</p>" + (item.freshness_note ? '<p class="small" style="margin-top:.4rem">' + esc(item.freshness_note) + "</p>" : "") + "</div>";
-    h += '<details class="card"><summary>' + esc(t("stale_show")) + '</summary><p><span class="label untested">' + esc(t("stale_label")) +
-      '</span></p><div class="ghost">' + forecastBody(item) + "</div></details>";
-    return h;
+    return '<div class="stack fade"><div class="alert" role="alert"><h2>' + esc(t("stale_title")) + "</h2><p>" +
+      esc(f("stale_body", { station: name, issued: L.fmtIssued(item.issued_at, months), date: L.fmtDate(item.forecast_date, months) })) + "</p>" +
+      (item.freshness_note ? '<p class="small" style="margin-top:6px">' + esc(item.freshness_note) + "</p>" : "") + "</div>" +
+      '<details class="card"><summary>' + esc(t("stale_show")) + '</summary><p><span class="label untested">' + esc(t("stale_label")) +
+      '</span></p><div class="ghost">' + ghostHtml(item) + "</div></details></div>";
   }
-
   function errorHtml() {
     return '<div class="alert" role="alert"><h2>' + esc(t("error_title")) + "</h2><p>" + esc(t("error_body")) +
       '</p><div class="row-btns"><button type="button" class="btn" id="retry">' + esc(t("retry")) + "</button></div></div>";
   }
 
+  function heroHtml(station, meta, right) {
+    return '<section class="hero">' + horizonSvg() + '<div class="wrap"><p class="eyebrow">' + esc(t("tonight_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
+      (meta ? '<p class="meta">' + meta + "</p>" : "") + pickerHtml() +
+      '<div class="hero-grid">' + mapCardHtml() + '<div class="hero-right">' + right + "</div></div></div></section>";
+  }
+  function metaLine(item) {
+    var months = t("months"), crops = (item.crops || []).map(function (c) { return t("crop_" + c); }).join(", ");
+    return esc(f("morning_of", { date: L.fmtDate(item.forecast_date, months) })) + " \u00B7 " + esc(f("issued", { issued: L.fmtIssued(item.issued_at, months) })) +
+      (crops ? " \u00B7 " + esc(crops) : "");
+  }
+
   function renderTonight() {
-    var token = ++state.token, main = $("main");
-    main.innerHTML = '<div class="stack">' + pickerHtml() + '<div class="skeleton" role="status" aria-label="' + esc(t("loading")) + '"></div></div>';
-    loadForecast(state.station).then(function (res) {
+    var token = ++state.token, main = $("main"), station = state.station;
+    var cached = state.cache[station];
+    if (!cached) {
+      main.innerHTML = heroHtml(station, "", '<div class="skeleton" role="status" aria-label="' + esc(t("loading")) + '" style="height:26rem"></div>');
+      drawMap();
+    }
+    getForecast(station).then(function (res) {
       if (token !== state.token) return;
-      var kind = L.viewState(res.item, res.status), body;
-      if (res.seed) setBanner('<div class="banner" role="status"><strong>' + esc(f("seed_banner", {
-        when: L.fmtIssued(res.seed.generated_at, t("months")) })) + "</strong></div>");
-      else setBanner("");
-      if (kind === "current") body = (res.seed ? '<p><span class="label untested">' + esc(t("sample_label")) + "</span></p>" : "") + currentHtml(res.item);
-      else body = problemHtml(kind, res.item, state.station);
-      main.innerHTML = '<div class="stack">' + pickerHtml() + body + "</div>";
+      var kind = L.viewState(res.item, res.status), item = res.item;
+      document.body.setAttribute("data-tier", kind === "current" ? item.warned_tier : "stale");
+      seedBanner(res.seed);
+      if (kind === "current") main.innerHTML = heroHtml(station, metaLine(item), summaryHtml(item, res.seed)) + detailsHtml(item);
+      else main.innerHTML = heroHtml(station, "", problemHtml(kind, item, station)) + '<div class="wrap body">' + footNotes(null) + "</div>";
+      drawMap();
+      refocus();
     }).catch(function () {
       if (token !== state.token) return;
+      document.body.setAttribute("data-tier", "stale");
       setBanner("");
-      main.innerHTML = '<div class="stack">' + pickerHtml() + errorHtml() + "</div>";
+      main.innerHTML = heroHtml(station, "", errorHtml());
+      drawMap();
     });
+    if (wantsMap()) {
+      loadLocations().then(function (locs) {
+        state.locations = locs;
+        if (token === state.token) drawMap();
+        L.STATIONS.forEach(function (id) {
+          getForecast(id).then(function () { if (token === state.token) drawMap(); }, function () {});
+        });
+      }, function () {});
+    }
+  }
+  // After a re-render, put keyboard focus back on the place that was just chosen.
+  function refocus() {
+    if (!state.refocus) return;
+    var el = document.querySelector(state.refocus + '[data-station="' + state.station + '"]');
+    state.refocus = null;
+    if (el) el.focus();
   }
 
   // ---------- Replay ----------
@@ -300,8 +435,9 @@
         glyph(tier) + "<strong>" + esc(t("tier_" + tier)) + ":</strong> " + esc(t("out_" + word)) +
         ' <span class="small">(' + esc(t("out_" + word + "_long")) + ")</span></li>";
     }).join("");
+    var fold = n.evaluation === "lowo" ? S.en.ev_held : S.en.ev_final;
     return '<article class="card night"><h3>' + esc(t("st_" + n.station)) + " \u00B7 " + esc(longDate(n.target_date)) + "</h3>" +
-      '<p class="small" lang="en">' + esc(n.why) + " (" + esc(n.evaluation === "lowo" ? S.en.ev_held : S.en.ev_final) + ")</p>" +
+      '<p class="small" lang="en">' + esc(n.why) + (n.why.indexOf("(" + fold + ")") >= 0 ? "" : " (" + esc(fold) + ")") + "</p>" +
       "<p>" + esc(f("night_forecast", { median: L.fmtTemp(n.forecast.median_c), low: L.fmtTemp(n.forecast.interval_80_c[0]), high: L.fmtTemp(n.forecast.interval_80_c[1]) })) + "</p>" +
       "<p><strong>" + esc(f("night_observed", { observed: L.fmtTemp(n.observed_min_c) })) + "</strong></p>" +
       '<ul class="outs">' + rows + "</ul></article>";
@@ -317,7 +453,7 @@
     var canvas = $("replay-chart");
     if (!canvas || !window.Chart) { var w = $("chart-wrap"); if (w) w.innerHTML = '<p class="small">' + esc(t("chart_unavailable")) + "</p>"; return; }
     if (chart) { chart.destroy(); chart = null; }
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, wide = wantsMap();
     var labels = nights.map(function (n) { return [t("st_" + n.station), L.shortDate(n.target_date)]; });
     var lines = L.TRIGGER_TIERS.map(function (x) {
       return { type: "line", label: t("tier_" + x[0]), data: nights.map(function () { return x[1]; }), borderColor: L.TIER_STYLE[x[0]].color,
@@ -325,39 +461,50 @@
     });
     chart = new window.Chart(canvas.getContext("2d"), {
       data: { labels: labels, datasets: [
-        { type: "bar", label: t("lg_band"), data: nights.map(function (n) { return n.forecast.interval_80_c; }), backgroundColor: "rgba(27,42,89,.25)",
-          borderColor: "#1B2A59", borderWidth: 2, barPercentage: 0.45, order: 4 },
+        { type: "bar", label: t("lg_band"), data: nights.map(function (n) { return n.forecast.interval_80_c; }), backgroundColor: "rgba(22,34,74,.18)",
+          borderColor: "#16224A", borderWidth: 2, barPercentage: 0.45, order: 4 },
         { type: "line", label: t("lg_median"), data: nights.map(function (n) { return n.forecast.median_c; }), showLine: false, pointStyle: "circle",
-          pointRadius: 7, backgroundColor: "#1B2A59", borderColor: "#FFFFFF", pointBorderWidth: 2, order: 2 },
+          pointRadius: 7, backgroundColor: "#16224A", borderColor: "#FFFFFF", pointBorderWidth: 2, order: 2 },
         { type: "line", label: t("lg_observed"), data: nights.map(function (n) { return n.observed_min_c; }), showLine: false, pointStyle: "rectRot",
-          pointRadius: 9, backgroundColor: "#D9622B", borderColor: "#14181F", pointBorderWidth: 2, order: 1 }
+          pointRadius: 9, backgroundColor: "#E2693A", borderColor: "#1A2033", pointBorderWidth: 2, order: 1 }
       ].concat(lines) },
       options: { responsive: true, maintainAspectRatio: false, animation: reduce ? false : { duration: 300 },
         plugins: { legend: { display: false } },
-        scales: { y: { title: { display: true, text: "\u00B0C" }, suggestedMin: -6, suggestedMax: 12, grid: { color: "#D8D2C2" } },
-                  x: { ticks: { font: { size: 10 }, maxRotation: 0 }, grid: { display: false } } } }
+        scales: { y: { title: { display: true, text: "\u00B0C" }, suggestedMin: -6, suggestedMax: 12, grid: { color: "#E1E6EF" } },
+                  x: { ticks: { font: { size: wide ? 12 : 10 }, maxRotation: 0 }, grid: { display: false } } } }
     });
   }
 
+  // The page band for the evidence screens and About: the same night sky as Tonight, shorter.
+  function pageHead(titleKey, introKey, trust) {
+    return '<section class="hero pagehead">' + horizonSvg() + '<div class="wrap">' +
+      (trust ? '<p><span class="tag">' + esc(t("nav_trust_group")) + "</span></p>" : "") +
+      "<h1>" + esc(t(titleKey)) + "</h1>" + (trust ? "<p>" + esc(t("trust_subtitle")) + "</p>" : "") +
+      (introKey ? "<p>" + esc(t(introKey)) + "</p>" : "") + "</div></section>";
+  }
+  function retryHtml(titleKey) {
+    return '<div class="alert" role="alert"><h2>' + esc(t(titleKey)) + "</h2><p>" + esc(t("error_body")) +
+      '</p><div class="row-btns"><button type="button" class="btn" id="retry">' + esc(t("retry")) + "</button></div></div>";
+  }
+
   function renderReplay() {
-    var token = ++state.token, main = $("main");
+    var token = ++state.token, main = $("main"), head = pageHead("replay_title", "replay_intro", true);
     setBanner("");
-    main.innerHTML = '<div class="stack"><h2>' + esc(t("replay_title")) + '</h2><div class="skeleton" role="status" aria-label="' + esc(t("replay_loading")) + '"></div></div>';
+    main.innerHTML = head + '<div class="wrap body"><div class="skeleton" role="status" aria-label="' + esc(t("replay_loading")) + '"></div></div>';
     loadReplay().then(function (res) {
       if (token !== state.token) return;
       var data = res.data, nights = L.sortNights(data.nights);
-      if (res.seed) setBanner('<div class="banner" role="status"><strong>' + esc(f("seed_banner", { when: L.fmtIssued(res.seed.generated_at, t("months")) })) + "</strong></div>");
-      main.innerHTML = '<div class="stack"><h2>' + esc(t("replay_title")) + "</h2><p>" + esc(t("replay_intro")) + "</p>" +
-        '<section class="card" aria-labelledby="ch-h"><h3 id="ch-h">' + esc(t("chart_title")) + '</h3><p class="small">' + esc(t("chart_scroll")) + "</p>" +
+      seedBanner(res.seed);
+      main.innerHTML = head + '<div class="wrap body fade"><div class="stack">' +
+        '<div class="split"><section class="card" aria-labelledby="ch-h"><h2 id="ch-h">' + esc(t("chart_title")) + '</h2><p class="small mob-only">' + esc(t("chart_scroll")) + "</p>" +
         '<div class="chartscroll" id="chart-wrap" tabindex="0" role="group" aria-label="' + esc(t("chart_alt")) + '"><div class="chartbox"><canvas id="replay-chart" aria-label="' + esc(t("chart_alt")) + '" role="img"></canvas></div></div>' +
-        legendHtml() + "</section>" + captionHtml(data, nights) +
-        nights.map(nightCard).join("") +
-        '<details class="card"><summary>' + esc(t("rule_title")) + '</summary><pre class="rule" lang="en">' + esc(data.rule) + "</pre></details></div>";
+        legendHtml() + "</section>" + captionHtml(data, nights) + "</div>" +
+        "<h2>" + esc(t("nights_title")) + '</h2><div class="grid3">' + nights.map(nightCard).join("") +
+        '<details class="card span2 rulecard"><summary>' + esc(t("rule_title")) + '</summary><pre class="rule" lang="en">' + esc(data.rule) + "</pre></details></div></div></div>";
       loadChartLib().then(function () { if (token === state.token) drawChart(nights); }, function () { if (token === state.token) drawChart(nights); });
     }).catch(function () {
       if (token !== state.token) return;
-      main.innerHTML = '<div class="stack"><h2>' + esc(t("replay_title")) + "</h2>" + '<div class="alert" role="alert"><h2>' + esc(t("replay_error_title")) + "</h2><p>" + esc(t("error_body")) +
-        '</p><div class="row-btns"><button type="button" class="btn" id="retry">' + esc(t("retry")) + "</button></div></div></div>";
+      main.innerHTML = head + '<div class="wrap body">' + retryHtml("replay_error_title") + "</div>";
     });
   }
 
@@ -434,52 +581,70 @@
 
   function limitsHtml() {
     var keys = ["lim_1", "lim_2", "lim_3", "lim_4", "lim_5", "lim_6", "lim_7"];
-    return '<section class="card" aria-labelledby="lim-h"><h2 id="lim-h">' + esc(t("limits_title")) + "</h2><ul class=\"limits\">" +
+    return '<section class="card limits-card" aria-labelledby="lim-h"><h2 id="lim-h">' + esc(t("limits_title")) + "</h2><ul class=\"limits\">" +
       keys.map(function (k) { return "<li>" + esc(t(k)) + "</li>"; }).join("") + "</ul></section>";
   }
 
+  // First screen: what the model does well, read from /metrics, with the cost stated in the same row.
+  function strengthsHtml(metrics) {
+    var g = L.strengths(metrics);
+    function tile(label, value, sub, cls) {
+      return '<div class="tile' + (cls ? " " + cls : "") + '"><p class="tl">' + esc(label) + '</p><p class="tv">' + esc(value) + '</p><p class="ts">' + esc(sub) + "</p></div>";
+    }
+    var fewer = g.caught.model < g.caught.bias;
+    return '<section class="card" aria-labelledby="well-h"><h2 id="well-h">' + esc(t("well_title")) + '</h2><p class="small">' + esc(t("well_intro")) + '</p><div class="tiles">' +
+      tile(t("well_mae"), num(g.mae.model, 2) + " \u00B0C", f("well_mae_sub", { bias: num(g.mae.bias, 2), raw: num(g.mae.raw, 2) })) +
+      tile(t("well_brier"), f("well_levels", { n: g.brierBetter }), t("well_brier_sub")) +
+      tile(t("well_fa"), f("well_pair", { a: g.falseAlarms.model, b: g.falseAlarms.bias }), t("well_fa_sub")) +
+      tile(t("well_caught"), f("well_pair", { a: g.caught.model, b: g.caught.bias }), t(fewer ? "well_caught_fewer" : "well_caught_more"), fewer ? "cost" : "") +
+      "</div></section>";
+  }
+
   function renderAccuracy() {
-    var token = ++state.token, main = $("main");
+    var token = ++state.token, main = $("main"), head = pageHead("acc_title", "acc_intro", true);
     setBanner("");
-    main.innerHTML = '<div class="stack"><h2>' + esc(t("acc_title")) + '</h2><div class="skeleton" role="status" aria-label="' + esc(t("acc_loading")) + '"></div></div>';
+    main.innerHTML = head + '<div class="wrap body"><div class="skeleton" role="status" aria-label="' + esc(t("acc_loading")) + '"></div></div>';
     loadAccuracy().then(function (res) {
       if (token !== state.token) return;
-      var m = res.metrics, p = m.primary;
-      if (res.seed) setBanner('<div class="banner" role="status"><strong>' + esc(f("seed_banner", { when: L.fmtIssued(res.seed.generated_at, t("months")) })) + "</strong></div>");
-      main.innerHTML = '<div class="stack"><h2>' + esc(t("acc_title")) + "</h2><p>" + esc(t("acc_intro")) + "</p>" +
-        limitsHtml() +
-        '<section class="card" aria-labelledby="hl-h"><h3 id="hl-h">' + esc(t("hl_lowo_title")) + "</h3><p class=\"small\">" + esc(t("hl_lowo_note")) + "</p>" + headlineTable(p.leave_one_winter_out.all_deployed) + "<p class=\"small\">" + esc(t("hl_read")) + "</p></section>" +
-        '<section class="card"><h3>' + esc(f("hl_final_title", { winters: (p.final_test.test_winters || []).join(", ") })) + "</h3><p class=\"small\">" + esc(t("hl_final_note")) + "</p>" + headlineTable(p.final_test.all_deployed) + "</section>" +
-        '<section class="card"><h3>' + esc(t("sp_title")) + "</h3><p class=\"small\">" + esc(t("sp_note")) + "</p><h4>" + esc(t("hl_lowo_short")) + "</h4>" + spellsTable(p.leave_one_winter_out) +
-        "<h4>" + esc(f("hl_final_title", { winters: (p.final_test.test_winters || []).join(", ") })) + "</h4>" + spellsTable(p.final_test) + '<p class="small">' + esc(t("sp_warn")) + "</p></section>" +
-        '<div class="note warn"><strong>' + esc(t("tr_title")) + "</strong> " + esc(t("tr_note")) + "</div>" +
-        tradeoffCard(m.tradeoff_descriptive, "leave_one_winter_out", "hl_lowo_short") + tradeoffCard(m.tradeoff_descriptive, "final_test", "tr_final") +
+      var m = res.metrics, p = m.primary, finalTitle = f("hl_final_title", { winters: (p.final_test.test_winters || []).join(", ") });
+      seedBanner(res.seed);
+      main.innerHTML = head + '<div class="wrap body fade"><div class="stack">' +
+        strengthsHtml(m) + limitsHtml() +
+        '<div class="grid2">' +
+        '<section class="card" aria-labelledby="hl-h"><h3 id="hl-h">' + esc(t("hl_lowo_title")) + "</h3><p class=\"small\">" + esc(t("hl_lowo_note")) + "</p>" + headlineTable(p.leave_one_winter_out.all_deployed) + "</section>" +
+        '<section class="card"><h3>' + esc(finalTitle) + "</h3><p class=\"small\">" + esc(t("hl_final_note")) + "</p>" + headlineTable(p.final_test.all_deployed) + "</section></div>" +
+        '<p class="small">' + esc(t("hl_read")) + "</p>" +
+        "<h2>" + esc(t("sp_title")) + '</h2><p class="small">' + esc(t("sp_note")) + "</p>" +
+        '<div class="grid2"><section class="card"><h3>' + esc(t("hl_lowo_short")) + "</h3>" + spellsTable(p.leave_one_winter_out) + "</section>" +
+        '<section class="card"><h3>' + esc(finalTitle) + "</h3>" + spellsTable(p.final_test) + "</section></div>" +
+        '<div class="note warn" role="note">' + esc(t("sp_warn")) + "</div>" +
+        '<div class="note warn" role="note"><strong>' + esc(t("tr_title")) + "</strong> " + esc(t("tr_note")) + "</div>" +
+        '<div class="grid2">' + tradeoffCard(m.tradeoff_descriptive, "leave_one_winter_out", "hl_lowo_short") + tradeoffCard(m.tradeoff_descriptive, "final_test", "tr_final") + "</div>" +
         "<h2>" + esc(t("ev_stations_title")) + "</h2><p class=\"small\">" + esc(t("ev_stations_note")) + "</p>" +
-        res.locations.stations.map(stationEvidenceCard).join("") + "</div>";
+        '<div class="grid3">' + res.locations.stations.map(stationEvidenceCard).join("") + "</div></div></div>";
     }).catch(function () {
       if (token !== state.token) return;
-      main.innerHTML = '<div class="stack"><h2>' + esc(t("acc_title")) + "</h2>" + '<div class="alert" role="alert"><h2>' + esc(t("acc_error_title")) + "</h2><p>" + esc(t("error_body")) +
-        '</p><div class="row-btns"><button type="button" class="btn" id="retry">' + esc(t("retry")) + "</button></div></div></div>";
+      main.innerHTML = head + '<div class="wrap body">' + retryHtml("acc_error_title") + "</div>";
     });
   }
 
   // ---------- About ----------
   function archSvg() {
     function box(x, y, w, h, txt, cls) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" class="' + (cls || "nb") + '"/>' +
-      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 4) + '" text-anchor="middle">' + txt + "</text>"; }
+      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + (txt.indexOf("<tspan") >= 0 ? -3 : 4)) + '" text-anchor="middle">' + txt + "</text>"; }
     function arrow(x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="ar" marker-end="url(#ah)"/>'; }
     return '<svg class="arch" viewBox="0 0 340 330" role="img" aria-labelledby="arch-t arch-d"><title id="arch-t">' + esc(t("arch_title")) + '</title><desc id="arch-d">' + esc(t("arch_desc")) + "</desc>" +
       '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14181F"/></marker></defs>' +
       '<text x="6" y="14" class="hd">' + esc(t("arch_night")) + "</text>" +
-      box(6, 22, 100, 40, "EventBridge<tspan x=\"56\" dy=\"13\">Scheduler</tspan>") + arrow(106, 42, 126, 42) +
-      box(126, 22, 100, 40, "Lambda<tspan x=\"176\" dy=\"13\">forecast</tspan>") + arrow(226, 42, 246, 42) +
+      box(6, 22, 100, 40, "EventBridge<tspan x=\"56\" dy=\"12\">Scheduler</tspan>") + arrow(106, 42, 126, 42) +
+      box(126, 22, 100, 40, "Lambda<tspan x=\"176\" dy=\"12\">forecast</tspan>") + arrow(226, 42, 246, 42) +
       box(246, 22, 88, 40, "DynamoDB", "nb db") +
       arrow(176, 62, 60, 96) + arrow(176, 62, 176, 96) + arrow(176, 62, 292, 96) +
       box(6, 96, 100, 36, "Polly", "nb") + box(126, 96, 100, 36, "S3 audio", "nb db") + box(246, 96, 88, 36, "SNS email", "nb") +
       '<text x="6" y="164" class="hd">' + esc(t("arch_day")) + "</text>" +
-      box(6, 172, 100, 40, "Phone<tspan x=\"56\" dy=\"13\">browser</tspan>", "nb ph") + arrow(106, 192, 126, 192) +
-      box(126, 172, 100, 40, "API Gateway<tspan x=\"176\" dy=\"13\">HTTP API</tspan>") + arrow(226, 192, 246, 192) +
-      box(246, 172, 88, 40, "Lambda<tspan x=\"290\" dy=\"13\">API + site</tspan>") +
+      box(6, 172, 100, 40, "Phone<tspan x=\"56\" dy=\"12\">browser</tspan>", "nb ph") + arrow(106, 192, 126, 192) +
+      box(126, 172, 100, 40, "API Gateway<tspan x=\"176\" dy=\"12\">HTTP API</tspan>") + arrow(226, 192, 246, 192) +
+      box(246, 172, 88, 40, "Lambda<tspan x=\"290\" dy=\"12\">API + site</tspan>") +
       arrow(290, 212, 290, 246) + arrow(250, 212, 200, 246) +
       box(246, 246, 88, 36, "DynamoDB", "nb db") + box(126, 246, 100, 36, "S3 audio", "nb db") +
       '<text x="6" y="304" class="small2">' + esc(t("arch_foot1")) + '</text><text x="6" y="320" class="small2">' + esc(t("arch_foot2")) + "</text></svg>";
@@ -487,12 +652,13 @@
 
   function renderAbout() {
     setBanner("");
-    $("main").innerHTML = '<div class="stack"><h2>' + esc(t("about_title")) + "</h2>" +
-      '<section class="card"><p>' + esc(t("about_1")) + "</p><p style=\"margin-top:.6rem\">" + esc(t("about_2")) + "</p><p style=\"margin-top:.6rem\">" + esc(t("about_3")) + "</p></section>" +
+    $("main").innerHTML = pageHead("about_title", "", false) + '<div class="wrap body fade"><div class="grid2 about">' +
+      '<div class="stack"><section class="card"><p class="lead">' + esc(t("about_1")) + "</p><p style=\"margin-top:12px\">" + esc(t("about_2")) + "</p><p style=\"margin-top:12px\">" + esc(t("about_3")) + "</p></section>" +
       '<section class="card"><h3>' + esc(t("about_for_title")) + "</h3><p>" + esc(t("about_for")) + "</p></section>" +
-      '<section class="card"><h3>' + esc(t("about_how_title")) + "</h3><p>" + esc(t("about_how")) + "</p>" + archSvg() + "</section>" +
       '<section class="card"><h3>' + esc(t("about_credits_title")) + "</h3><ul class=\"limits\"><li>" + esc(t("cr_openmeteo")) + "</li><li>" + esc(t("cr_era5")) + "</li><li>" + esc(t("cr_noaa")) + "</li></ul></section>" +
-      '<section class="card"><p><strong>' + esc(t("built_by")) + "</strong></p><p class=\"small\" style=\"margin-top:.4rem\">" + esc(t("draft_note")) + "</p><p class=\"small\" style=\"margin-top:.4rem\">" + esc(t("not_official")) + "</p></section></div>";
+      '<section class="card"><p><strong>' + esc(t("built_by")) + "</strong></p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("draft_note")) + "</p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("not_official")) + "</p></section></div>" +
+      '<section class="card"><h3>' + esc(t("about_how_title")) + "</h3><p>" + esc(t("about_how")) + "</p>" + archSvg() + "</section>" +
+      "</div></div>";
   }
 
   // ---------- routing and events ----------
@@ -526,15 +692,25 @@
     a.play().catch(function () { btn.setAttribute("aria-pressed", "false"); status.textContent = t("audio_error"); });
   }
 
+  function choose(el) {
+    state.refocus = el.closest("#map-slot") ? "#map-slot " : ".stations ";
+    state.station = el.getAttribute("data-station"); store("station", state.station);
+    if (state.audio) { state.audio.pause(); state.audio = null; }
+    renderTonight();
+  }
   document.addEventListener("click", function (e) {
+    var st = e.target.closest("[data-station]");
+    if (st) { choose(st); return; }
     var el = e.target.closest("button");
     if (!el) return;
     if (el.hasAttribute("data-lang")) {
       state.lang = el.getAttribute("data-lang"); store("lang", state.lang); render();
-    } else if (el.hasAttribute("data-station")) {
-      state.station = el.getAttribute("data-station"); store("station", state.station); renderTonight();
-    } else if (el.id === "retry") render();
+    } else if (el.id === "retry") { state.cache = {}; locationsPromise = null; render(); }
     else if (el.hasAttribute("data-audio")) playAudio(el);
+  });
+  document.addEventListener("keydown", function (e) {
+    var st = e.target.closest && e.target.closest("#map-slot [data-station]");
+    if (st && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(st); }
   });
   window.addEventListener("hashchange", route);
   route();
