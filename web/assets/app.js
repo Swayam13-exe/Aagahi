@@ -242,7 +242,7 @@
       if (res.seed) setBanner('<div class="banner" role="status"><strong>' + esc(f("seed_banner", {
         when: L.fmtIssued(res.seed.generated_at, t("months")) })) + "</strong></div>");
       else setBanner("");
-      if (kind === "current") body = currentHtml(res.item);
+      if (kind === "current") body = (res.seed ? '<p><span class="label untested">' + esc(t("sample_label")) + "</span></p>" : "") + currentHtml(res.item);
       else body = problemHtml(kind, res.item, state.station);
       main.innerHTML = '<div class="stack">' + pickerHtml() + body + "</div>";
     }).catch(function () {
@@ -361,9 +361,138 @@
     });
   }
 
-  function renderComing() {
+  // ---------- Accuracy ----------
+  function loadAccuracy() {
+    return Promise.all([getJSON("/metrics"), getJSON("/locations")]).then(function (r) {
+      if (r[0].status >= 500 || !r[0].data.primary || r[1].status >= 500 || !r[1].data.stations) throw new Error("accuracy");
+      return { metrics: r[0].data, locations: r[1].data, seed: false };
+    }).catch(function () {
+      return loadSeed().then(function (seed) { return { metrics: seed.metrics, locations: seed.locations, seed: seed }; });
+    });
+  }
+  function num(x, d) { return x === undefined || x === null ? "\u2013" : Number(x).toFixed(d); }
+  function lowestIndex(vals) { var b = -1; vals.forEach(function (v, i) { if (v !== null && v !== undefined && (b < 0 || v < vals[b])) b = i; }); return b; }
+
+  var METHODS = [["model", "m_model"], ["bias_corrected", "m_bias"], ["raw_jma", "m_raw"]];
+  function headlineTable(block) {
+    // Rows are measures, columns are methods: four columns fit a phone without sideways scrolling.
+    var measures = [["th_mae", function (r) { return r.mae_c; }, 2]].concat(L.TRIGGER_TIERS.map(function (x) {
+      return [null, function (r) { return r.tiers[x[0]].brier; }, 4, x[0]];
+    }));
+    var body = measures.map(function (m) {
+      var vals = METHODS.map(function (k) { return m[1](block[k[0]]); }), best = lowestIndex(vals);
+      return "<tr><th scope=\"row\">" + (m[3] ? esc(f("th_brier", { tier: t("tier_" + m[3]) })) : esc(t(m[0]))) + "</th>" +
+        vals.map(function (v, i) { return "<td" + (i === best ? ' class="best"' : "") + ">" + num(v, m[2]) + (i === best ? " \u2605" : "") + "</td>"; }).join("") + "</tr>";
+    }).join("");
+    var cover = "<tr><th scope=\"row\">" + esc(t("th_cover")) + "</th>" + METHODS.map(function (k) {
+      return "<td>" + (k[0] === "raw_jma" ? "\u2013" : Math.round(block[k[0]].coverage_80 * 100) + "%") + "</td>"; }).join("") + "</tr>";
+    return '<div class="tablewrap" tabindex="0" role="group" aria-label="' + esc(t("acc_scroll")) + '"><table><thead><tr><th scope="col"><span class="sr">' + esc(t("th_method")) + "</span></th>" +
+      METHODS.map(function (k) { return '<th scope="col">' + esc(t(k[1])) + "</th>"; }).join("") + "</tr></thead><tbody>" + body + cover + "</tbody></table></div>";
+  }
+
+  function spellsTable(primary) {
+    var rows = "";
+    [["all_deployed", "scope_all"], ["without_churu_bikaner", "scope_without"]].forEach(function (sc) {
+      var b = primary[sc[0]];
+      rows += '<tr class="grp"><th scope="colgroup" colspan="4">' + esc(t(sc[1])) + "</th></tr>";
+      L.TRIGGER_TIERS.forEach(function (x) {
+        var tm = b.model.tiers[x[0]], tb = b.bias_corrected.tiers[x[0]];
+        rows += '<tr><th scope="row" style="' + style(x[0]) + '">' + glyph(x[0]) + esc(t("tier_" + x[0])) + "</th><td>" + tm.spells + "</td><td>" +
+          tm.spells_caught + " / " + tm.false_alarm_spells + "</td><td>" + tb.spells_caught + " / " + tb.false_alarm_spells + "</td></tr>";
+      });
+    });
+    return '<div class="tablewrap" tabindex="0" role="group" aria-label="' + esc(t("acc_scroll")) + '"><table><thead><tr><th scope="col">' + esc(t("th_tier")) + '</th><th scope="col">' + esc(t("th_spells")) +
+      '</th><th scope="col">' + esc(t("th_model_cf")) + '</th><th scope="col">' + esc(t("th_bias_cf")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  }
+
+  function tradeoffTable(block, tier, triggers) {
+    var rows = triggers.map(function (g) {
+      var key = g.toFixed(2), m = block[tier].model[key], b = block[tier].bias_corrected[key];
+      return "<tr" + (Math.abs(g - 0.3) < 1e-9 ? ' class="product"' : "") + '><th scope="row">' + Math.round(g * 100) + "%" + (Math.abs(g - 0.3) < 1e-9 ? " \u25C0 " + esc(t("th_product")) : "") + "</th><td>" + m.caught + " / " + m.missed + " / " + m.false_alarm_spells + "</td><td>" + b.caught + " / " + b.missed + " / " + b.false_alarm_spells + "</td></tr>";
+    }).join("");
+    var sp = block[tier].model[triggers[0].toFixed(2)].spells;
+    return "<p class=\"small\">" + esc(f("tr_spells", { n: sp })) + '</p><div class="tablewrap" tabindex="0" role="group" aria-label="' + esc(t("acc_scroll")) + '"><table><thead><tr><th scope="col">' + esc(t("th_trigger")) + '</th><th scope="col">' + esc(t("m_model")) + '</th><th scope="col">' + esc(t("m_bias")) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
+  }
+
+  function tradeoffCard(tr, evalKey, titleKey) {
+    var block = tr[evalKey];
+    return '<section class="card"><h3>' + esc(t(titleKey)) + "</h3>" +
+      L.TRIGGER_TIERS.map(function (x, i) {
+        return "<details" + (x[0] === "frost_possible" ? " open" : "") + "><summary style=\"" + style(x[0]) + "\">" + glyph(x[0]) + "<span>" + esc(t("tier_" + x[0])) + " (" + x[1] + "\u00B0)</span></summary>" + tradeoffTable(block, x[0], tr.triggers) + "</details>";
+      }).join("") + "</section>";
+  }
+
+  function stationEvidenceCard(st) {
+    var rows = L.TRIGGER_TIERS.map(function (x) {
+      var ev = st.evidence[x[0]], lab = ev && ev.label ? ev.label : "untested";
+      var line = lab === "untested" ? t("evidence_untested") : f("ev_counts", { caught: ev.spells_caught, spells: ev.spells, false_alarms: ev.false_alarm_spells });
+      return "<li style=\"" + style(x[0]) + "\">" + glyph(x[0]) + "<strong>" + esc(t("tier_" + x[0])) + ":</strong> <span class=\"label " + esc(lab) + " lab-sm\">" + esc(t("label_" + lab)) + "</span>" +
+        '<span class="small block">' + esc(line) + "</span></li>";
+    }).join("");
+    return '<article class="card night"><h3>' + esc(t("st_" + st.id)) + ' <span class="small">' + st.crops.map(function (c) { return esc(t("crop_" + c)); }).join(", ") + '</span></h3><ul class="outs">' + rows + "</ul></article>";
+  }
+
+  function limitsHtml() {
+    var keys = ["lim_1", "lim_2", "lim_3", "lim_4", "lim_5", "lim_6", "lim_7"];
+    return '<section class="card" aria-labelledby="lim-h"><h2 id="lim-h">' + esc(t("limits_title")) + "</h2><ul class=\"limits\">" +
+      keys.map(function (k) { return "<li>" + esc(t(k)) + "</li>"; }).join("") + "</ul></section>";
+  }
+
+  function renderAccuracy() {
+    var token = ++state.token, main = $("main");
     setBanner("");
-    $("main").innerHTML = '<div class="stack"><h2>' + esc(t("nav_" + state.route)) + "</h2><p>" + esc(t("coming")) + "</p></div>";
+    main.innerHTML = '<div class="stack"><h2>' + esc(t("acc_title")) + '</h2><div class="skeleton" role="status" aria-label="' + esc(t("acc_loading")) + '"></div></div>';
+    loadAccuracy().then(function (res) {
+      if (token !== state.token) return;
+      var m = res.metrics, p = m.primary;
+      if (res.seed) setBanner('<div class="banner" role="status"><strong>' + esc(f("seed_banner", { when: L.fmtIssued(res.seed.generated_at, t("months")) })) + "</strong></div>");
+      main.innerHTML = '<div class="stack"><h2>' + esc(t("acc_title")) + "</h2><p>" + esc(t("acc_intro")) + "</p>" +
+        limitsHtml() +
+        '<section class="card" aria-labelledby="hl-h"><h3 id="hl-h">' + esc(t("hl_lowo_title")) + "</h3><p class=\"small\">" + esc(t("hl_lowo_note")) + "</p>" + headlineTable(p.leave_one_winter_out.all_deployed) + "<p class=\"small\">" + esc(t("hl_read")) + "</p></section>" +
+        '<section class="card"><h3>' + esc(f("hl_final_title", { winters: (p.final_test.test_winters || []).join(", ") })) + "</h3><p class=\"small\">" + esc(t("hl_final_note")) + "</p>" + headlineTable(p.final_test.all_deployed) + "</section>" +
+        '<section class="card"><h3>' + esc(t("sp_title")) + "</h3><p class=\"small\">" + esc(t("sp_note")) + "</p><h4>" + esc(t("hl_lowo_short")) + "</h4>" + spellsTable(p.leave_one_winter_out) +
+        "<h4>" + esc(f("hl_final_title", { winters: (p.final_test.test_winters || []).join(", ") })) + "</h4>" + spellsTable(p.final_test) + '<p class="small">' + esc(t("sp_warn")) + "</p></section>" +
+        '<div class="note warn"><strong>' + esc(t("tr_title")) + "</strong> " + esc(t("tr_note")) + "</div>" +
+        tradeoffCard(m.tradeoff_descriptive, "leave_one_winter_out", "hl_lowo_short") + tradeoffCard(m.tradeoff_descriptive, "final_test", "tr_final") +
+        "<h2>" + esc(t("ev_stations_title")) + "</h2><p class=\"small\">" + esc(t("ev_stations_note")) + "</p>" +
+        res.locations.stations.map(stationEvidenceCard).join("") + "</div>";
+    }).catch(function () {
+      if (token !== state.token) return;
+      main.innerHTML = '<div class="stack"><h2>' + esc(t("acc_title")) + "</h2>" + '<div class="alert" role="alert"><h2>' + esc(t("acc_error_title")) + "</h2><p>" + esc(t("error_body")) +
+        '</p><div class="row-btns"><button type="button" class="btn" id="retry">' + esc(t("retry")) + "</button></div></div></div>";
+    });
+  }
+
+  // ---------- About ----------
+  function archSvg() {
+    function box(x, y, w, h, txt, cls) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" class="' + (cls || "nb") + '"/>' +
+      '<text x="' + (x + w / 2) + '" y="' + (y + h / 2 + 4) + '" text-anchor="middle">' + txt + "</text>"; }
+    function arrow(x1, y1, x2, y2) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="ar" marker-end="url(#ah)"/>'; }
+    return '<svg class="arch" viewBox="0 0 340 330" role="img" aria-labelledby="arch-t arch-d"><title id="arch-t">' + esc(t("arch_title")) + '</title><desc id="arch-d">' + esc(t("arch_desc")) + "</desc>" +
+      '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#14181F"/></marker></defs>' +
+      '<text x="6" y="14" class="hd">' + esc(t("arch_night")) + "</text>" +
+      box(6, 22, 100, 40, "EventBridge<tspan x=\"56\" dy=\"13\">Scheduler</tspan>") + arrow(106, 42, 126, 42) +
+      box(126, 22, 100, 40, "Lambda<tspan x=\"176\" dy=\"13\">forecast</tspan>") + arrow(226, 42, 246, 42) +
+      box(246, 22, 88, 40, "DynamoDB", "nb db") +
+      arrow(176, 62, 60, 96) + arrow(176, 62, 176, 96) + arrow(176, 62, 292, 96) +
+      box(6, 96, 100, 36, "Polly", "nb") + box(126, 96, 100, 36, "S3 audio", "nb db") + box(246, 96, 88, 36, "SNS email", "nb") +
+      '<text x="6" y="164" class="hd">' + esc(t("arch_day")) + "</text>" +
+      box(6, 172, 100, 40, "Phone<tspan x=\"56\" dy=\"13\">browser</tspan>", "nb ph") + arrow(106, 192, 126, 192) +
+      box(126, 172, 100, 40, "API Gateway<tspan x=\"176\" dy=\"13\">HTTP API</tspan>") + arrow(226, 192, 246, 192) +
+      box(246, 172, 88, 40, "Lambda<tspan x=\"290\" dy=\"13\">API + site</tspan>") +
+      arrow(290, 212, 290, 246) + arrow(250, 212, 200, 246) +
+      box(246, 246, 88, 36, "DynamoDB", "nb db") + box(126, 246, 100, 36, "S3 audio", "nb db") +
+      '<text x="6" y="304" class="small2">' + esc(t("arch_foot1")) + '</text><text x="6" y="320" class="small2">' + esc(t("arch_foot2")) + "</text></svg>";
+  }
+
+  function renderAbout() {
+    setBanner("");
+    $("main").innerHTML = '<div class="stack"><h2>' + esc(t("about_title")) + "</h2>" +
+      '<section class="card"><p>' + esc(t("about_1")) + "</p><p style=\"margin-top:.6rem\">" + esc(t("about_2")) + "</p><p style=\"margin-top:.6rem\">" + esc(t("about_3")) + "</p></section>" +
+      '<section class="card"><h3>' + esc(t("about_for_title")) + "</h3><p>" + esc(t("about_for")) + "</p></section>" +
+      '<section class="card"><h3>' + esc(t("about_how_title")) + "</h3><p>" + esc(t("about_how")) + "</p>" + archSvg() + "</section>" +
+      '<section class="card"><h3>' + esc(t("about_credits_title")) + "</h3><ul class=\"limits\"><li>" + esc(t("cr_openmeteo")) + "</li><li>" + esc(t("cr_era5")) + "</li><li>" + esc(t("cr_noaa")) + "</li></ul></section>" +
+      '<section class="card"><p><strong>' + esc(t("built_by")) + "</strong></p><p class=\"small\" style=\"margin-top:.4rem\">" + esc(t("draft_note")) + "</p><p class=\"small\" style=\"margin-top:.4rem\">" + esc(t("not_official")) + "</p></section></div>";
   }
 
   // ---------- routing and events ----------
@@ -372,7 +501,8 @@
     if (state.audio) { state.audio.pause(); state.audio = null; }
     if (state.route === "tonight") renderTonight();
     else if (state.route === "replay") renderReplay();
-    else renderComing();
+    else if (state.route === "accuracy") renderAccuracy();
+    else renderAbout();
   }
   function route() {
     var r = (location.hash.replace(/^#\/?/, "") || "tonight");

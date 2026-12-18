@@ -119,3 +119,31 @@ details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: 
 .outs .ico { display: inline-block; width: 1.3rem; text-align: center; font-weight: 700; }
 .outs .miss { background: #F9DED2; } .outs .false_alarm { background: #FFE9A6; } .outs .hit { background: #DCEBDC; }
 .rule { white-space: pre-wrap; font-size: .8rem; font-family: var(--font); margin: .5rem 0 0; }
+
+/* accuracy and about */
+h4 { font-size: .9rem; margin: .9rem 0 .2rem; color: var(--indigo); }
+.tablewrap { overflow-x: auto; margin-top: .5rem; border: 2px solid var(--muted); border-radius: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: .78rem; }
+th, td { padding: .4rem .5rem; text-align: left; border-bottom: 1px solid var(--muted); vertical-align: top; }
+thead th { background: var(--muted); font-weight: 700; }
+tbody th { font-weight: 700; }
+td.best { font-weight: 700; background: #E5EEDF; }
+tr.product th, tr.product td { background: #FFF3C4; font-weight: 700; }
+td .g { color: var(--tc); -webkit-text-stroke: 1px var(--ink); margin-right: .2rem; }
+details > summary .g { color: var(--tc); -webkit-text-stroke: 1px var(--ink); margin-right: .4rem; }
+.limits { margin: .4rem 0 0; padding-left: 1.2rem; }
+.limits li { margin-top: .5rem; font-size: .92rem; }
+.card > h3 + .small { margin-bottom: .3rem; }
+.arch { width: 100%; height: auto; margin-top: .6rem; }
+.arch text { font-family: var(--font); font-size: 11px; fill: var(--ink); }
+.arch .hd { font-weight: 700; fill: var(--indigo); font-size: 12px; }
+.arch .small2 { font-size: 10px; fill: var(--ink-soft); }
+.arch .nb { fill: var(--card); stroke: var(--indigo); stroke-width: 2; }
+.arch .db { fill: #E5EEDF; } .arch .ph { fill: #FFE9A6; }
+.arch .ar { stroke: var(--ink); stroke-width: 1.5; }
+.sr { position: absolute; left: -9999px; }
+tr.grp th { background: var(--muted); font-size: .8rem; color: var(--indigo); }
+th[scope="row"] .g { color: var(--tc); -webkit-text-stroke: 1px var(--ink); margin-right: .2rem; }
+.lab-sm { font-size: .8rem; padding: 0 .5rem; }
+.block { display: block; margin-top: .15rem; }
+.outs li .g { color: var(--tc); -webkit-text-stroke: 1px var(--ink); margin-right: .2rem; }

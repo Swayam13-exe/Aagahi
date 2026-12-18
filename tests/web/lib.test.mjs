@@ -82,10 +82,30 @@ test("the temperature scale and helpers behave", () => {
   assert.deepEqual(Lib.reached({ watch: 0.71, frost_possible: 0.294, frost_likely: 0 }, 0.3), ["watch"]);
 });
 
-test("Hindi and Gujarati cover the English keys; missing keys are reported", () => {
-  const missing = (lang) => Object.keys(S.en).filter((k) => S[lang][k] === undefined);
-  const hi = missing("hi");
-  console.log("hi missing:", hi.length, hi.join(","));
-  console.log("gu missing:", missing("gu").length);
-  assert.deepEqual(hi.filter((k) => k !== "app_name"), []); // the brand name is Latin in every language
+test("Hindi and Gujarati cover every English key with the same {placeholders}", () => {
+  const holes = (v) => (String(v).match(/\{\w+\}/g) || []).sort().join();
+  for (const lang of ["hi", "gu"]) {
+    const missing = Object.keys(S.en).filter((k) => S[lang][k] === undefined && k !== "app_name"); // the brand name is Latin in every language
+    assert.deepEqual(missing, [], `${lang} is missing keys`);
+    for (const k of Object.keys(S.en)) {
+      if (S[lang][k] !== undefined && typeof S.en[k] === "string") assert.equal(holes(S[lang][k]), holes(S.en[k]), `${lang}.${k} placeholders differ from English`);
+    }
+  }
+});
+
+test("the bundled seed snapshot has the shapes the app reads and is marked as sample data", async () => {
+  const fs = await import("node:fs");
+  const seed = JSON.parse(fs.readFileSync(new URL("../../web/assets/seed.json", import.meta.url), "utf-8"));
+  assert.equal(seed.sample, true);
+  assert.ok(seed.generated_at);
+  for (const id of Lib.STATIONS) {
+    const item = seed.forecasts[id];
+    assert.ok(item && item.warned_tier && item.advisory && item.evidence && item.probabilities, `forecast ${id}`);
+    for (const lang of ["en", "hi", "gu"]) assert.ok(item.advisory[lang], `${id} advisory ${lang}`);
+  }
+  assert.equal(seed.replay.nights.length, 10);
+  assert.equal(seed.locations.stations.length, 6);
+  for (const ev of ["leave_one_winter_out", "final_test"]) for (const scope of ["all_deployed", "without_churu_bikaner"])
+    for (const m of ["model", "bias_corrected", "raw_jma"]) assert.ok(seed.metrics.primary[ev][scope][m].tiers.watch.brier !== undefined);
+  assert.ok(seed.metrics.tradeoff_descriptive.final_test.watch.model["0.30"]);
 });
