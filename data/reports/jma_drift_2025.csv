@@ -1,0 +1,9 @@
+station,earlier_min_c,earlier_max_c,earlier_mean_c,winter_2025_26_c,mornings_2025_26,outside_earlier_range
+barmer,-1.72,3.83,-0.24,-0.76,120,False
+bhuj,-2.74,0.42,-1.0,0.51,120,True
+bikaner,-1.57,3.04,0.38,0.31,120,False
+churu,-6.49,-1.96,-3.57,-1.65,120,True
+deesa,-2.27,1.04,-0.11,2.3,120,True
+jaisalmer,-0.03,3.78,2.21,0.25,120,False
+jodhpur,-2.52,0.6,-0.7,1.39,120,True
+naliya,-2.86,0.33,-1.32,-0.09,120,False

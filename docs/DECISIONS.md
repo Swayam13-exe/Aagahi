@@ -179,3 +179,22 @@ Raw JMA caught 29 of the 38 Frost likely spells, also more than the model. On th
 The deployable model is trained on all nine winters. Its skill is the evaluation above, not measured on itself.
 
 **The replay** (10 nights, `data/artifacts/replay.json`): Churu's onset morning, 14 January 2023, was a miss. The forecast median was 6.7 °C and the thermometer read -0.7 °C. JMA said 6.7 °C too. The coldest mornings of both January 2023 spells were hits at every tier. The coldest mornings at Bikaner (2.4 °C) and Jaisalmer (4.7 °C) in 2023-24, and at Jaisalmer in 2024-25, were all missed. The worst Frost possible false alarm was Churu on 21 December 2024, at 75% probability, on a morning that reached 6.7 °C.
+
+## 2026-12-18: Diagnostic: JMA ran warmer in winter 2025-26 (not used for training)
+
+There is no station target for 2025-26, because NOAA's files stop in August 2025. So we compared JMA's raw forecast minimum with ERA5 at each station point, winter by winter, for 2016-17 to 2025-26 (`scripts/diagnose_2025.py`, `data/reports/jma_drift_2025.csv`). Nothing from 2025-26 is used for training.
+
+In 2025-26, JMA minus ERA5 was higher than in any of the nine earlier winters at Churu, Deesa, Jodhpur and Bhuj:
+
+| Station | Earlier winters | 2025-26 |
+| --- | --- | --- |
+| Churu | -6.5 to -2.0 °C | -1.7 °C |
+| Deesa | -2.3 to +1.0 °C | +2.3 °C |
+| Jodhpur | -2.5 to +0.6 °C | +1.4 °C |
+| Bhuj | -2.7 to +0.4 °C | +0.5 °C |
+
+It was also about 1.2 °C above the earlier average at Naliya. It was lower than average at Jaisalmer (2.0 °C lower) and Barmer (0.5 °C lower).
+
+**What it means.** If JMA was also warmer than the thermometers that winter, the model would have forecast too warm, and missed cold mornings, at those stations. The comparison cannot say whether that happened. ERA5 is warm-biased against these stations, so this measures JMA's drift relative to ERA5, not its error at the thermometer. We did not look for a cause.
+
+**What to do.** Check the model against station data for 2025-26 as soon as NOAA publishes it, before trusting the evidence labels for the current winter. Meanwhile, compare live forecasts with ERA5 as it arrives.
