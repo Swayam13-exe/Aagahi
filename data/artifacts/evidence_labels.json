@@ -1,5 +1,6 @@
 {
  "source": "leave-one-winter-out over 2016-17 to 2024-25 (primary, temporal)",
+ "note": "A 'tested' label means enough cold spells to judge the warning, not that the warning works. Always show `summary` next to the label.",
  "rule": "tested: >= 10 distinct cold spells over >= 3 winters; thin: at least 1 spell; untested: none",
  "warn_probability": 0.3,
  "stations": {
@@ -18,7 +19,8 @@
      "cold_mornings": 345,
      "spells_caught": 81,
      "spells_missed": 12,
-     "false_alarm_spells": 14
+     "false_alarm_spells": 14,
+     "summary": "Tested on 93 cold spells in 9 of 9 winters; caught 81; 14 false-alarm spells."
     },
     "frost_possible": {
      "name": "Frost possible",
@@ -29,7 +31,8 @@
      "cold_mornings": 171,
      "spells_caught": 43,
      "spells_missed": 15,
-     "false_alarm_spells": 17
+     "false_alarm_spells": 17,
+     "summary": "Tested on 58 cold spells in 9 of 9 winters; caught 43; 17 false-alarm spells."
     },
     "frost_likely": {
      "name": "Frost likely",
@@ -40,7 +43,8 @@
      "cold_mornings": 82,
      "spells_caught": 24,
      "spells_missed": 11,
-     "false_alarm_spells": 6
+     "false_alarm_spells": 6,
+     "summary": "Tested on 35 cold spells in 9 of 9 winters; caught 24; 6 false-alarm spells."
     }
    }
   },
@@ -60,7 +64,8 @@
      "cold_mornings": 56,
      "spells_caught": 14,
      "spells_missed": 14,
-     "false_alarm_spells": 14
+     "false_alarm_spells": 14,
+     "summary": "Tested on 28 cold spells in 7 of 9 winters; caught 14; 14 false-alarm spells."
     },
     "frost_possible": {
      "name": "Frost possible",
@@ -71,7 +76,8 @@
      "cold_mornings": 19,
      "spells_caught": 1,
      "spells_missed": 9,
-     "false_alarm_spells": 4
+     "false_alarm_spells": 4,
+     "summary": "Tested on 10 cold spells in 4 of 9 winters; caught 1; 4 false-alarm spells."
     },
     "frost_likely": {
      "name": "Frost likely",
@@ -82,7 +88,8 @@
      "cold_mornings": 5,
      "spells_caught": 0,
      "spells_missed": 3,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "Tested on 3 cold spells in 1 of 9 winters; caught 0; 0 false-alarm spells."
     }
    }
   },
@@ -102,7 +109,8 @@
      "cold_mornings": 46,
      "spells_caught": 11,
      "spells_missed": 15,
-     "false_alarm_spells": 6
+     "false_alarm_spells": 6,
+     "summary": "Tested on 26 cold spells in 8 of 9 winters; caught 11; 6 false-alarm spells."
     },
     "frost_possible": {
      "name": "Frost possible",
@@ -113,7 +121,8 @@
      "cold_mornings": 7,
      "spells_caught": 1,
      "spells_missed": 1,
-     "false_alarm_spells": 2
+     "false_alarm_spells": 2,
+     "summary": "Tested on 2 cold spells in 2 of 9 winters; caught 1; 2 false-alarm spells."
     },
     "frost_likely": {
      "name": "Frost likely",
@@ -124,7 +133,8 @@
      "cold_mornings": 0,
      "spells_caught": 0,
      "spells_missed": 0,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "No Frost likely cold spell (<= 2 C) in 9 winters of testing, so this warning has never been checked at this location."
     }
    }
   },
@@ -144,7 +154,8 @@
      "cold_mornings": 19,
      "spells_caught": 4,
      "spells_missed": 8,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "Tested on 12 cold spells in 7 of 9 winters; caught 4; 0 false-alarm spells."
     },
     "frost_possible": {
      "name": "Frost possible",
@@ -155,7 +166,8 @@
      "cold_mornings": 0,
      "spells_caught": 0,
      "spells_missed": 0,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "No Frost possible cold spell (<= 4 C) in 9 winters of testing, so this warning has never been checked at this location."
     },
     "frost_likely": {
      "name": "Frost likely",
@@ -166,7 +178,8 @@
      "cold_mornings": 0,
      "spells_caught": 0,
      "spells_missed": 0,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "No Frost likely cold spell (<= 2 C) in 9 winters of testing, so this warning has never been checked at this location."
     }
    }
   },
@@ -186,7 +199,8 @@
      "cold_mornings": 3,
      "spells_caught": 0,
      "spells_missed": 3,
-     "false_alarm_spells": 1
+     "false_alarm_spells": 1,
+     "summary": "Tested on 3 cold spells in 3 of 9 winters; caught 0; 1 false-alarm spell."
     },
     "frost_possible": {
      "name": "Frost possible",
@@ -197,7 +211,8 @@
      "cold_mornings": 0,
      "spells_caught": 0,
      "spells_missed": 0,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "No Frost possible cold spell (<= 4 C) in 9 winters of testing, so this warning has never been checked at this location."
     },
     "frost_likely": {
      "name": "Frost likely",
@@ -208,7 +223,8 @@
      "cold_mornings": 0,
      "spells_caught": 0,
      "spells_missed": 0,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "No Frost likely cold spell (<= 2 C) in 9 winters of testing, so this warning has never been checked at this location."
     }
    }
   },
@@ -228,7 +244,8 @@
      "cold_mornings": 1,
      "spells_caught": 0,
      "spells_missed": 1,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "Tested on 1 cold spell in 1 of 9 winters; caught 0; 0 false-alarm spells."
     },
     "frost_possible": {
      "name": "Frost possible",
@@ -239,7 +256,8 @@
      "cold_mornings": 0,
      "spells_caught": 0,
      "spells_missed": 0,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "No Frost possible cold spell (<= 4 C) in 9 winters of testing, so this warning has never been checked at this location."
     },
     "frost_likely": {
      "name": "Frost likely",
@@ -250,7 +268,8 @@
      "cold_mornings": 0,
      "spells_caught": 0,
      "spells_missed": 0,
-     "false_alarm_spells": 0
+     "false_alarm_spells": 0,
+     "summary": "No Frost likely cold spell (<= 2 C) in 9 winters of testing, so this warning has never been checked at this location."
     }
    }
   }

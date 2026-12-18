@@ -118,9 +118,40 @@ Per station (model):
 | jaisalmer | 234 | 1.369 | 1.645 | 3.334 | 0.692 | 0/8, 0 | 0/0, 0 | 0/0, 0 |
 | jodhpur | 234 | 1.128 | 1.174 | 1.16 | 0.838 | 0/1, 0 | 0/0, 0 | 0/0, 0 |
 
+## Trigger trade-off (descriptive)
+
+Cells are spells caught / spells missed / false-alarm spells at each probability trigger. This
+is **descriptive**: it is computed on the same out-of-sample predictions as the headline
+results, so it is not a pre-declared claim. The product trigger stays at
+30%; nothing here changes it. Raw JMA gives only 0 or 1, so it has no
+trigger to vary.
+
+Leave one winter out:
+
+| tier | method | spells | >= 10% | >= 20% | >= 30% | >= 50% |
+| --- | --- | --- | --- | --- | --- | --- |
+| Watch | Model (calibrated) | 163 | 141 / 22 / 106 | 123 / 40 / 68 | 110 / 53 / 35 | 89 / 74 / 15 |
+| Watch | Baseline: bias-corrected JMA | 163 | 139 / 24 / 201 | 131 / 32 / 140 | 118 / 45 / 104 | 97 / 66 / 57 |
+| Frost possible | Model (calibrated) | 70 | 60 / 10 / 66 | 51 / 19 / 38 | 45 / 25 / 23 | 34 / 36 / 10 |
+| Frost possible | Baseline: bias-corrected JMA | 70 | 58 / 12 / 142 | 55 / 15 / 89 | 52 / 18 / 57 | 38 / 32 / 46 |
+| Frost likely | Model (calibrated) | 38 | 31 / 7 / 27 | 28 / 10 / 10 | 24 / 14 / 6 | 14 / 24 / 5 |
+| Frost likely | Baseline: bias-corrected JMA | 38 | 34 / 4 / 73 | 31 / 7 / 52 | 30 / 8 / 41 | 29 / 9 / 22 |
+
+Final test (2023-24 and 2024-25):
+
+| tier | method | spells | >= 10% | >= 20% | >= 30% | >= 50% |
+| --- | --- | --- | --- | --- | --- | --- |
+| Watch | Model (calibrated) | 36 | 30 / 6 / 25 | 25 / 11 / 16 | 21 / 15 / 7 | 17 / 19 / 5 |
+| Watch | Baseline: bias-corrected JMA | 36 | 29 / 7 / 34 | 29 / 7 / 20 | 27 / 9 / 17 | 17 / 19 / 7 |
+| Frost possible | Model (calibrated) | 11 | 9 / 2 / 16 | 7 / 4 / 10 | 5 / 6 / 6 | 4 / 7 / 1 |
+| Frost possible | Baseline: bias-corrected JMA | 11 | 8 / 3 / 23 | 5 / 6 / 12 | 5 / 6 / 11 | 2 / 9 / 6 |
+| Frost likely | Model (calibrated) | 4 | 3 / 1 / 4 | 3 / 1 / 0 | 3 / 1 / 0 | 0 / 4 / 2 |
+| Frost likely | Baseline: bias-corrected JMA | 4 | 4 / 0 / 15 | 3 / 1 / 8 | 3 / 1 / 6 | 3 / 1 / 3 |
+
 ## Evidence labels (from Primary 1)
 
-tested: >= 10 distinct cold spells over >= 3 winters; thin: at least 1 spell; untested: none.
+tested: >= 10 distinct cold spells over >= 3 winters; thin: at least 1 spell; untested: none. "Tested" means enough cold spells to judge the warning, not that the
+warning works: read the counts in the summary.
 
 | station | crops | Watch | Frost possible | Frost likely |
 | --- | --- | --- | --- | --- |

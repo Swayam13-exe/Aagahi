@@ -6478,6 +6478,343 @@
    }
   }
  },
+ "tradeoff_descriptive": {
+  "note": "Descriptive. Computed on the same out-of-sample predictions as the headline results, not a pre-declared claim. The product trigger stays at 30%.",
+  "triggers": [
+   0.1,
+   0.2,
+   0.3,
+   0.5
+  ],
+  "leave_one_winter_out": {
+   "watch": {
+    "model": {
+     "0.10": {
+      "spells": 163,
+      "caught": 141,
+      "missed": 22,
+      "false_alarm_spells": 106
+     },
+     "0.20": {
+      "spells": 163,
+      "caught": 123,
+      "missed": 40,
+      "false_alarm_spells": 68
+     },
+     "0.30": {
+      "spells": 163,
+      "caught": 110,
+      "missed": 53,
+      "false_alarm_spells": 35
+     },
+     "0.50": {
+      "spells": 163,
+      "caught": 89,
+      "missed": 74,
+      "false_alarm_spells": 15
+     }
+    },
+    "bias_corrected": {
+     "0.10": {
+      "spells": 163,
+      "caught": 139,
+      "missed": 24,
+      "false_alarm_spells": 201
+     },
+     "0.20": {
+      "spells": 163,
+      "caught": 131,
+      "missed": 32,
+      "false_alarm_spells": 140
+     },
+     "0.30": {
+      "spells": 163,
+      "caught": 118,
+      "missed": 45,
+      "false_alarm_spells": 104
+     },
+     "0.50": {
+      "spells": 163,
+      "caught": 97,
+      "missed": 66,
+      "false_alarm_spells": 57
+     }
+    }
+   },
+   "frost_possible": {
+    "model": {
+     "0.10": {
+      "spells": 70,
+      "caught": 60,
+      "missed": 10,
+      "false_alarm_spells": 66
+     },
+     "0.20": {
+      "spells": 70,
+      "caught": 51,
+      "missed": 19,
+      "false_alarm_spells": 38
+     },
+     "0.30": {
+      "spells": 70,
+      "caught": 45,
+      "missed": 25,
+      "false_alarm_spells": 23
+     },
+     "0.50": {
+      "spells": 70,
+      "caught": 34,
+      "missed": 36,
+      "false_alarm_spells": 10
+     }
+    },
+    "bias_corrected": {
+     "0.10": {
+      "spells": 70,
+      "caught": 58,
+      "missed": 12,
+      "false_alarm_spells": 142
+     },
+     "0.20": {
+      "spells": 70,
+      "caught": 55,
+      "missed": 15,
+      "false_alarm_spells": 89
+     },
+     "0.30": {
+      "spells": 70,
+      "caught": 52,
+      "missed": 18,
+      "false_alarm_spells": 57
+     },
+     "0.50": {
+      "spells": 70,
+      "caught": 38,
+      "missed": 32,
+      "false_alarm_spells": 46
+     }
+    }
+   },
+   "frost_likely": {
+    "model": {
+     "0.10": {
+      "spells": 38,
+      "caught": 31,
+      "missed": 7,
+      "false_alarm_spells": 27
+     },
+     "0.20": {
+      "spells": 38,
+      "caught": 28,
+      "missed": 10,
+      "false_alarm_spells": 10
+     },
+     "0.30": {
+      "spells": 38,
+      "caught": 24,
+      "missed": 14,
+      "false_alarm_spells": 6
+     },
+     "0.50": {
+      "spells": 38,
+      "caught": 14,
+      "missed": 24,
+      "false_alarm_spells": 5
+     }
+    },
+    "bias_corrected": {
+     "0.10": {
+      "spells": 38,
+      "caught": 34,
+      "missed": 4,
+      "false_alarm_spells": 73
+     },
+     "0.20": {
+      "spells": 38,
+      "caught": 31,
+      "missed": 7,
+      "false_alarm_spells": 52
+     },
+     "0.30": {
+      "spells": 38,
+      "caught": 30,
+      "missed": 8,
+      "false_alarm_spells": 41
+     },
+     "0.50": {
+      "spells": 38,
+      "caught": 29,
+      "missed": 9,
+      "false_alarm_spells": 22
+     }
+    }
+   }
+  },
+  "final_test": {
+   "watch": {
+    "model": {
+     "0.10": {
+      "spells": 36,
+      "caught": 30,
+      "missed": 6,
+      "false_alarm_spells": 25
+     },
+     "0.20": {
+      "spells": 36,
+      "caught": 25,
+      "missed": 11,
+      "false_alarm_spells": 16
+     },
+     "0.30": {
+      "spells": 36,
+      "caught": 21,
+      "missed": 15,
+      "false_alarm_spells": 7
+     },
+     "0.50": {
+      "spells": 36,
+      "caught": 17,
+      "missed": 19,
+      "false_alarm_spells": 5
+     }
+    },
+    "bias_corrected": {
+     "0.10": {
+      "spells": 36,
+      "caught": 29,
+      "missed": 7,
+      "false_alarm_spells": 34
+     },
+     "0.20": {
+      "spells": 36,
+      "caught": 29,
+      "missed": 7,
+      "false_alarm_spells": 20
+     },
+     "0.30": {
+      "spells": 36,
+      "caught": 27,
+      "missed": 9,
+      "false_alarm_spells": 17
+     },
+     "0.50": {
+      "spells": 36,
+      "caught": 17,
+      "missed": 19,
+      "false_alarm_spells": 7
+     }
+    }
+   },
+   "frost_possible": {
+    "model": {
+     "0.10": {
+      "spells": 11,
+      "caught": 9,
+      "missed": 2,
+      "false_alarm_spells": 16
+     },
+     "0.20": {
+      "spells": 11,
+      "caught": 7,
+      "missed": 4,
+      "false_alarm_spells": 10
+     },
+     "0.30": {
+      "spells": 11,
+      "caught": 5,
+      "missed": 6,
+      "false_alarm_spells": 6
+     },
+     "0.50": {
+      "spells": 11,
+      "caught": 4,
+      "missed": 7,
+      "false_alarm_spells": 1
+     }
+    },
+    "bias_corrected": {
+     "0.10": {
+      "spells": 11,
+      "caught": 8,
+      "missed": 3,
+      "false_alarm_spells": 23
+     },
+     "0.20": {
+      "spells": 11,
+      "caught": 5,
+      "missed": 6,
+      "false_alarm_spells": 12
+     },
+     "0.30": {
+      "spells": 11,
+      "caught": 5,
+      "missed": 6,
+      "false_alarm_spells": 11
+     },
+     "0.50": {
+      "spells": 11,
+      "caught": 2,
+      "missed": 9,
+      "false_alarm_spells": 6
+     }
+    }
+   },
+   "frost_likely": {
+    "model": {
+     "0.10": {
+      "spells": 4,
+      "caught": 3,
+      "missed": 1,
+      "false_alarm_spells": 4
+     },
+     "0.20": {
+      "spells": 4,
+      "caught": 3,
+      "missed": 1,
+      "false_alarm_spells": 0
+     },
+     "0.30": {
+      "spells": 4,
+      "caught": 3,
+      "missed": 1,
+      "false_alarm_spells": 0
+     },
+     "0.50": {
+      "spells": 4,
+      "caught": 0,
+      "missed": 4,
+      "false_alarm_spells": 2
+     }
+    },
+    "bias_corrected": {
+     "0.10": {
+      "spells": 4,
+      "caught": 4,
+      "missed": 0,
+      "false_alarm_spells": 15
+     },
+     "0.20": {
+      "spells": 4,
+      "caught": 3,
+      "missed": 1,
+      "false_alarm_spells": 8
+     },
+     "0.30": {
+      "spells": 4,
+      "caught": 3,
+      "missed": 1,
+      "false_alarm_spells": 6
+     },
+     "0.50": {
+      "spells": 4,
+      "caught": 3,
+      "missed": 1,
+      "false_alarm_spells": 3
+     }
+    }
+   }
+  }
+ },
  "selection": {
   "lowo": [
    {

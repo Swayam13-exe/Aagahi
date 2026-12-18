@@ -16,11 +16,13 @@ from tqdm import tqdm  # noqa: E402
 
 from aagahi.config import (EVIDENCE_MIN_SPELLS, EVIDENCE_MIN_WINTERS, PROCESSED_DIR, ROOT,  # noqa: E402
                            SENSITIVITY_EXCLUDE, STATIONS, TIER_NAMES, TIERS, WARN_PROBABILITY)
+from aagahi.evaluate.events import tier_scores  # noqa: E402
 from aagahi.evaluate.metrics import score  # noqa: E402
 
 ARTIFACTS = ROOT / "data" / "artifacts"
 METHODS = {"model": "Model (calibrated)", "model_uncalibrated": "Model (before calibration)",
            "bias_corrected": "Baseline: bias-corrected JMA", "raw_jma": "Baseline: raw JMA"}
+TRIGGERS = (0.10, 0.20, 0.30, 0.50)
 DEPLOYED = [k for k, s in STATIONS.items() if s.deployed]
 
 
@@ -37,6 +39,49 @@ def label(spells, winters):
     if spells >= EVIDENCE_MIN_SPELLS and winters >= EVIDENCE_MIN_WINTERS:
         return "tested"
     return "thin" if spells else "untested"
+
+
+def tradeoff(frame):
+    """Spells caught, missed and false-alarm spells at several probability triggers.
+
+    Descriptive only: computed on the same out-of-sample predictions as the headline results,
+    and the product trigger stays at WARN_PROBABILITY.
+    """
+    frame = frame[frame.tmin_c.notna()]
+    out = {}
+    for tier, threshold in TIERS.items():
+        out[tier] = {}
+        for method in ("model", "bias_corrected"):
+            p = frame[f"{method}_p_{tier}"]
+            out[tier][method] = {}
+            for trigger in TRIGGERS:
+                t = tier_scores(frame, p >= trigger, threshold)
+                out[tier][method][f"{trigger:.2f}"] = {
+                    "spells": t["spells"], "caught": t["spells_caught"], "missed": t["spells_missed"],
+                    "false_alarm_spells": t["false_alarm_spells"]}
+    return out
+
+
+def tradeoff_table(result):
+    rows = []
+    for tier in TIERS:
+        for method in ("model", "bias_corrected"):
+            row = {"tier": TIER_NAMES[tier], "method": METHODS[method],
+                   "spells": result[tier][method]["0.30"]["spells"]}
+            for trigger in TRIGGERS:
+                v = result[tier][method][f"{trigger:.2f}"]
+                row[f">= {trigger:.0%}"] = f"{v['caught']} / {v['missed']} / {v['false_alarm_spells']}"
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def summary_text(t, winters_total=9):
+    if not t["spells"]:
+        return (f"No {t['name']} cold spell (<= {t['threshold_c']:g} C) in {winters_total} winters of "
+                "testing, so this warning has never been checked at this location.")
+    return (f"Tested on {t['spells']} cold spell{'s' if t['spells'] != 1 else ''} in "
+            f"{t['winters_with_spells']} of {winters_total} winters; caught {t['spells_caught']}; "
+            f"{t['false_alarm_spells']} false-alarm spell{'s' if t['false_alarm_spells'] != 1 else ''}.")
 
 
 def markdown(frame):
@@ -147,12 +192,19 @@ def main():
         bar.update(2)
         metrics["secondary"]["leave_one_station_out"] = scores_by(loso, loso.groupby("station"))
         bar.update(2)
+    metrics["tradeoff_descriptive"] = {
+        "note": "Descriptive. Computed on the same out-of-sample predictions as the headline "
+                f"results, not a pre-declared claim. The product trigger stays at {WARN_PROBABILITY:.0%}.",
+        "triggers": list(TRIGGERS),
+        "leave_one_winter_out": tradeoff(lowo_d), "final_test": tradeoff(final_d)}
     metrics["selection"] = {k: v for k, v in selection.items()}
 
     # Evidence labels: temporal evaluation only, deployed stations.
     lowo_station = metrics["primary"]["leave_one_winter_out"]["by_station"]
     evidence = {
         "source": "leave-one-winter-out over 2016-17 to 2024-25 (primary, temporal)",
+        "note": "A 'tested' label means enough cold spells to judge the warning, not that the warning "
+                "works. Always show `summary` next to the label.",
         "rule": f"tested: >= {EVIDENCE_MIN_SPELLS} distinct cold spells over >= "
                 f"{EVIDENCE_MIN_WINTERS} winters; thin: at least 1 spell; untested: none",
         "warn_probability": WARN_PROBABILITY, "stations": {}}
@@ -166,6 +218,7 @@ def main():
                            "cold_mornings": t["cold_mornings"], "spells_caught": t["spells_caught"],
                            "spells_missed": t["spells_missed"],
                            "false_alarm_spells": t["false_alarm_spells"]}
+            tiers[tier]["summary"] = summary_text(tiers[tier])
         evidence["stations"][station] = {"crops": list(STATIONS[station].crops),
                                          "mornings_tested": lowo_station[station]["model"]["mornings"],
                                          "tiers": tiers}
@@ -244,9 +297,26 @@ Per station (model):
 
 {markdown(per_station_table(p_final["by_station"]))}
 
+## Trigger trade-off (descriptive)
+
+Cells are spells caught / spells missed / false-alarm spells at each probability trigger. This
+is **descriptive**: it is computed on the same out-of-sample predictions as the headline
+results, so it is not a pre-declared claim. The product trigger stays at
+{WARN_PROBABILITY:.0%}; nothing here changes it. Raw JMA gives only 0 or 1, so it has no
+trigger to vary.
+
+Leave one winter out:
+
+{markdown(tradeoff_table(metrics["tradeoff_descriptive"]["leave_one_winter_out"]))}
+
+Final test (2023-24 and 2024-25):
+
+{markdown(tradeoff_table(metrics["tradeoff_descriptive"]["final_test"]))}
+
 ## Evidence labels (from Primary 1)
 
-{evidence["rule"]}.
+{evidence["rule"]}. "Tested" means enough cold spells to judge the warning, not that the
+warning works: read the counts in the summary.
 
 {markdown(pd.DataFrame(evidence_rows))}
 
