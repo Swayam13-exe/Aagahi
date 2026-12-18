@@ -69,7 +69,7 @@
   function setChrome() {
     document.documentElement.lang = state.lang;
     $("brand").setAttribute("aria-label", t("brand_home"));
-    document.body.setAttribute("data-route", state.route); // the header wordmark hides on Tonight, where the hero carries it
+    $("brand-tag").textContent = t("tagline");
     $("skip").textContent = t("skip");
     $("langs").setAttribute("aria-label", t("lang_label"));
     Array.prototype.forEach.call(document.querySelectorAll("#langs button"), function (b) {
@@ -338,8 +338,7 @@
   }
 
   function heroHtml(station, meta, right) {
-    var lockup = '<div class="lockup"><p class="lockup-word"><span lang="en">Aagahi</span> <span lang="hi">आगाही</span></p><p class="lockup-tag">' + esc(t("tagline")) + "</p></div>";
-    return '<section class="hero">' + horizonSvg() + '<div class="wrap">' + lockup + '<p class="eyebrow">' + esc(t("tonight_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
+    return '<section class="hero">' + horizonSvg() + '<div class="wrap"><p class="eyebrow">' + esc(t("tonight_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
       (meta ? '<p class="meta">' + meta + "</p>" : "") + pickerHtml() +
       '<div class="hero-grid">' + mapCardHtml() + '<div class="hero-right">' + right + "</div></div></div></section>";
   }

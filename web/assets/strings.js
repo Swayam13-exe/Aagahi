@@ -38,7 +38,7 @@
     trust_subtitle: "For advisers, judges and anyone who wants to check before trusting the warning.",
     ev_counts: "Caught {caught} of {spells} cold spells; {false_alarms} false-alarm spells.",
     app_name: "Aagahi",
-    tagline: "Cold and frost warning for mustard and jeera farmers",
+    tagline: "Cold and frost warning for mustard and cumin (jeera) farmers",
     brand_home: "Aagahi, go to Tonight",
     skip: "Skip to content",
     lang_label: "Language",
