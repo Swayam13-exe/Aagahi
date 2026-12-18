@@ -230,3 +230,25 @@ The evidence labels (leave one winter out, nine winters) say how many cold spell
 - **Final test, away from Churu and Bikaner: 0 of 10 Watch spells caught.** That is the most recent evidence for the other four stations, and it is poor, with no false-alarm spells either, so the model simply stayed quiet.
 
 So "tested" only means we had enough cold spells to judge, and in several places the judgement is that the warning mostly misses. The app has to show each station's summary text next to the label. The trigger table (a descriptive result, not a claim) shows that lowering the trigger from 30% to 10% catches more spells at the cost of many more false-alarm spells (all deployed stations, Watch: 141 caught and 106 false-alarm spells at 10%, against 110 and 35 at 30%). Changing the trigger is a product decision; it stays at 30% for now.
+
+## 2026-12-18: Backend decisions (phase 2)
+
+**Region.** Everything we need is available in ap-south-1 (Lambda container images, HTTP API, DynamoDB, EventBridge Scheduler, S3, CloudFront, SNS, Polly with the Hindi/English voice Kajal). No other region was needed.
+
+**Amazon Translate is blocked on this account.** Every call, in ap-south-1, ap-southeast-1 and us-east-1, returned `SubscriptionRequiredException: The AWS Access Key Id needs a subscription for the service`. We did not upgrade the account. The Hindi and Gujarati advisory templates were instead drafted by Claude and are labelled that way in `data/advisories/TRANSLATION_STATUS.md` and in every stored item (`translation_note`). They need proofreading by Hindi and Gujarati speakers before real use. The light-irrigation sentence is generic: no crop-specific source was found (see SOURCES.md), and an agronomist should confirm or remove it.
+
+**Cost Explorer is not enabled** on the account, so spend is read from the Budgets API.
+
+**Two Open-Meteo calls a night.** One Previous Runs call and one ERA5 call cover all six stations (comma-separated coordinates). Four attempts with backoff. The returned grid cell must equal the one the model was trained on (`data/artifacts/model/grid.json`), or the station is refused. Open-Meteo is free for non-commercial use only, which fits a hackathon prototype but not a commercial service.
+
+**Nothing is invented.** If any of the 36 forecast inputs is missing, or fewer than 5 of 7 ERA5 days are there, that station gets no new forecast. Its latest stored item is marked `stale` with the reason, values untouched. The API also derives staleness when a night's run never happened (a forecast older than the 18:00 IST issue plus 30 minutes). The Lambda raises when any station failed, so the failure is visible and Scheduler retries; stations already written are not duplicated, because a second write for the same station and date is refused unless the first was stale.
+
+**Parity gate.** `tests/test_serve_parity.py` builds the inputs through the serve path from the cached raw responses for about 90 station-days across all eight stations and checks every input against `features.parquet` (tolerance 1e-6). It passed, along with tests that missing inputs raise.
+
+**In-image model check** (run during the image build and recorded here): 38 reference rows, maximum absolute difference in raw quantiles 0.0 (bit-for-bit identical to the Windows reference), 0 changes to the warned tier. The accepted tolerance was 1e-9 with no warned-tier change.
+
+**Audio.** Polly neural voice Kajal, Hindi and English, cached in S3 by a hash of the language, voice and text. Audio is made every night, but a "Safe" night uses a spoken text with no numbers or dates, so its audio is generated once per station and then reused. This replaces the plan to skip audio for Safe nights. The audio carries the forecast and the air-temperature caveat but not the evidence sentence, to save characters; the text next to it has the evidence sentence. Gujarati has text only.
+
+**Alerts** go by email through SNS, once per station and morning, when the warned tier first appears or changes. The advisory in the email repeats the caveat that the reading is air temperature and ground frost can occur at higher readings.
+
+**Estimated cost**, a few dollars at most per month: Lambda, DynamoDB, API Gateway, SNS and Scheduler are inside free tiers or cents; ECR for an image of about 1 GB uncompressed is cents; Polly neural is $16 per million characters, so at most about $1.50 a month if every night were a new text for every station.

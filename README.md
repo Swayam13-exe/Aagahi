@@ -109,6 +109,25 @@ python scripts/download_data.py --feasibility
 python scripts/target_check.py; python scripts/coverage_report.py
 ```
 
+## Backend (AWS, ap-south-1)
+
+Deployed with SAM: `powershell -File scripts/deploy.ps1 -AlertEmail you@example.com` (profile `coldstart`);
+remove everything with `scripts/teardown.ps1`.
+
+| Piece | What it does |
+| --- | --- |
+| EventBridge Scheduler | Starts the forecast at 18:00 IST every day |
+| Forecast Lambda (container image) | Fetches live inputs (two Open-Meteo calls), builds the 37 model inputs, predicts, writes one DynamoDB item per station and target date, makes Polly audio, publishes SNS alerts |
+| DynamoDB | One item per station and morning, deleted after 90 days |
+| API (HTTP API + Lambda) | `GET /locations`, `/forecast/{station}`, `/replay`, `/metrics`, `/health` |
+| S3 + CloudFront | The site and the audio files |
+| SNS | Email alert when a tier is warned |
+
+If an input is missing, nothing is invented: the station's last good forecast is marked stale and the API says so.
+The serve-time feature builder is checked against the training table by `tests/test_serve_parity.py`.
+Hindi and Gujarati advisory text was drafted by Claude and needs proofreading
+([TRANSLATION_STATUS.md](data/advisories/TRANSLATION_STATUS.md)).
+
 ## Data attribution
 
 - Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
