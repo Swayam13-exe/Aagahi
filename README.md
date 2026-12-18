@@ -26,7 +26,7 @@ For Churu, Bikaner, Jaisalmer, Jodhpur, Barmer and Deesa, Aagahi will forecast t
 
 The tiers are [assumptions](docs/SOURCES.md), not validated damage thresholds. Ground frost can occur while a thermometer still reads above zero.
 
-**Status:** phase 1 (model and evaluation) is complete. There is no API, app or deployment yet.
+**Status:** the model, the nightly backend and the web app are deployed and running (ap-south-1): https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com
 
 ## Why each station needs its own history
 
@@ -112,7 +112,8 @@ python scripts/target_check.py; python scripts/coverage_report.py
 ## Backend (AWS, ap-south-1)
 
 Deployed with SAM: `powershell -File scripts/deploy.ps1 -AlertEmail you@example.com` (profile `coldstart`);
-remove everything with `scripts/teardown.ps1`.
+remove everything with `scripts/teardown.ps1`. When only `web/` changed, `powershell -File scripts/deploy_web.ps1`
+runs the tests and replaces just the API function's code (app, data and web files) in about a minute; it needs no alert email.
 
 | Piece | What it does |
 | --- | --- |
@@ -144,8 +145,20 @@ address as the API. Four screens in English, Hindi and Gujarati (the language is
 If the API cannot be reached the app falls back to `web/assets/seed.json`, a saved snapshot built by `python scripts/build_seed.py`
 and always labelled "Sample data, not live". Chart.js 4.4.7 (MIT) is vendored in `web/assets/` and loads only on the Replay screen.
 Hindi and Gujarati text is drafted by Claude and needs proofreading ([TRANSLATION_STATUS.md](data/advisories/TRANSLATION_STATUS.md)).
-Screenshots at 390 px width: [Tonight](docs/figures/app-tonight-en.png), [Replay](docs/figures/app-replay-en.png),
-[Accuracy](docs/figures/app-accuracy-en.png), [About](docs/figures/app-about-en.png), and the same in Hindi (`-hi`).
+On a laptop (1000 px and wider) Tonight is a dashboard: a schematic map of the six places, each marked with its
+warning level, beside the forecast summary. On a phone the places are chips and everything stacks in one column.
+Replay and Accuracy are grouped in the navigation as "How much to trust this".
+
+![Tonight on a laptop](docs/figures/app-tonight-desktop-en.png)
+
+Desktop (1920x1080): [Tonight](docs/figures/app-tonight-desktop-en.png) (also [Hindi](docs/figures/app-tonight-desktop-hi.png),
+[Gujarati](docs/figures/app-tonight-desktop-gu.png), [a Safe place](docs/figures/app-tonight-desktop-safe.png),
+[out of date](docs/figures/app-tonight-desktop-stale.png)), [Replay](docs/figures/app-replay-desktop-en.png),
+[Accuracy](docs/figures/app-accuracy-desktop-en.png), [About](docs/figures/app-about-desktop-en.png).
+Phone (390 px): [Tonight](docs/figures/app-tonight-en.png), [Replay](docs/figures/app-replay-en.png),
+[Accuracy](docs/figures/app-accuracy-en.png), [About](docs/figures/app-about-en.png), the same in Hindi (`-hi`),
+[Gujarati Tonight](docs/figures/app-tonight-gu.png), [out of date](docs/figures/app-stale-en.png) and
+[saved snapshot](docs/figures/app-seed-en.png). Logo at 16, 32 and 180 px: [logo-sizes](docs/figures/logo-sizes.png).
 
 ## Data attribution
 

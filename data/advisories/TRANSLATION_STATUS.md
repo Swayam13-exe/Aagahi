@@ -30,5 +30,13 @@ Please look first at:
 - the month names (full names are written out so a wrong month cannot appear): `months` in each language;
 - Hindi `m_bias` / Gujarati `m_bias` ("bias-corrected"), which has no everyday word in either language.
 
+Added with the redesign (also drafted by Claude, not proofread):
+
+- the map on Tonight: `tonight_eyebrow`, `map_title`, `map_note`, `map_hint`, `map_out`, `map_none`, `map_loading`, `map_key`;
+- the navigation group: `nav_trust_group` ("How much to trust this"), `nav_trust_short`, `trust_subtitle`;
+- the evidence line on a Safe place, which names the level it describes: `evidence_named_tested`, `evidence_named_thin`, `evidence_named_untested`;
+- the "What it does well" tiles on Accuracy: `well_*`; please check `well_caught_fewer`, which states the cost (fewer cold spells caught);
+- `nights_title` on Replay, and `lim_2`, which now says the tables are below the Limits list (नीचे / નીચેનાં).
+
 The brand name Aagahi, the crop and place names, and the data credits stay in the form shown in the app.
 Gujarati and Hindi advisory text that comes from the API is covered by the first section above.
