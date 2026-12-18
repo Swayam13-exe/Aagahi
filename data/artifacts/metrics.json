@@ -1,0 +1,7021 @@
+{
+ "warn_probability": 0.3,
+ "tiers": {
+  "watch": 6.0,
+  "frost_possible": 4.0,
+  "frost_likely": 2.0
+ },
+ "primary": {
+  "leave_one_winter_out": {
+   "all_deployed": {
+    "model": {
+     "mornings": 5587,
+     "mae_c": 1.239,
+     "pinball_c": 0.4308,
+     "coverage_80": 0.807,
+     "coverage_90": 0.885,
+     "tiers": {
+      "watch": {
+       "brier": 0.0361,
+       "brier_skill_vs_climatology": 0.362,
+       "mornings": 5587,
+       "cold_mornings": 470,
+       "hits": 364,
+       "misses": 106,
+       "false_alarm_mornings": 192,
+       "recall": 0.774468085106383,
+       "precision": 0.6546762589928058,
+       "spells": 163,
+       "spells_caught": 110,
+       "spells_missed": 53,
+       "false_alarm_spells": 35,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 4564,
+         "mean_probability": 0.003,
+         "observed_frequency": 0.008
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 301,
+         "mean_probability": 0.149,
+         "observed_frequency": 0.103
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 166,
+         "mean_probability": 0.242,
+         "observed_frequency": 0.223
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 108,
+         "mean_probability": 0.346,
+         "observed_frequency": 0.472
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 75,
+         "mean_probability": 0.449,
+         "observed_frequency": 0.373
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 77,
+         "mean_probability": 0.55,
+         "observed_frequency": 0.571
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 59,
+         "mean_probability": 0.647,
+         "observed_frequency": 0.678
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 81,
+         "mean_probability": 0.753,
+         "observed_frequency": 0.778
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 117,
+         "mean_probability": 0.863,
+         "observed_frequency": 0.846
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 39,
+         "mean_probability": 0.905,
+         "observed_frequency": 1.0
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0167,
+       "brier_skill_vs_climatology": 0.389,
+       "mornings": 5587,
+       "cold_mornings": 197,
+       "hits": 146,
+       "misses": 51,
+       "false_alarm_mornings": 103,
+       "recall": 0.7411167512690355,
+       "precision": 0.5863453815261044,
+       "spells": 70,
+       "spells_caught": 45,
+       "spells_missed": 25,
+       "false_alarm_spells": 23,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5155,
+         "mean_probability": 0.001,
+         "observed_frequency": 0.005
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 132,
+         "mean_probability": 0.141,
+         "observed_frequency": 0.121
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 51,
+         "mean_probability": 0.253,
+         "observed_frequency": 0.196
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 49,
+         "mean_probability": 0.354,
+         "observed_frequency": 0.224
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 47,
+         "mean_probability": 0.443,
+         "observed_frequency": 0.426
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 37,
+         "mean_probability": 0.548,
+         "observed_frequency": 0.568
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 30,
+         "mean_probability": 0.648,
+         "observed_frequency": 0.7
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 36,
+         "mean_probability": 0.76,
+         "observed_frequency": 0.778
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 50,
+         "mean_probability": 0.839,
+         "observed_frequency": 0.9
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.0094,
+       "brier_skill_vs_climatology": 0.33,
+       "mornings": 5587,
+       "cold_mornings": 87,
+       "hits": 54,
+       "misses": 33,
+       "false_alarm_mornings": 41,
+       "recall": 0.6206896551724138,
+       "precision": 0.5684210526315789,
+       "spells": 38,
+       "spells_caught": 24,
+       "spells_missed": 14,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5413,
+         "mean_probability": 0.001,
+         "observed_frequency": 0.003
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 46,
+         "mean_probability": 0.14,
+         "observed_frequency": 0.152
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 33,
+         "mean_probability": 0.255,
+         "observed_frequency": 0.242
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 28,
+         "mean_probability": 0.354,
+         "observed_frequency": 0.5
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 21,
+         "mean_probability": 0.451,
+         "observed_frequency": 0.476
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 20,
+         "mean_probability": 0.544,
+         "observed_frequency": 0.6
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 20,
+         "mean_probability": 0.649,
+         "observed_frequency": 0.65
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 6,
+         "mean_probability": 0.731,
+         "observed_frequency": 0.833
+        }
+       ]
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 5587,
+     "mae_c": 1.239,
+     "pinball_c": 0.4316,
+     "coverage_80": 0.708,
+     "coverage_90": 0.825,
+     "tiers": {
+      "watch": {
+       "brier": 0.0363,
+       "brier_skill_vs_climatology": 0.359,
+       "mornings": 5587,
+       "cold_mornings": 470,
+       "hits": 346,
+       "misses": 124,
+       "false_alarm_mornings": 174,
+       "recall": 0.7361702127659574,
+       "precision": 0.6653846153846154,
+       "spells": 163,
+       "spells_caught": 106,
+       "spells_missed": 57,
+       "false_alarm_spells": 32,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 4719,
+         "mean_probability": 0.004,
+         "observed_frequency": 0.012
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 241,
+         "mean_probability": 0.147,
+         "observed_frequency": 0.158
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 107,
+         "mean_probability": 0.248,
+         "observed_frequency": 0.29
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 86,
+         "mean_probability": 0.347,
+         "observed_frequency": 0.43
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 62,
+         "mean_probability": 0.451,
+         "observed_frequency": 0.403
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 63,
+         "mean_probability": 0.547,
+         "observed_frequency": 0.603
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 58,
+         "mean_probability": 0.643,
+         "observed_frequency": 0.586
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 59,
+         "mean_probability": 0.753,
+         "observed_frequency": 0.78
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 81,
+         "mean_probability": 0.843,
+         "observed_frequency": 0.79
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 111,
+         "mean_probability": 0.93,
+         "observed_frequency": 0.919
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0166,
+       "brier_skill_vs_climatology": 0.392,
+       "mornings": 5587,
+       "cold_mornings": 197,
+       "hits": 145,
+       "misses": 52,
+       "false_alarm_mornings": 90,
+       "recall": 0.7360406091370558,
+       "precision": 0.6170212765957447,
+       "spells": 70,
+       "spells_caught": 45,
+       "spells_missed": 25,
+       "false_alarm_spells": 19,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5238,
+         "mean_probability": 0.002,
+         "observed_frequency": 0.006
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 71,
+         "mean_probability": 0.141,
+         "observed_frequency": 0.169
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 43,
+         "mean_probability": 0.25,
+         "observed_frequency": 0.163
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 41,
+         "mean_probability": 0.353,
+         "observed_frequency": 0.317
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 42,
+         "mean_probability": 0.438,
+         "observed_frequency": 0.429
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 30,
+         "mean_probability": 0.546,
+         "observed_frequency": 0.6
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 29,
+         "mean_probability": 0.646,
+         "observed_frequency": 0.552
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 25,
+         "mean_probability": 0.751,
+         "observed_frequency": 0.72
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 50,
+         "mean_probability": 0.849,
+         "observed_frequency": 0.92
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 18,
+         "mean_probability": 0.904,
+         "observed_frequency": 0.889
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.0094,
+       "brier_skill_vs_climatology": 0.325,
+       "mornings": 5587,
+       "cold_mornings": 87,
+       "hits": 53,
+       "misses": 34,
+       "false_alarm_mornings": 34,
+       "recall": 0.6091954022988506,
+       "precision": 0.6091954022988506,
+       "spells": 38,
+       "spells_caught": 24,
+       "spells_missed": 14,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5440,
+         "mean_probability": 0.001,
+         "observed_frequency": 0.004
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 31,
+         "mean_probability": 0.143,
+         "observed_frequency": 0.258
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 29,
+         "mean_probability": 0.246,
+         "observed_frequency": 0.172
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 23,
+         "mean_probability": 0.35,
+         "observed_frequency": 0.652
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 19,
+         "mean_probability": 0.453,
+         "observed_frequency": 0.421
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 16,
+         "mean_probability": 0.542,
+         "observed_frequency": 0.562
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 18,
+         "mean_probability": 0.649,
+         "observed_frequency": 0.667
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 11,
+         "mean_probability": 0.739,
+         "observed_frequency": 0.818
+        }
+       ]
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 5587,
+     "mae_c": 1.707,
+     "pinball_c": 0.592,
+     "coverage_80": 0.772,
+     "coverage_90": 0.877,
+     "tiers": {
+      "watch": {
+       "brier": 0.0487,
+       "brier_skill_vs_climatology": 0.14,
+       "mornings": 5587,
+       "cold_mornings": 470,
+       "hits": 371,
+       "misses": 99,
+       "false_alarm_mornings": 381,
+       "recall": 0.7893617021276595,
+       "precision": 0.4933510638297872,
+       "spells": 163,
+       "spells_caught": 118,
+       "spells_missed": 45,
+       "false_alarm_spells": 104,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 4238,
+         "mean_probability": 0.009,
+         "observed_frequency": 0.011
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 358,
+         "mean_probability": 0.156,
+         "observed_frequency": 0.073
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 239,
+         "mean_probability": 0.254,
+         "observed_frequency": 0.113
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 133,
+         "mean_probability": 0.356,
+         "observed_frequency": 0.218
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 100,
+         "mean_probability": 0.457,
+         "observed_frequency": 0.29
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 88,
+         "mean_probability": 0.557,
+         "observed_frequency": 0.239
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 69,
+         "mean_probability": 0.662,
+         "observed_frequency": 0.536
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 87,
+         "mean_probability": 0.755,
+         "observed_frequency": 0.54
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 87,
+         "mean_probability": 0.849,
+         "observed_frequency": 0.598
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 188,
+         "mean_probability": 0.968,
+         "observed_frequency": 0.83
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0251,
+       "brier_skill_vs_climatology": 0.08,
+       "mornings": 5587,
+       "cold_mornings": 197,
+       "hits": 157,
+       "misses": 40,
+       "false_alarm_mornings": 236,
+       "recall": 0.7969543147208121,
+       "precision": 0.3994910941475827,
+       "spells": 70,
+       "spells_caught": 52,
+       "spells_missed": 18,
+       "false_alarm_spells": 57,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 4874,
+         "mean_probability": 0.005,
+         "observed_frequency": 0.004
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 201,
+         "mean_probability": 0.152,
+         "observed_frequency": 0.04
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 119,
+         "mean_probability": 0.254,
+         "observed_frequency": 0.109
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 78,
+         "mean_probability": 0.356,
+         "observed_frequency": 0.192
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 61,
+         "mean_probability": 0.464,
+         "observed_frequency": 0.23
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 45,
+         "mean_probability": 0.553,
+         "observed_frequency": 0.2
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 42,
+         "mean_probability": 0.652,
+         "observed_frequency": 0.333
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 48,
+         "mean_probability": 0.746,
+         "observed_frequency": 0.312
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 52,
+         "mean_probability": 0.852,
+         "observed_frequency": 0.615
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 67,
+         "mean_probability": 0.97,
+         "observed_frequency": 0.866
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.0129,
+       "brier_skill_vs_climatology": 0.077,
+       "mornings": 5587,
+       "cold_mornings": 87,
+       "hits": 65,
+       "misses": 22,
+       "false_alarm_mornings": 128,
+       "recall": 0.7471264367816092,
+       "precision": 0.33678756476683935,
+       "spells": 38,
+       "spells_caught": 30,
+       "spells_missed": 8,
+       "false_alarm_spells": 41,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5216,
+         "mean_probability": 0.003,
+         "observed_frequency": 0.002
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 112,
+         "mean_probability": 0.149,
+         "observed_frequency": 0.045
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 66,
+         "mean_probability": 0.255,
+         "observed_frequency": 0.106
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 45,
+         "mean_probability": 0.358,
+         "observed_frequency": 0.089
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 33,
+         "mean_probability": 0.45,
+         "observed_frequency": 0.152
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 28,
+         "mean_probability": 0.557,
+         "observed_frequency": 0.357
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 24,
+         "mean_probability": 0.65,
+         "observed_frequency": 0.375
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 16,
+         "mean_probability": 0.751,
+         "observed_frequency": 0.562
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 30,
+         "mean_probability": 0.854,
+         "observed_frequency": 0.5
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 17,
+         "mean_probability": 0.955,
+         "observed_frequency": 0.765
+        }
+       ]
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 5587,
+     "mae_c": 1.973,
+     "pinball_c": 0.9867,
+     "coverage_80": 0.018,
+     "coverage_90": 0.018,
+     "tiers": {
+      "watch": {
+       "brier": 0.0623,
+       "brier_skill_vs_climatology": -0.101,
+       "mornings": 5587,
+       "cold_mornings": 470,
+       "hits": 305,
+       "misses": 165,
+       "false_alarm_mornings": 183,
+       "recall": 0.648936170212766,
+       "precision": 0.625,
+       "spells": 163,
+       "spells_caught": 88,
+       "spells_missed": 75,
+       "false_alarm_spells": 54,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5099,
+         "mean_probability": 0.0,
+         "observed_frequency": 0.032
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 488,
+         "mean_probability": 1.0,
+         "observed_frequency": 0.625
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0342,
+       "brier_skill_vs_climatology": -0.252,
+       "mornings": 5587,
+       "cold_mornings": 197,
+       "hits": 139,
+       "misses": 58,
+       "false_alarm_mornings": 133,
+       "recall": 0.7055837563451777,
+       "precision": 0.5110294117647058,
+       "spells": 70,
+       "spells_caught": 44,
+       "spells_missed": 26,
+       "false_alarm_spells": 39,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5315,
+         "mean_probability": 0.0,
+         "observed_frequency": 0.011
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 272,
+         "mean_probability": 1.0,
+         "observed_frequency": 0.511
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.017,
+       "brier_skill_vs_climatology": -0.219,
+       "mornings": 5587,
+       "cold_mornings": 87,
+       "hits": 60,
+       "misses": 27,
+       "false_alarm_mornings": 68,
+       "recall": 0.6896551724137931,
+       "precision": 0.46875,
+       "spells": 38,
+       "spells_caught": 29,
+       "spells_missed": 9,
+       "false_alarm_spells": 23,
+       "winters_with_spells": 9,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 5459,
+         "mean_probability": 0.0,
+         "observed_frequency": 0.005
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 128,
+         "mean_probability": 1.0,
+         "observed_frequency": 0.469
+        }
+       ]
+      }
+     }
+    }
+   },
+   "without_churu_bikaner": {
+    "model": {
+     "mornings": 4023,
+     "mae_c": 1.11,
+     "pinball_c": 0.3891,
+     "coverage_80": 0.809,
+     "coverage_90": 0.889,
+     "tiers": {
+      "watch": {
+       "brier": 0.012,
+       "brier_skill_vs_climatology": 0.261,
+       "mornings": 4023,
+       "cold_mornings": 69,
+       "hits": 31,
+       "misses": 38,
+       "false_alarm_mornings": 28,
+       "recall": 0.4492753623188406,
+       "precision": 0.5254237288135594,
+       "spells": 42,
+       "spells_caught": 15,
+       "spells_missed": 27,
+       "false_alarm_spells": 7,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0016,
+       "brier_skill_vs_climatology": 0.106,
+       "mornings": 4023,
+       "cold_mornings": 7,
+       "hits": 2,
+       "misses": 5,
+       "false_alarm_mornings": 2,
+       "recall": 0.2857142857142857,
+       "precision": 0.5,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": null,
+       "mornings": 4023,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 4023,
+     "mae_c": 1.109,
+     "pinball_c": 0.3892,
+     "coverage_80": 0.707,
+     "coverage_90": 0.829,
+     "tiers": {
+      "watch": {
+       "brier": 0.0117,
+       "brier_skill_vs_climatology": 0.28,
+       "mornings": 4023,
+       "cold_mornings": 69,
+       "hits": 29,
+       "misses": 40,
+       "false_alarm_mornings": 25,
+       "recall": 0.42028985507246375,
+       "precision": 0.5370370370370371,
+       "spells": 42,
+       "spells_caught": 15,
+       "spells_missed": 27,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0015,
+       "brier_skill_vs_climatology": 0.125,
+       "mornings": 4023,
+       "cold_mornings": 7,
+       "hits": 2,
+       "misses": 5,
+       "false_alarm_mornings": 1,
+       "recall": 0.2857142857142857,
+       "precision": 0.6666666666666666,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": null,
+       "mornings": 4023,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 4023,
+     "mae_c": 1.589,
+     "pinball_c": 0.5545,
+     "coverage_80": 0.773,
+     "coverage_90": 0.877,
+     "tiers": {
+      "watch": {
+       "brier": 0.0239,
+       "brier_skill_vs_climatology": -0.469,
+       "mornings": 4023,
+       "cold_mornings": 69,
+       "hits": 47,
+       "misses": 22,
+       "false_alarm_mornings": 179,
+       "recall": 0.6811594202898551,
+       "precision": 0.2079646017699115,
+       "spells": 42,
+       "spells_caught": 27,
+       "spells_missed": 15,
+       "false_alarm_spells": 62,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0054,
+       "brier_skill_vs_climatology": -2.056,
+       "mornings": 4023,
+       "cold_mornings": 7,
+       "hits": 6,
+       "misses": 1,
+       "false_alarm_mornings": 46,
+       "recall": 0.8571428571428571,
+       "precision": 0.11538461538461539,
+       "spells": 2,
+       "spells_caught": 2,
+       "spells_missed": 0,
+       "false_alarm_spells": 18,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.001,
+       "brier_skill_vs_climatology": null,
+       "mornings": 4023,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 10,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 7,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 4023,
+     "mae_c": 1.963,
+     "pinball_c": 0.9813,
+     "coverage_80": 0.017,
+     "coverage_90": 0.017,
+     "tiers": {
+      "watch": {
+       "brier": 0.0271,
+       "brier_skill_vs_climatology": -0.663,
+       "mornings": 4023,
+       "cold_mornings": 69,
+       "hits": 13,
+       "misses": 56,
+       "false_alarm_mornings": 53,
+       "recall": 0.18840579710144928,
+       "precision": 0.19696969696969696,
+       "spells": 42,
+       "spells_caught": 9,
+       "spells_missed": 33,
+       "false_alarm_spells": 30,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0035,
+       "brier_skill_vs_climatology": -0.986,
+       "mornings": 4023,
+       "cold_mornings": 7,
+       "hits": 2,
+       "misses": 5,
+       "false_alarm_mornings": 9,
+       "recall": 0.2857142857142857,
+       "precision": 0.18181818181818182,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 8,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.0002,
+       "brier_skill_vs_climatology": null,
+       "mornings": 4023,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 1,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 0
+      }
+     }
+    }
+   },
+   "by_station": {
+    "barmer": {
+     "model": {
+      "mornings": 1066,
+      "mae_c": 1.148,
+      "pinball_c": 0.3972,
+      "coverage_80": 0.785,
+      "coverage_90": 0.863,
+      "tiers": {
+       "watch": {
+        "brier": 0.0028,
+        "brier_skill_vs_climatology": 0.016,
+        "mornings": 1066,
+        "cold_mornings": 3,
+        "hits": 0,
+        "misses": 3,
+        "false_alarm_mornings": 1,
+        "recall": 0.0,
+        "precision": 0.0,
+        "spells": 3,
+        "spells_caught": 0,
+        "spells_missed": 3,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 3
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 1066,
+      "mae_c": 1.147,
+      "pinball_c": 0.3981,
+      "coverage_80": 0.677,
+      "coverage_90": 0.811,
+      "tiers": {
+       "watch": {
+        "brier": 0.0027,
+        "brier_skill_vs_climatology": 0.035,
+        "mornings": 1066,
+        "cold_mornings": 3,
+        "hits": 0,
+        "misses": 3,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 3,
+        "spells_caught": 0,
+        "spells_missed": 3,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 3
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 1066,
+      "mae_c": 2.1,
+      "pinball_c": 0.7484,
+      "coverage_80": 0.747,
+      "coverage_90": 0.855,
+      "tiers": {
+       "watch": {
+        "brier": 0.0182,
+        "brier_skill_vs_climatology": -5.486,
+        "mornings": 1066,
+        "cold_mornings": 3,
+        "hits": 1,
+        "misses": 2,
+        "false_alarm_mornings": 51,
+        "recall": 0.3333333333333333,
+        "precision": 0.019230769230769232,
+        "spells": 3,
+        "spells_caught": 1,
+        "spells_missed": 2,
+        "false_alarm_spells": 26,
+        "winters_with_spells": 3
+       },
+       "frost_possible": {
+        "brier": 0.0039,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 5,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 3,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0006,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 1,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 1066,
+      "mae_c": 2.178,
+      "pinball_c": 1.0892,
+      "coverage_80": 0.016,
+      "coverage_90": 0.016,
+      "tiers": {
+       "watch": {
+        "brier": 0.0272,
+        "brier_skill_vs_climatology": -8.715,
+        "mornings": 1066,
+        "cold_mornings": 3,
+        "hits": 1,
+        "misses": 2,
+        "false_alarm_mornings": 27,
+        "recall": 0.3333333333333333,
+        "precision": 0.03571428571428571,
+        "spells": 3,
+        "spells_caught": 1,
+        "spells_missed": 2,
+        "false_alarm_spells": 17,
+        "winters_with_spells": 3
+       },
+       "frost_possible": {
+        "brier": 0.0038,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 4,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 3,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1066,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    },
+    "bikaner": {
+     "model": {
+      "mornings": 498,
+      "mae_c": 1.516,
+      "pinball_c": 0.5293,
+      "coverage_80": 0.807,
+      "coverage_90": 0.88,
+      "tiers": {
+       "watch": {
+        "brier": 0.0813,
+        "brier_skill_vs_climatology": 0.165,
+        "mornings": 498,
+        "cold_mornings": 56,
+        "hits": 27,
+        "misses": 29,
+        "false_alarm_mornings": 38,
+        "recall": 0.48214285714285715,
+        "precision": 0.4153846153846154,
+        "spells": 28,
+        "spells_caught": 14,
+        "spells_missed": 14,
+        "false_alarm_spells": 14,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0333,
+        "brier_skill_vs_climatology": 0.137,
+        "mornings": 498,
+        "cold_mornings": 19,
+        "hits": 3,
+        "misses": 16,
+        "false_alarm_mornings": 4,
+        "recall": 0.15789473684210525,
+        "precision": 0.42857142857142855,
+        "spells": 10,
+        "spells_caught": 1,
+        "spells_missed": 9,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 4
+       },
+       "frost_likely": {
+        "brier": 0.0101,
+        "brier_skill_vs_climatology": 0.035,
+        "mornings": 498,
+        "cold_mornings": 5,
+        "hits": 0,
+        "misses": 5,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 3,
+        "spells_caught": 0,
+        "spells_missed": 3,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 498,
+      "mae_c": 1.516,
+      "pinball_c": 0.5325,
+      "coverage_80": 0.719,
+      "coverage_90": 0.823,
+      "tiers": {
+       "watch": {
+        "brier": 0.0838,
+        "brier_skill_vs_climatology": 0.14,
+        "mornings": 498,
+        "cold_mornings": 56,
+        "hits": 24,
+        "misses": 32,
+        "false_alarm_mornings": 33,
+        "recall": 0.42857142857142855,
+        "precision": 0.42105263157894735,
+        "spells": 28,
+        "spells_caught": 13,
+        "spells_missed": 15,
+        "false_alarm_spells": 14,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0339,
+        "brier_skill_vs_climatology": 0.121,
+        "mornings": 498,
+        "cold_mornings": 19,
+        "hits": 3,
+        "misses": 16,
+        "false_alarm_mornings": 4,
+        "recall": 0.15789473684210525,
+        "precision": 0.42857142857142855,
+        "spells": 10,
+        "spells_caught": 1,
+        "spells_missed": 9,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 4
+       },
+       "frost_likely": {
+        "brier": 0.01,
+        "brier_skill_vs_climatology": 0.041,
+        "mornings": 498,
+        "cold_mornings": 5,
+        "hits": 0,
+        "misses": 5,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 3,
+        "spells_caught": 0,
+        "spells_missed": 3,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 498,
+      "mae_c": 1.882,
+      "pinball_c": 0.6471,
+      "coverage_80": 0.749,
+      "coverage_90": 0.869,
+      "tiers": {
+       "watch": {
+        "brier": 0.0929,
+        "brier_skill_vs_climatology": 0.046,
+        "mornings": 498,
+        "cold_mornings": 56,
+        "hits": 32,
+        "misses": 24,
+        "false_alarm_mornings": 49,
+        "recall": 0.5714285714285714,
+        "precision": 0.3950617283950617,
+        "spells": 28,
+        "spells_caught": 16,
+        "spells_missed": 12,
+        "false_alarm_spells": 21,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0387,
+        "brier_skill_vs_climatology": -0.003,
+        "mornings": 498,
+        "cold_mornings": 19,
+        "hits": 6,
+        "misses": 13,
+        "false_alarm_mornings": 25,
+        "recall": 0.3157894736842105,
+        "precision": 0.1935483870967742,
+        "spells": 10,
+        "spells_caught": 4,
+        "spells_missed": 6,
+        "false_alarm_spells": 11,
+        "winters_with_spells": 4
+       },
+       "frost_likely": {
+        "brier": 0.0116,
+        "brier_skill_vs_climatology": -0.108,
+        "mornings": 498,
+        "cold_mornings": 5,
+        "hits": 1,
+        "misses": 4,
+        "false_alarm_mornings": 7,
+        "recall": 0.2,
+        "precision": 0.125,
+        "spells": 3,
+        "spells_caught": 1,
+        "spells_missed": 2,
+        "false_alarm_spells": 3,
+        "winters_with_spells": 1
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 498,
+      "mae_c": 1.975,
+      "pinball_c": 0.9876,
+      "coverage_80": 0.022,
+      "coverage_90": 0.022,
+      "tiers": {
+       "watch": {
+        "brier": 0.1104,
+        "brier_skill_vs_climatology": -0.134,
+        "mornings": 498,
+        "cold_mornings": 56,
+        "hits": 15,
+        "misses": 41,
+        "false_alarm_mornings": 14,
+        "recall": 0.26785714285714285,
+        "precision": 0.5172413793103449,
+        "spells": 28,
+        "spells_caught": 9,
+        "spells_missed": 19,
+        "false_alarm_spells": 7,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0361,
+        "brier_skill_vs_climatology": 0.063,
+        "mornings": 498,
+        "cold_mornings": 19,
+        "hits": 3,
+        "misses": 16,
+        "false_alarm_mornings": 2,
+        "recall": 0.15789473684210525,
+        "precision": 0.6,
+        "spells": 10,
+        "spells_caught": 1,
+        "spells_missed": 9,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 4
+       },
+       "frost_likely": {
+        "brier": 0.01,
+        "brier_skill_vs_climatology": 0.041,
+        "mornings": 498,
+        "cold_mornings": 5,
+        "hits": 0,
+        "misses": 5,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 3,
+        "spells_caught": 0,
+        "spells_missed": 3,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       }
+      }
+     }
+    },
+    "churu": {
+     "model": {
+      "mornings": 1066,
+      "mae_c": 1.598,
+      "pinball_c": 0.542,
+      "coverage_80": 0.798,
+      "coverage_90": 0.871,
+      "tiers": {
+       "watch": {
+        "brier": 0.1058,
+        "brier_skill_vs_climatology": 0.442,
+        "mornings": 1066,
+        "cold_mornings": 345,
+        "hits": 306,
+        "misses": 39,
+        "false_alarm_mornings": 126,
+        "recall": 0.8869565217391304,
+        "precision": 0.7083333333333334,
+        "spells": 93,
+        "spells_caught": 81,
+        "spells_missed": 12,
+        "false_alarm_spells": 14,
+        "winters_with_spells": 9
+       },
+       "frost_possible": {
+        "brier": 0.066,
+        "brier_skill_vs_climatology": 0.443,
+        "mornings": 1066,
+        "cold_mornings": 171,
+        "hits": 141,
+        "misses": 30,
+        "false_alarm_mornings": 97,
+        "recall": 0.8245614035087719,
+        "precision": 0.592436974789916,
+        "spells": 58,
+        "spells_caught": 43,
+        "spells_missed": 15,
+        "false_alarm_spells": 17,
+        "winters_with_spells": 9
+       },
+       "frost_likely": {
+        "brier": 0.0442,
+        "brier_skill_vs_climatology": 0.352,
+        "mornings": 1066,
+        "cold_mornings": 82,
+        "hits": 54,
+        "misses": 28,
+        "false_alarm_mornings": 41,
+        "recall": 0.6585365853658537,
+        "precision": 0.5684210526315789,
+        "spells": 35,
+        "spells_caught": 24,
+        "spells_missed": 11,
+        "false_alarm_spells": 6,
+        "winters_with_spells": 9
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 1066,
+      "mae_c": 1.597,
+      "pinball_c": 0.5447,
+      "coverage_80": 0.705,
+      "coverage_90": 0.814,
+      "tiers": {
+       "watch": {
+        "brier": 0.1067,
+        "brier_skill_vs_climatology": 0.437,
+        "mornings": 1066,
+        "cold_mornings": 345,
+        "hits": 293,
+        "misses": 52,
+        "false_alarm_mornings": 116,
+        "recall": 0.8492753623188406,
+        "precision": 0.7163814180929096,
+        "spells": 93,
+        "spells_caught": 78,
+        "spells_missed": 15,
+        "false_alarm_spells": 14,
+        "winters_with_spells": 9
+       },
+       "frost_possible": {
+        "brier": 0.0654,
+        "brier_skill_vs_climatology": 0.448,
+        "mornings": 1066,
+        "cold_mornings": 171,
+        "hits": 140,
+        "misses": 31,
+        "false_alarm_mornings": 85,
+        "recall": 0.8187134502923976,
+        "precision": 0.6222222222222222,
+        "spells": 58,
+        "spells_caught": 43,
+        "spells_missed": 15,
+        "false_alarm_spells": 14,
+        "winters_with_spells": 9
+       },
+       "frost_likely": {
+        "brier": 0.0447,
+        "brier_skill_vs_climatology": 0.345,
+        "mornings": 1066,
+        "cold_mornings": 82,
+        "hits": 53,
+        "misses": 29,
+        "false_alarm_mornings": 34,
+        "recall": 0.6463414634146342,
+        "precision": 0.6091954022988506,
+        "spells": 35,
+        "spells_caught": 24,
+        "spells_missed": 11,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 9
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 1066,
+      "mae_c": 2.071,
+      "pinball_c": 0.7077,
+      "coverage_80": 0.779,
+      "coverage_90": 0.878,
+      "tiers": {
+       "watch": {
+        "brier": 0.1215,
+        "brier_skill_vs_climatology": 0.359,
+        "mornings": 1066,
+        "cold_mornings": 345,
+        "hits": 292,
+        "misses": 53,
+        "false_alarm_mornings": 153,
+        "recall": 0.8463768115942029,
+        "precision": 0.6561797752808989,
+        "spells": 93,
+        "spells_caught": 75,
+        "spells_missed": 18,
+        "false_alarm_spells": 21,
+        "winters_with_spells": 9
+       },
+       "frost_possible": {
+        "brier": 0.0934,
+        "brier_skill_vs_climatology": 0.212,
+        "mornings": 1066,
+        "cold_mornings": 171,
+        "hits": 145,
+        "misses": 26,
+        "false_alarm_mornings": 165,
+        "recall": 0.847953216374269,
+        "precision": 0.46774193548387094,
+        "spells": 58,
+        "spells_caught": 46,
+        "spells_missed": 12,
+        "false_alarm_spells": 28,
+        "winters_with_spells": 9
+       },
+       "frost_likely": {
+        "brier": 0.0584,
+        "brier_skill_vs_climatology": 0.145,
+        "mornings": 1066,
+        "cold_mornings": 82,
+        "hits": 64,
+        "misses": 18,
+        "false_alarm_mornings": 111,
+        "recall": 0.7804878048780488,
+        "precision": 0.3657142857142857,
+        "spells": 35,
+        "spells_caught": 29,
+        "spells_missed": 6,
+        "false_alarm_spells": 31,
+        "winters_with_spells": 9
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 1066,
+      "mae_c": 2.014,
+      "pinball_c": 1.0068,
+      "coverage_80": 0.018,
+      "coverage_90": 0.018,
+      "tiers": {
+       "watch": {
+        "brier": 0.1726,
+        "brier_skill_vs_climatology": 0.09,
+        "mornings": 1066,
+        "cold_mornings": 345,
+        "hits": 277,
+        "misses": 68,
+        "false_alarm_mornings": 116,
+        "recall": 0.8028985507246377,
+        "precision": 0.7048346055979644,
+        "spells": 93,
+        "spells_caught": 70,
+        "spells_missed": 23,
+        "false_alarm_spells": 17,
+        "winters_with_spells": 9
+       },
+       "frost_possible": {
+        "brier": 0.1492,
+        "brier_skill_vs_climatology": -0.259,
+        "mornings": 1066,
+        "cold_mornings": 171,
+        "hits": 134,
+        "misses": 37,
+        "false_alarm_mornings": 122,
+        "recall": 0.783625730994152,
+        "precision": 0.5234375,
+        "spells": 58,
+        "spells_caught": 42,
+        "spells_missed": 16,
+        "false_alarm_spells": 29,
+        "winters_with_spells": 9
+       },
+       "frost_likely": {
+        "brier": 0.0835,
+        "brier_skill_vs_climatology": -0.224,
+        "mornings": 1066,
+        "cold_mornings": 82,
+        "hits": 60,
+        "misses": 22,
+        "false_alarm_mornings": 67,
+        "recall": 0.7317073170731707,
+        "precision": 0.47244094488188976,
+        "spells": 35,
+        "spells_caught": 29,
+        "spells_missed": 6,
+        "false_alarm_spells": 22,
+        "winters_with_spells": 9
+       }
+      }
+     }
+    },
+    "deesa": {
+     "model": {
+      "mornings": 822,
+      "mae_c": 0.915,
+      "pinball_c": 0.3227,
+      "coverage_80": 0.844,
+      "coverage_90": 0.925,
+      "tiers": {
+       "watch": {
+        "brier": 0.0013,
+        "brier_skill_vs_climatology": -0.086,
+        "mornings": 822,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 822,
+      "mae_c": 0.915,
+      "pinball_c": 0.3203,
+      "coverage_80": 0.721,
+      "coverage_90": 0.861,
+      "tiers": {
+       "watch": {
+        "brier": 0.0013,
+        "brier_skill_vs_climatology": -0.059,
+        "mornings": 822,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 822,
+      "mae_c": 1.326,
+      "pinball_c": 0.4505,
+      "coverage_80": 0.803,
+      "coverage_90": 0.897,
+      "tiers": {
+       "watch": {
+        "brier": 0.0038,
+        "brier_skill_vs_climatology": -2.069,
+        "mornings": 822,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 4,
+        "recall": 0.0,
+        "precision": 0.0,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0007,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 1,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0001,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 822,
+      "mae_c": 1.476,
+      "pinball_c": 0.7381,
+      "coverage_80": 0.019,
+      "coverage_90": 0.019,
+      "tiers": {
+       "watch": {
+        "brier": 0.0036,
+        "brier_skill_vs_climatology": -1.985,
+        "mornings": 822,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 2,
+        "recall": 0.0,
+        "precision": 0.0,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0012,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 1,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 822,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    },
+    "jaisalmer": {
+     "model": {
+      "mornings": 1065,
+      "mae_c": 1.138,
+      "pinball_c": 0.4052,
+      "coverage_80": 0.816,
+      "coverage_90": 0.885,
+      "tiers": {
+       "watch": {
+        "brier": 0.0306,
+        "brier_skill_vs_climatology": 0.238,
+        "mornings": 1065,
+        "cold_mornings": 46,
+        "hits": 23,
+        "misses": 23,
+        "false_alarm_mornings": 25,
+        "recall": 0.5,
+        "precision": 0.4791666666666667,
+        "spells": 26,
+        "spells_caught": 11,
+        "spells_missed": 15,
+        "false_alarm_spells": 6,
+        "winters_with_spells": 8
+       },
+       "frost_possible": {
+        "brier": 0.0056,
+        "brier_skill_vs_climatology": 0.147,
+        "mornings": 1065,
+        "cold_mornings": 7,
+        "hits": 2,
+        "misses": 5,
+        "false_alarm_mornings": 2,
+        "recall": 0.2857142857142857,
+        "precision": 0.5,
+        "spells": 2,
+        "spells_caught": 1,
+        "spells_missed": 1,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1065,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 1065,
+      "mae_c": 1.137,
+      "pinball_c": 0.405,
+      "coverage_80": 0.711,
+      "coverage_90": 0.831,
+      "tiers": {
+       "watch": {
+        "brier": 0.0296,
+        "brier_skill_vs_climatology": 0.263,
+        "mornings": 1065,
+        "cold_mornings": 46,
+        "hits": 22,
+        "misses": 24,
+        "false_alarm_mornings": 23,
+        "recall": 0.4782608695652174,
+        "precision": 0.4888888888888889,
+        "spells": 26,
+        "spells_caught": 11,
+        "spells_missed": 15,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 8
+       },
+       "frost_possible": {
+        "brier": 0.0056,
+        "brier_skill_vs_climatology": 0.149,
+        "mornings": 1065,
+        "cold_mornings": 7,
+        "hits": 2,
+        "misses": 5,
+        "false_alarm_mornings": 1,
+        "recall": 0.2857142857142857,
+        "precision": 0.6666666666666666,
+        "spells": 2,
+        "spells_caught": 1,
+        "spells_missed": 1,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1065,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 1065,
+      "mae_c": 1.489,
+      "pinball_c": 0.5169,
+      "coverage_80": 0.759,
+      "coverage_90": 0.872,
+      "tiers": {
+       "watch": {
+        "brier": 0.0487,
+        "brier_skill_vs_climatology": -0.213,
+        "mornings": 1065,
+        "cold_mornings": 46,
+        "hits": 31,
+        "misses": 15,
+        "false_alarm_mornings": 84,
+        "recall": 0.6739130434782609,
+        "precision": 0.26956521739130435,
+        "spells": 26,
+        "spells_caught": 16,
+        "spells_missed": 10,
+        "false_alarm_spells": 13,
+        "winters_with_spells": 8
+       },
+       "frost_possible": {
+        "brier": 0.0119,
+        "brier_skill_vs_climatology": -0.797,
+        "mornings": 1065,
+        "cold_mornings": 7,
+        "hits": 6,
+        "misses": 1,
+        "false_alarm_mornings": 32,
+        "recall": 0.8571428571428571,
+        "precision": 0.15789473684210525,
+        "spells": 2,
+        "spells_caught": 2,
+        "spells_missed": 0,
+        "false_alarm_spells": 8,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.0023,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1065,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 6,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 3,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 1065,
+      "mae_c": 2.731,
+      "pinball_c": 1.3655,
+      "coverage_80": 0.009,
+      "coverage_90": 0.009,
+      "tiers": {
+       "watch": {
+        "brier": 0.0404,
+        "brier_skill_vs_climatology": -0.005,
+        "mornings": 1065,
+        "cold_mornings": 46,
+        "hits": 5,
+        "misses": 41,
+        "false_alarm_mornings": 2,
+        "recall": 0.10869565217391304,
+        "precision": 0.7142857142857143,
+        "spells": 26,
+        "spells_caught": 3,
+        "spells_missed": 23,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 8
+       },
+       "frost_possible": {
+        "brier": 0.0047,
+        "brier_skill_vs_climatology": 0.291,
+        "mornings": 1065,
+        "cold_mornings": 7,
+        "hits": 2,
+        "misses": 5,
+        "false_alarm_mornings": 0,
+        "recall": 0.2857142857142857,
+        "precision": 1.0,
+        "spells": 2,
+        "spells_caught": 1,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1065,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    },
+    "jodhpur": {
+     "model": {
+      "mornings": 1070,
+      "mae_c": 1.194,
+      "pinball_c": 0.4162,
+      "coverage_80": 0.8,
+      "coverage_90": 0.891,
+      "tiers": {
+       "watch": {
+        "brier": 0.011,
+        "brier_skill_vs_climatology": 0.371,
+        "mornings": 1070,
+        "cold_mornings": 19,
+        "hits": 8,
+        "misses": 11,
+        "false_alarm_mornings": 2,
+        "recall": 0.42105263157894735,
+        "precision": 0.8,
+        "spells": 12,
+        "spells_caught": 4,
+        "spells_missed": 8,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0002,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 1070,
+      "mae_c": 1.193,
+      "pinball_c": 0.4176,
+      "coverage_80": 0.723,
+      "coverage_90": 0.82,
+      "tiers": {
+       "watch": {
+        "brier": 0.011,
+        "brier_skill_vs_climatology": 0.374,
+        "mornings": 1070,
+        "cold_mornings": 19,
+        "hits": 7,
+        "misses": 12,
+        "false_alarm_mornings": 2,
+        "recall": 0.3684210526315789,
+        "precision": 0.7777777777777778,
+        "spells": 12,
+        "spells_caught": 4,
+        "spells_missed": 8,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0001,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 1070,
+      "mae_c": 1.382,
+      "pinball_c": 0.4788,
+      "coverage_80": 0.79,
+      "coverage_90": 0.891,
+      "tiers": {
+       "watch": {
+        "brier": 0.0205,
+        "brier_skill_vs_climatology": -0.171,
+        "mornings": 1070,
+        "cold_mornings": 19,
+        "hits": 15,
+        "misses": 4,
+        "false_alarm_mornings": 40,
+        "recall": 0.7894736842105263,
+        "precision": 0.2727272727272727,
+        "spells": 12,
+        "spells_caught": 10,
+        "spells_missed": 2,
+        "false_alarm_spells": 21,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0039,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 8,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 6,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0007,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 3,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 3,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 1070,
+      "mae_c": 1.356,
+      "pinball_c": 0.6782,
+      "coverage_80": 0.024,
+      "coverage_90": 0.024,
+      "tiers": {
+       "watch": {
+        "brier": 0.0318,
+        "brier_skill_vs_climatology": -0.813,
+        "mornings": 1070,
+        "cold_mornings": 19,
+        "hits": 7,
+        "misses": 12,
+        "false_alarm_mornings": 22,
+        "recall": 0.3684210526315789,
+        "precision": 0.2413793103448276,
+        "spells": 12,
+        "spells_caught": 5,
+        "spells_missed": 7,
+        "false_alarm_spells": 10,
+        "winters_with_spells": 7
+       },
+       "frost_possible": {
+        "brier": 0.0037,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 4,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0009,
+        "brier_skill_vs_climatology": null,
+        "mornings": 1070,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 1,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    }
+   },
+   "by_winter": {
+    "2016-17": {
+     "mornings": 610,
+     "mae_c": 1.43,
+     "pinball_c": 0.4768,
+     "coverage_80": 0.752,
+     "coverage_90": 0.843,
+     "tiers": {
+      "watch": {
+       "brier": 0.0189,
+       "brier_skill_vs_climatology": 0.562,
+       "mornings": 610,
+       "cold_mornings": 24,
+       "hits": 17,
+       "misses": 7,
+       "false_alarm_mornings": 9,
+       "recall": 0.7083333333333334,
+       "precision": 0.6538461538461539,
+       "spells": 11,
+       "spells_caught": 7,
+       "spells_missed": 4,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.0032,
+       "brier_skill_vs_climatology": 0.774,
+       "mornings": 610,
+       "cold_mornings": 7,
+       "hits": 6,
+       "misses": 1,
+       "false_alarm_mornings": 0,
+       "recall": 0.8571428571428571,
+       "precision": 1.0,
+       "spells": 3,
+       "spells_caught": 2,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0061,
+       "brier_skill_vs_climatology": 0.339,
+       "mornings": 610,
+       "cold_mornings": 6,
+       "hits": 3,
+       "misses": 3,
+       "false_alarm_mornings": 0,
+       "recall": 0.5,
+       "precision": 1.0,
+       "spells": 3,
+       "spells_caught": 1,
+       "spells_missed": 2,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2017-18": {
+     "mornings": 612,
+     "mae_c": 1.094,
+     "pinball_c": 0.3965,
+     "coverage_80": 0.819,
+     "coverage_90": 0.886,
+     "tiers": {
+      "watch": {
+       "brier": 0.0227,
+       "brier_skill_vs_climatology": 0.474,
+       "mornings": 612,
+       "cold_mornings": 49,
+       "hits": 45,
+       "misses": 4,
+       "false_alarm_mornings": 13,
+       "recall": 0.9183673469387755,
+       "precision": 0.7758620689655172,
+       "spells": 14,
+       "spells_caught": 13,
+       "spells_missed": 1,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.0158,
+       "brier_skill_vs_climatology": 0.4,
+       "mornings": 612,
+       "cold_mornings": 24,
+       "hits": 18,
+       "misses": 6,
+       "false_alarm_mornings": 11,
+       "recall": 0.75,
+       "precision": 0.6206896551724138,
+       "spells": 8,
+       "spells_caught": 5,
+       "spells_missed": 3,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0113,
+       "brier_skill_vs_climatology": 0.172,
+       "mornings": 612,
+       "cold_mornings": 10,
+       "hits": 1,
+       "misses": 9,
+       "false_alarm_mornings": 4,
+       "recall": 0.1,
+       "precision": 0.2,
+       "spells": 5,
+       "spells_caught": 1,
+       "spells_missed": 4,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2018-19": {
+     "mornings": 620,
+     "mae_c": 1.137,
+     "pinball_c": 0.3954,
+     "coverage_80": 0.823,
+     "coverage_90": 0.892,
+     "tiers": {
+      "watch": {
+       "brier": 0.0256,
+       "brier_skill_vs_climatology": 0.487,
+       "mornings": 620,
+       "cold_mornings": 54,
+       "hits": 46,
+       "misses": 8,
+       "false_alarm_mornings": 18,
+       "recall": 0.8518518518518519,
+       "precision": 0.71875,
+       "spells": 15,
+       "spells_caught": 10,
+       "spells_missed": 5,
+       "false_alarm_spells": 5,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.012,
+       "brier_skill_vs_climatology": 0.618,
+       "mornings": 620,
+       "cold_mornings": 28,
+       "hits": 26,
+       "misses": 2,
+       "false_alarm_mornings": 14,
+       "recall": 0.9285714285714286,
+       "precision": 0.65,
+       "spells": 7,
+       "spells_caught": 7,
+       "spells_missed": 0,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0114,
+       "brier_skill_vs_climatology": 0.443,
+       "mornings": 620,
+       "cold_mornings": 15,
+       "hits": 13,
+       "misses": 2,
+       "false_alarm_mornings": 6,
+       "recall": 0.8666666666666667,
+       "precision": 0.6842105263157895,
+       "spells": 7,
+       "spells_caught": 6,
+       "spells_missed": 1,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2019-20": {
+     "mornings": 511,
+     "mae_c": 1.203,
+     "pinball_c": 0.4225,
+     "coverage_80": 0.849,
+     "coverage_90": 0.9,
+     "tiers": {
+      "watch": {
+       "brier": 0.0536,
+       "brier_skill_vs_climatology": 0.2,
+       "mornings": 511,
+       "cold_mornings": 52,
+       "hits": 45,
+       "misses": 7,
+       "false_alarm_mornings": 38,
+       "recall": 0.8653846153846154,
+       "precision": 0.5421686746987951,
+       "spells": 22,
+       "spells_caught": 17,
+       "spells_missed": 5,
+       "false_alarm_spells": 5,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.0344,
+       "brier_skill_vs_climatology": 0.013,
+       "mornings": 511,
+       "cold_mornings": 22,
+       "hits": 17,
+       "misses": 5,
+       "false_alarm_mornings": 31,
+       "recall": 0.7727272727272727,
+       "precision": 0.3541666666666667,
+       "spells": 10,
+       "spells_caught": 8,
+       "spells_missed": 2,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0092,
+       "brier_skill_vs_climatology": 0.264,
+       "mornings": 511,
+       "cold_mornings": 7,
+       "hits": 6,
+       "misses": 1,
+       "false_alarm_mornings": 9,
+       "recall": 0.8571428571428571,
+       "precision": 0.4,
+       "spells": 3,
+       "spells_caught": 2,
+       "spells_missed": 1,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2020-21": {
+     "mornings": 478,
+     "mae_c": 1.296,
+     "pinball_c": 0.4449,
+     "coverage_80": 0.818,
+     "coverage_90": 0.9,
+     "tiers": {
+      "watch": {
+       "brier": 0.0424,
+       "brier_skill_vs_climatology": 0.427,
+       "mornings": 478,
+       "cold_mornings": 55,
+       "hits": 52,
+       "misses": 3,
+       "false_alarm_mornings": 40,
+       "recall": 0.9454545454545454,
+       "precision": 0.5652173913043478,
+       "spells": 17,
+       "spells_caught": 15,
+       "spells_missed": 2,
+       "false_alarm_spells": 7,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.02,
+       "brier_skill_vs_climatology": 0.393,
+       "mornings": 478,
+       "cold_mornings": 25,
+       "hits": 25,
+       "misses": 0,
+       "false_alarm_mornings": 24,
+       "recall": 1.0,
+       "precision": 0.5102040816326531,
+       "spells": 8,
+       "spells_caught": 8,
+       "spells_missed": 0,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0138,
+       "brier_skill_vs_climatology": 0.377,
+       "mornings": 478,
+       "cold_mornings": 13,
+       "hits": 13,
+       "misses": 0,
+       "false_alarm_mornings": 15,
+       "recall": 1.0,
+       "precision": 0.4642857142857143,
+       "spells": 6,
+       "spells_caught": 6,
+       "spells_missed": 0,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2021-22": {
+     "mornings": 637,
+     "mae_c": 1.17,
+     "pinball_c": 0.4071,
+     "coverage_80": 0.802,
+     "coverage_90": 0.898,
+     "tiers": {
+      "watch": {
+       "brier": 0.0408,
+       "brier_skill_vs_climatology": 0.29,
+       "mornings": 637,
+       "cold_mornings": 56,
+       "hits": 34,
+       "misses": 22,
+       "false_alarm_mornings": 9,
+       "recall": 0.6071428571428571,
+       "precision": 0.7906976744186046,
+       "spells": 22,
+       "spells_caught": 11,
+       "spells_missed": 11,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.0149,
+       "brier_skill_vs_climatology": 0.349,
+       "mornings": 637,
+       "cold_mornings": 18,
+       "hits": 9,
+       "misses": 9,
+       "false_alarm_mornings": 1,
+       "recall": 0.5,
+       "precision": 0.9,
+       "spells": 8,
+       "spells_caught": 3,
+       "spells_missed": 5,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0034,
+       "brier_skill_vs_climatology": 0.513,
+       "mornings": 637,
+       "cold_mornings": 4,
+       "hits": 3,
+       "misses": 1,
+       "false_alarm_mornings": 2,
+       "recall": 0.75,
+       "precision": 0.6,
+       "spells": 1,
+       "spells_caught": 1,
+       "spells_missed": 0,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2022-23": {
+     "mornings": 718,
+     "mae_c": 1.324,
+     "pinball_c": 0.4545,
+     "coverage_80": 0.797,
+     "coverage_90": 0.88,
+     "tiers": {
+      "watch": {
+       "brier": 0.0543,
+       "brier_skill_vs_climatology": 0.352,
+       "mornings": 718,
+       "cold_mornings": 100,
+       "hits": 74,
+       "misses": 26,
+       "false_alarm_mornings": 14,
+       "recall": 0.74,
+       "precision": 0.8409090909090909,
+       "spells": 26,
+       "spells_caught": 16,
+       "spells_missed": 10,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.0323,
+       "brier_skill_vs_climatology": 0.369,
+       "mornings": 718,
+       "cold_mornings": 49,
+       "hits": 30,
+       "misses": 19,
+       "false_alarm_mornings": 6,
+       "recall": 0.6122448979591837,
+       "precision": 0.8333333333333334,
+       "spells": 15,
+       "spells_caught": 7,
+       "spells_missed": 8,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0236,
+       "brier_skill_vs_climatology": 0.262,
+       "mornings": 718,
+       "cold_mornings": 27,
+       "hits": 11,
+       "misses": 16,
+       "false_alarm_mornings": 1,
+       "recall": 0.4074074074074074,
+       "precision": 0.9166666666666666,
+       "spells": 9,
+       "spells_caught": 4,
+       "spells_missed": 5,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2023-24": {
+     "mornings": 711,
+     "mae_c": 1.307,
+     "pinball_c": 0.4639,
+     "coverage_80": 0.771,
+     "coverage_90": 0.851,
+     "tiers": {
+      "watch": {
+       "brier": 0.0381,
+       "brier_skill_vs_climatology": 0.253,
+       "mornings": 711,
+       "cold_mornings": 44,
+       "hits": 24,
+       "misses": 20,
+       "false_alarm_mornings": 19,
+       "recall": 0.5454545454545454,
+       "precision": 0.5581395348837209,
+       "spells": 19,
+       "spells_caught": 10,
+       "spells_missed": 9,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.0121,
+       "brier_skill_vs_climatology": 0.259,
+       "mornings": 711,
+       "cold_mornings": 11,
+       "hits": 6,
+       "misses": 5,
+       "false_alarm_mornings": 11,
+       "recall": 0.5454545454545454,
+       "precision": 0.35294117647058826,
+       "spells": 8,
+       "spells_caught": 4,
+       "spells_missed": 4,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0016,
+       "brier_skill_vs_climatology": 0.517,
+       "mornings": 711,
+       "cold_mornings": 1,
+       "hits": 0,
+       "misses": 1,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 1,
+       "spells_caught": 0,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "2024-25": {
+     "mornings": 690,
+     "mae_c": 1.187,
+     "pinball_c": 0.412,
+     "coverage_80": 0.845,
+     "coverage_90": 0.92,
+     "tiers": {
+      "watch": {
+       "brier": 0.03,
+       "brier_skill_vs_climatology": 0.308,
+       "mornings": 690,
+       "cold_mornings": 36,
+       "hits": 27,
+       "misses": 9,
+       "false_alarm_mornings": 32,
+       "recall": 0.75,
+       "precision": 0.4576271186440678,
+       "spells": 17,
+       "spells_caught": 11,
+       "spells_missed": 6,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 1
+      },
+      "frost_possible": {
+       "brier": 0.0083,
+       "brier_skill_vs_climatology": 0.522,
+       "mornings": 690,
+       "cold_mornings": 13,
+       "hits": 9,
+       "misses": 4,
+       "false_alarm_mornings": 5,
+       "recall": 0.6923076923076923,
+       "precision": 0.6428571428571429,
+       "spells": 3,
+       "spells_caught": 1,
+       "spells_missed": 2,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 1
+      },
+      "frost_likely": {
+       "brier": 0.0042,
+       "brier_skill_vs_climatology": 0.345,
+       "mornings": 690,
+       "cold_mornings": 4,
+       "hits": 4,
+       "misses": 0,
+       "false_alarm_mornings": 4,
+       "recall": 1.0,
+       "precision": 0.5,
+       "spells": 3,
+       "spells_caught": 3,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    }
+   }
+  },
+  "final_test": {
+   "test_winters": [
+    "2023-24",
+    "2024-25"
+   ],
+   "all_deployed": {
+    "model": {
+     "mornings": 1401,
+     "mae_c": 1.297,
+     "pinball_c": 0.4523,
+     "coverage_80": 0.777,
+     "coverage_90": 0.865,
+     "tiers": {
+      "watch": {
+       "brier": 0.0344,
+       "brier_skill_vs_climatology": 0.275,
+       "mornings": 1401,
+       "cold_mornings": 80,
+       "hits": 54,
+       "misses": 26,
+       "false_alarm_mornings": 51,
+       "recall": 0.675,
+       "precision": 0.5142857142857142,
+       "spells": 36,
+       "spells_caught": 21,
+       "spells_missed": 15,
+       "false_alarm_spells": 7,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1189,
+         "mean_probability": 0.002,
+         "observed_frequency": 0.008
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 56,
+         "mean_probability": 0.159,
+         "observed_frequency": 0.143
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 51,
+         "mean_probability": 0.244,
+         "observed_frequency": 0.157
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 26,
+         "mean_probability": 0.351,
+         "observed_frequency": 0.385
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 17,
+         "mean_probability": 0.442,
+         "observed_frequency": 0.235
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 19,
+         "mean_probability": 0.552,
+         "observed_frequency": 0.474
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 8,
+         "mean_probability": 0.665,
+         "observed_frequency": 0.75
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 21,
+         "mean_probability": 0.744,
+         "observed_frequency": 0.667
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 7,
+         "mean_probability": 0.84,
+         "observed_frequency": 0.714
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 7,
+         "mean_probability": 0.91,
+         "observed_frequency": 0.857
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0101,
+       "brier_skill_vs_climatology": 0.421,
+       "mornings": 1401,
+       "cold_mornings": 24,
+       "hits": 15,
+       "misses": 9,
+       "false_alarm_mornings": 20,
+       "recall": 0.625,
+       "precision": 0.42857142857142855,
+       "spells": 11,
+       "spells_caught": 5,
+       "spells_missed": 6,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1318,
+         "mean_probability": 0.001,
+         "observed_frequency": 0.002
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 30,
+         "mean_probability": 0.143,
+         "observed_frequency": 0.1
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 18,
+         "mean_probability": 0.244,
+         "observed_frequency": 0.167
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 9,
+         "mean_probability": 0.348,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 9,
+         "mean_probability": 0.446,
+         "observed_frequency": 0.222
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 8,
+         "mean_probability": 0.55,
+         "observed_frequency": 0.625
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 3,
+         "mean_probability": 0.662,
+         "observed_frequency": 1.0
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 1,
+         "mean_probability": 0.749,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 5,
+         "mean_probability": 0.852,
+         "observed_frequency": 1.0
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.0027,
+       "brier_skill_vs_climatology": 0.491,
+       "mornings": 1401,
+       "cold_mornings": 5,
+       "hits": 4,
+       "misses": 1,
+       "false_alarm_mornings": 4,
+       "recall": 0.8,
+       "precision": 0.5,
+       "spells": 4,
+       "spells_caught": 3,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1385,
+         "mean_probability": 0.001,
+         "observed_frequency": 0.001
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 6,
+         "mean_probability": 0.139,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 2,
+         "mean_probability": 0.273,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 5,
+         "mean_probability": 0.342,
+         "observed_frequency": 0.6
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 1,
+         "mean_probability": 0.442,
+         "observed_frequency": 1.0
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 2,
+         "mean_probability": 0.609,
+         "observed_frequency": 0.0
+        }
+       ]
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 1401,
+     "mae_c": 1.293,
+     "pinball_c": 0.4542,
+     "coverage_80": 0.687,
+     "coverage_90": 0.807,
+     "tiers": {
+      "watch": {
+       "brier": 0.0343,
+       "brier_skill_vs_climatology": 0.277,
+       "mornings": 1401,
+       "cold_mornings": 80,
+       "hits": 50,
+       "misses": 30,
+       "false_alarm_mornings": 46,
+       "recall": 0.625,
+       "precision": 0.5208333333333334,
+       "spells": 36,
+       "spells_caught": 21,
+       "spells_missed": 15,
+       "false_alarm_spells": 8,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1205,
+         "mean_probability": 0.002,
+         "observed_frequency": 0.012
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 70,
+         "mean_probability": 0.146,
+         "observed_frequency": 0.114
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 30,
+         "mean_probability": 0.246,
+         "observed_frequency": 0.267
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 22,
+         "mean_probability": 0.345,
+         "observed_frequency": 0.364
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 13,
+         "mean_probability": 0.443,
+         "observed_frequency": 0.231
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 16,
+         "mean_probability": 0.55,
+         "observed_frequency": 0.438
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 6,
+         "mean_probability": 0.647,
+         "observed_frequency": 0.833
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 18,
+         "mean_probability": 0.753,
+         "observed_frequency": 0.611
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 12,
+         "mean_probability": 0.831,
+         "observed_frequency": 0.75
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 9,
+         "mean_probability": 0.938,
+         "observed_frequency": 0.778
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0098,
+       "brier_skill_vs_climatology": 0.44,
+       "mornings": 1401,
+       "cold_mornings": 24,
+       "hits": 15,
+       "misses": 9,
+       "false_alarm_mornings": 15,
+       "recall": 0.625,
+       "precision": 0.5,
+       "spells": 11,
+       "spells_caught": 5,
+       "spells_missed": 6,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1336,
+         "mean_probability": 0.001,
+         "observed_frequency": 0.004
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 23,
+         "mean_probability": 0.151,
+         "observed_frequency": 0.087
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 12,
+         "mean_probability": 0.252,
+         "observed_frequency": 0.167
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 6,
+         "mean_probability": 0.365,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 8,
+         "mean_probability": 0.447,
+         "observed_frequency": 0.375
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 6,
+         "mean_probability": 0.55,
+         "observed_frequency": 0.5
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 3,
+         "mean_probability": 0.649,
+         "observed_frequency": 1.0
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 2,
+         "mean_probability": 0.75,
+         "observed_frequency": 0.5
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 1,
+         "mean_probability": 0.868,
+         "observed_frequency": 1.0
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 4,
+         "mean_probability": 0.902,
+         "observed_frequency": 1.0
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.0027,
+       "brier_skill_vs_climatology": 0.48,
+       "mornings": 1401,
+       "cold_mornings": 5,
+       "hits": 3,
+       "misses": 2,
+       "false_alarm_mornings": 3,
+       "recall": 0.6,
+       "precision": 0.5,
+       "spells": 4,
+       "spells_caught": 2,
+       "spells_missed": 2,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1389,
+         "mean_probability": 0.0,
+         "observed_frequency": 0.001
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 3,
+         "mean_probability": 0.142,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 3,
+         "mean_probability": 0.267,
+         "observed_frequency": 0.333
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 3,
+         "mean_probability": 0.326,
+         "observed_frequency": 0.667
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 1,
+         "mean_probability": 0.427,
+         "observed_frequency": 1.0
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 2,
+         "mean_probability": 0.621,
+         "observed_frequency": 0.0
+        }
+       ]
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 1401,
+     "mae_c": 1.656,
+     "pinball_c": 0.5656,
+     "coverage_80": 0.802,
+     "coverage_90": 0.898,
+     "tiers": {
+      "watch": {
+       "brier": 0.0406,
+       "brier_skill_vs_climatology": 0.146,
+       "mornings": 1401,
+       "cold_mornings": 80,
+       "hits": 57,
+       "misses": 23,
+       "false_alarm_mornings": 74,
+       "recall": 0.7125,
+       "precision": 0.4351145038167939,
+       "spells": 36,
+       "spells_caught": 27,
+       "spells_missed": 9,
+       "false_alarm_spells": 17,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1147,
+         "mean_probability": 0.008,
+         "observed_frequency": 0.012
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 81,
+         "mean_probability": 0.149,
+         "observed_frequency": 0.037
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 42,
+         "mean_probability": 0.246,
+         "observed_frequency": 0.143
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 32,
+         "mean_probability": 0.358,
+         "observed_frequency": 0.312
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 26,
+         "mean_probability": 0.456,
+         "observed_frequency": 0.346
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 18,
+         "mean_probability": 0.551,
+         "observed_frequency": 0.222
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 11,
+         "mean_probability": 0.65,
+         "observed_frequency": 0.727
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 15,
+         "mean_probability": 0.752,
+         "observed_frequency": 0.4
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 16,
+         "mean_probability": 0.848,
+         "observed_frequency": 0.75
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 13,
+         "mean_probability": 0.971,
+         "observed_frequency": 0.615
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0168,
+       "brier_skill_vs_climatology": 0.042,
+       "mornings": 1401,
+       "cold_mornings": 24,
+       "hits": 15,
+       "misses": 9,
+       "false_alarm_mornings": 38,
+       "recall": 0.625,
+       "precision": 0.2830188679245283,
+       "spells": 11,
+       "spells_caught": 5,
+       "spells_missed": 6,
+       "false_alarm_spells": 11,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1287,
+         "mean_probability": 0.005,
+         "observed_frequency": 0.003
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 45,
+         "mean_probability": 0.148,
+         "observed_frequency": 0.111
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 16,
+         "mean_probability": 0.259,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 10,
+         "mean_probability": 0.348,
+         "observed_frequency": 0.3
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 13,
+         "mean_probability": 0.458,
+         "observed_frequency": 0.077
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 12,
+         "mean_probability": 0.562,
+         "observed_frequency": 0.25
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 5,
+         "mean_probability": 0.658,
+         "observed_frequency": 0.4
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 5,
+         "mean_probability": 0.748,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 3,
+         "mean_probability": 0.858,
+         "observed_frequency": 0.667
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 5,
+         "mean_probability": 0.934,
+         "observed_frequency": 0.8
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.0048,
+       "brier_skill_vs_climatology": 0.087,
+       "mornings": 1401,
+       "cold_mornings": 5,
+       "hits": 4,
+       "misses": 1,
+       "false_alarm_mornings": 14,
+       "recall": 0.8,
+       "precision": 0.2222222222222222,
+       "spells": 4,
+       "spells_caught": 3,
+       "spells_missed": 1,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1350,
+         "mean_probability": 0.002,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.1-0.2",
+         "forecasts": 19,
+         "mean_probability": 0.148,
+         "observed_frequency": 0.053
+        },
+        {
+         "bin": "0.2-0.3",
+         "forecasts": 14,
+         "mean_probability": 0.25,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.3-0.4",
+         "forecasts": 7,
+         "mean_probability": 0.359,
+         "observed_frequency": 0.143
+        },
+        {
+         "bin": "0.4-0.5",
+         "forecasts": 2,
+         "mean_probability": 0.456,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.5-0.6",
+         "forecasts": 2,
+         "mean_probability": 0.564,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.6-0.7",
+         "forecasts": 3,
+         "mean_probability": 0.652,
+         "observed_frequency": 0.667
+        },
+        {
+         "bin": "0.7-0.8",
+         "forecasts": 3,
+         "mean_probability": 0.742,
+         "observed_frequency": 0.0
+        },
+        {
+         "bin": "0.8-0.9",
+         "forecasts": 1,
+         "mean_probability": 0.836,
+         "observed_frequency": 1.0
+        }
+       ]
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 1401,
+     "mae_c": 1.899,
+     "pinball_c": 0.9496,
+     "coverage_80": 0.019,
+     "coverage_90": 0.019,
+     "tiers": {
+      "watch": {
+       "brier": 0.0471,
+       "brier_skill_vs_climatology": 0.008,
+       "mornings": 1401,
+       "cold_mornings": 80,
+       "hits": 38,
+       "misses": 42,
+       "false_alarm_mornings": 24,
+       "recall": 0.475,
+       "precision": 0.6129032258064516,
+       "spells": 36,
+       "spells_caught": 14,
+       "spells_missed": 22,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1339,
+         "mean_probability": 0.0,
+         "observed_frequency": 0.031
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 62,
+         "mean_probability": 1.0,
+         "observed_frequency": 0.613
+        }
+       ]
+      },
+      "frost_possible": {
+       "brier": 0.0193,
+       "brier_skill_vs_climatology": -0.101,
+       "mornings": 1401,
+       "cold_mornings": 24,
+       "hits": 12,
+       "misses": 12,
+       "false_alarm_mornings": 15,
+       "recall": 0.5,
+       "precision": 0.4444444444444444,
+       "spells": 11,
+       "spells_caught": 3,
+       "spells_missed": 8,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1374,
+         "mean_probability": 0.0,
+         "observed_frequency": 0.009
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 27,
+         "mean_probability": 1.0,
+         "observed_frequency": 0.444
+        }
+       ]
+      },
+      "frost_likely": {
+       "brier": 0.0064,
+       "brier_skill_vs_climatology": -0.216,
+       "mornings": 1401,
+       "cold_mornings": 5,
+       "hits": 3,
+       "misses": 2,
+       "false_alarm_mornings": 7,
+       "recall": 0.6,
+       "precision": 0.3,
+       "spells": 4,
+       "spells_caught": 3,
+       "spells_missed": 1,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 2,
+       "reliability": [
+        {
+         "bin": "0.0-0.1",
+         "forecasts": 1391,
+         "mean_probability": 0.0,
+         "observed_frequency": 0.001
+        },
+        {
+         "bin": "0.9-1.0",
+         "forecasts": 10,
+         "mean_probability": 1.0,
+         "observed_frequency": 0.3
+        }
+       ]
+      }
+     }
+    }
+   },
+   "without_churu_bikaner": {
+    "model": {
+     "mornings": 933,
+     "mae_c": 1.212,
+     "pinball_c": 0.4228,
+     "coverage_80": 0.759,
+     "coverage_90": 0.851,
+     "tiers": {
+      "watch": {
+       "brier": 0.0143,
+       "brier_skill_vs_climatology": -0.054,
+       "mornings": 933,
+       "cold_mornings": 14,
+       "hits": 0,
+       "misses": 14,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 10,
+       "spells_caught": 0,
+       "spells_missed": 10,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 2
+      },
+      "frost_possible": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 0.993,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": null,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 933,
+     "mae_c": 1.211,
+     "pinball_c": 0.4263,
+     "coverage_80": 0.668,
+     "coverage_90": 0.785,
+     "tiers": {
+      "watch": {
+       "brier": 0.0144,
+       "brier_skill_vs_climatology": -0.06,
+       "mornings": 933,
+       "cold_mornings": 14,
+       "hits": 0,
+       "misses": 14,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 10,
+       "spells_caught": 0,
+       "spells_missed": 10,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 2
+      },
+      "frost_possible": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 1.0,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": null,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 933,
+     "mae_c": 1.608,
+     "pinball_c": 0.5425,
+     "coverage_80": 0.789,
+     "coverage_90": 0.883,
+     "tiers": {
+      "watch": {
+       "brier": 0.0163,
+       "brier_skill_vs_climatology": -0.198,
+       "mornings": 933,
+       "cold_mornings": 14,
+       "hits": 3,
+       "misses": 11,
+       "false_alarm_mornings": 11,
+       "recall": 0.21428571428571427,
+       "precision": 0.21428571428571427,
+       "spells": 10,
+       "spells_caught": 3,
+       "spells_missed": 7,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 2
+      },
+      "frost_possible": {
+       "brier": 0.0002,
+       "brier_skill_vs_climatology": -3.321,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": null,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 933,
+     "mae_c": 2.041,
+     "pinball_c": 1.0203,
+     "coverage_80": 0.016,
+     "coverage_90": 0.016,
+     "tiers": {
+      "watch": {
+       "brier": 0.015,
+       "brier_skill_vs_climatology": -0.105,
+       "mornings": 933,
+       "cold_mornings": 14,
+       "hits": 0,
+       "misses": 14,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 10,
+       "spells_caught": 0,
+       "spells_missed": 10,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 2
+      },
+      "frost_possible": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 1.0,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": null,
+       "mornings": 933,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    }
+   },
+   "by_station": {
+    "barmer": {
+     "model": {
+      "mornings": 232,
+      "mae_c": 1.342,
+      "pinball_c": 0.4485,
+      "coverage_80": 0.711,
+      "coverage_90": 0.819,
+      "tiers": {
+       "watch": {
+        "brier": 0.0043,
+        "brier_skill_vs_climatology": -0.014,
+        "mornings": 232,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 232,
+      "mae_c": 1.351,
+      "pinball_c": 0.4604,
+      "coverage_80": 0.603,
+      "coverage_90": 0.737,
+      "tiers": {
+       "watch": {
+        "brier": 0.0043,
+        "brier_skill_vs_climatology": -0.014,
+        "mornings": 232,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 232,
+      "mae_c": 2.165,
+      "pinball_c": 0.7153,
+      "coverage_80": 0.828,
+      "coverage_90": 0.935,
+      "tiers": {
+       "watch": {
+        "brier": 0.0068,
+        "brier_skill_vs_climatology": -0.602,
+        "mornings": 232,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0003,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 232,
+      "mae_c": 1.978,
+      "pinball_c": 0.989,
+      "coverage_80": 0.013,
+      "coverage_90": 0.013,
+      "tiers": {
+       "watch": {
+        "brier": 0.0043,
+        "brier_skill_vs_climatology": -0.014,
+        "mornings": 232,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 232,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    },
+    "bikaner": {
+     "model": {
+      "mornings": 234,
+      "mae_c": 1.575,
+      "pinball_c": 0.554,
+      "coverage_80": 0.752,
+      "coverage_90": 0.838,
+      "tiers": {
+       "watch": {
+        "brier": 0.0568,
+        "brier_skill_vs_climatology": 0.149,
+        "mornings": 234,
+        "cold_mornings": 17,
+        "hits": 11,
+        "misses": 6,
+        "false_alarm_mornings": 21,
+        "recall": 0.6470588235294118,
+        "precision": 0.34375,
+        "spells": 10,
+        "spells_caught": 6,
+        "spells_missed": 4,
+        "false_alarm_spells": 3,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0133,
+        "brier_skill_vs_climatology": -0.065,
+        "mornings": 234,
+        "cold_mornings": 2,
+        "hits": 0,
+        "misses": 2,
+        "false_alarm_mornings": 4,
+        "recall": 0.0,
+        "precision": 0.0,
+        "spells": 2,
+        "spells_caught": 0,
+        "spells_missed": 2,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 1
+       },
+       "frost_likely": {
+        "brier": 0.0002,
+        "brier_skill_vs_climatology": 0.78,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 234,
+      "mae_c": 1.565,
+      "pinball_c": 0.5551,
+      "coverage_80": 0.654,
+      "coverage_90": 0.799,
+      "tiers": {
+       "watch": {
+        "brier": 0.0559,
+        "brier_skill_vs_climatology": 0.162,
+        "mornings": 234,
+        "cold_mornings": 17,
+        "hits": 9,
+        "misses": 8,
+        "false_alarm_mornings": 19,
+        "recall": 0.5294117647058824,
+        "precision": 0.32142857142857145,
+        "spells": 10,
+        "spells_caught": 6,
+        "spells_missed": 4,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0118,
+        "brier_skill_vs_climatology": 0.051,
+        "mornings": 234,
+        "cold_mornings": 2,
+        "hits": 0,
+        "misses": 2,
+        "false_alarm_mornings": 2,
+        "recall": 0.0,
+        "precision": 0.0,
+        "spells": 2,
+        "spells_caught": 0,
+        "spells_missed": 2,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 1
+       },
+       "frost_likely": {
+        "brier": 0.0001,
+        "brier_skill_vs_climatology": 0.942,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 234,
+      "mae_c": 1.773,
+      "pinball_c": 0.6052,
+      "coverage_80": 0.808,
+      "coverage_90": 0.923,
+      "tiers": {
+       "watch": {
+        "brier": 0.0746,
+        "brier_skill_vs_climatology": -0.117,
+        "mornings": 234,
+        "cold_mornings": 17,
+        "hits": 17,
+        "misses": 0,
+        "false_alarm_mornings": 37,
+        "recall": 1.0,
+        "precision": 0.3148148148148148,
+        "spells": 10,
+        "spells_caught": 10,
+        "spells_missed": 0,
+        "false_alarm_spells": 6,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.034,
+        "brier_skill_vs_climatology": -1.737,
+        "mornings": 234,
+        "cold_mornings": 2,
+        "hits": 0,
+        "misses": 2,
+        "false_alarm_mornings": 20,
+        "recall": 0.0,
+        "precision": 0.0,
+        "spells": 2,
+        "spells_caught": 0,
+        "spells_missed": 2,
+        "false_alarm_spells": 5,
+        "winters_with_spells": 1
+       },
+       "frost_likely": {
+        "brier": 0.0049,
+        "brier_skill_vs_climatology": -3.76,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 5,
+        "recall": null,
+        "precision": 0.0,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 234,
+      "mae_c": 1.509,
+      "pinball_c": 0.7547,
+      "coverage_80": 0.026,
+      "coverage_90": 0.026,
+      "tiers": {
+       "watch": {
+        "brier": 0.0812,
+        "brier_skill_vs_climatology": -0.216,
+        "mornings": 234,
+        "cold_mornings": 17,
+        "hits": 5,
+        "misses": 12,
+        "false_alarm_mornings": 7,
+        "recall": 0.29411764705882354,
+        "precision": 0.4166666666666667,
+        "spells": 10,
+        "spells_caught": 3,
+        "spells_missed": 7,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0085,
+        "brier_skill_vs_climatology": 0.313,
+        "mornings": 234,
+        "cold_mornings": 2,
+        "hits": 0,
+        "misses": 2,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 2,
+        "spells_caught": 0,
+        "spells_missed": 2,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    },
+    "churu": {
+     "model": {
+      "mornings": 234,
+      "mae_c": 1.358,
+      "pinball_c": 0.4684,
+      "coverage_80": 0.876,
+      "coverage_90": 0.949,
+      "tiers": {
+       "watch": {
+        "brier": 0.0922,
+        "brier_skill_vs_climatology": 0.436,
+        "mornings": 234,
+        "cold_mornings": 49,
+        "hits": 43,
+        "misses": 6,
+        "false_alarm_mornings": 30,
+        "recall": 0.8775510204081632,
+        "precision": 0.589041095890411,
+        "spells": 16,
+        "spells_caught": 15,
+        "spells_missed": 1,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0474,
+        "brier_skill_vs_climatology": 0.486,
+        "mornings": 234,
+        "cold_mornings": 22,
+        "hits": 15,
+        "misses": 7,
+        "false_alarm_mornings": 16,
+        "recall": 0.6818181818181818,
+        "precision": 0.4838709677419355,
+        "spells": 9,
+        "spells_caught": 5,
+        "spells_missed": 4,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.0159,
+        "brier_skill_vs_climatology": 0.481,
+        "mornings": 234,
+        "cold_mornings": 5,
+        "hits": 4,
+        "misses": 1,
+        "false_alarm_mornings": 4,
+        "recall": 0.8,
+        "precision": 0.5,
+        "spells": 4,
+        "spells_caught": 3,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 2
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 234,
+      "mae_c": 1.35,
+      "pinball_c": 0.4642,
+      "coverage_80": 0.795,
+      "coverage_90": 0.906,
+      "tiers": {
+       "watch": {
+        "brier": 0.0921,
+        "brier_skill_vs_climatology": 0.436,
+        "mornings": 234,
+        "cold_mornings": 49,
+        "hits": 41,
+        "misses": 8,
+        "false_alarm_mornings": 27,
+        "recall": 0.8367346938775511,
+        "precision": 0.6029411764705882,
+        "spells": 16,
+        "spells_caught": 15,
+        "spells_missed": 1,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0468,
+        "brier_skill_vs_climatology": 0.492,
+        "mornings": 234,
+        "cold_mornings": 22,
+        "hits": 15,
+        "misses": 7,
+        "false_alarm_mornings": 13,
+        "recall": 0.6818181818181818,
+        "precision": 0.5357142857142857,
+        "spells": 9,
+        "spells_caught": 5,
+        "spells_missed": 4,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.0164,
+        "brier_skill_vs_climatology": 0.465,
+        "mornings": 234,
+        "cold_mornings": 5,
+        "hits": 3,
+        "misses": 2,
+        "false_alarm_mornings": 3,
+        "recall": 0.6,
+        "precision": 0.5,
+        "spells": 4,
+        "spells_caught": 2,
+        "spells_missed": 2,
+        "false_alarm_spells": 1,
+        "winters_with_spells": 2
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 234,
+      "mae_c": 1.733,
+      "pinball_c": 0.6176,
+      "coverage_80": 0.846,
+      "coverage_90": 0.932,
+      "tiers": {
+       "watch": {
+        "brier": 0.1034,
+        "brier_skill_vs_climatology": 0.367,
+        "mornings": 234,
+        "cold_mornings": 49,
+        "hits": 37,
+        "misses": 12,
+        "false_alarm_mornings": 26,
+        "recall": 0.7551020408163265,
+        "precision": 0.5873015873015873,
+        "spells": 16,
+        "spells_caught": 14,
+        "spells_missed": 2,
+        "false_alarm_spells": 5,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0657,
+        "brier_skill_vs_climatology": 0.287,
+        "mornings": 234,
+        "cold_mornings": 22,
+        "hits": 15,
+        "misses": 7,
+        "false_alarm_mornings": 18,
+        "recall": 0.6818181818181818,
+        "precision": 0.45454545454545453,
+        "spells": 9,
+        "spells_caught": 5,
+        "spells_missed": 4,
+        "false_alarm_spells": 6,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.024,
+        "brier_skill_vs_climatology": 0.217,
+        "mornings": 234,
+        "cold_mornings": 5,
+        "hits": 4,
+        "misses": 1,
+        "false_alarm_mornings": 9,
+        "recall": 0.8,
+        "precision": 0.3076923076923077,
+        "spells": 4,
+        "spells_caught": 3,
+        "spells_missed": 1,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 234,
+      "mae_c": 1.726,
+      "pinball_c": 0.8628,
+      "coverage_80": 0.021,
+      "coverage_90": 0.021,
+      "tiers": {
+       "watch": {
+        "brier": 0.141,
+        "brier_skill_vs_climatology": 0.137,
+        "mornings": 234,
+        "cold_mornings": 49,
+        "hits": 33,
+        "misses": 16,
+        "false_alarm_mornings": 17,
+        "recall": 0.673469387755102,
+        "precision": 0.66,
+        "spells": 16,
+        "spells_caught": 11,
+        "spells_missed": 5,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.1068,
+        "brier_skill_vs_climatology": -0.159,
+        "mornings": 234,
+        "cold_mornings": 22,
+        "hits": 12,
+        "misses": 10,
+        "false_alarm_mornings": 15,
+        "recall": 0.5454545454545454,
+        "precision": 0.4444444444444444,
+        "spells": 9,
+        "spells_caught": 3,
+        "spells_missed": 6,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       },
+       "frost_likely": {
+        "brier": 0.0385,
+        "brier_skill_vs_climatology": -0.257,
+        "mornings": 234,
+        "cold_mornings": 5,
+        "hits": 3,
+        "misses": 2,
+        "false_alarm_mornings": 7,
+        "recall": 0.6,
+        "precision": 0.3,
+        "spells": 4,
+        "spells_caught": 3,
+        "spells_missed": 1,
+        "false_alarm_spells": 3,
+        "winters_with_spells": 2
+       }
+      }
+     }
+    },
+    "deesa": {
+     "model": {
+      "mornings": 233,
+      "mae_c": 1.01,
+      "pinball_c": 0.3595,
+      "coverage_80": 0.794,
+      "coverage_90": 0.871,
+      "tiers": {
+       "watch": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 233,
+      "mae_c": 1.005,
+      "pinball_c": 0.3582,
+      "coverage_80": 0.704,
+      "coverage_90": 0.815,
+      "tiers": {
+       "watch": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 233,
+      "mae_c": 1.452,
+      "pinball_c": 0.4826,
+      "coverage_80": 0.755,
+      "coverage_90": 0.884,
+      "tiers": {
+       "watch": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 233,
+      "mae_c": 1.689,
+      "pinball_c": 0.8444,
+      "coverage_80": 0.009,
+      "coverage_90": 0.009,
+      "tiers": {
+       "watch": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 233,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    },
+    "jaisalmer": {
+     "model": {
+      "mornings": 234,
+      "mae_c": 1.369,
+      "pinball_c": 0.4934,
+      "coverage_80": 0.692,
+      "coverage_90": 0.791,
+      "tiers": {
+       "watch": {
+        "brier": 0.0492,
+        "brier_skill_vs_climatology": -0.091,
+        "mornings": 234,
+        "cold_mornings": 12,
+        "hits": 0,
+        "misses": 12,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 8,
+        "spells_caught": 0,
+        "spells_missed": 8,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 234,
+      "mae_c": 1.373,
+      "pinball_c": 0.5029,
+      "coverage_80": 0.594,
+      "coverage_90": 0.718,
+      "tiers": {
+       "watch": {
+        "brier": 0.0494,
+        "brier_skill_vs_climatology": -0.095,
+        "mornings": 234,
+        "cold_mornings": 12,
+        "hits": 0,
+        "misses": 12,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 8,
+        "spells_caught": 0,
+        "spells_missed": 8,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 234,
+      "mae_c": 1.645,
+      "pinball_c": 0.5705,
+      "coverage_80": 0.684,
+      "coverage_90": 0.782,
+      "tiers": {
+       "watch": {
+        "brier": 0.0546,
+        "brier_skill_vs_climatology": -0.209,
+        "mornings": 234,
+        "cold_mornings": 12,
+        "hits": 2,
+        "misses": 10,
+        "false_alarm_mornings": 9,
+        "recall": 0.16666666666666666,
+        "precision": 0.18181818181818182,
+        "spells": 8,
+        "spells_caught": 2,
+        "spells_missed": 6,
+        "false_alarm_spells": 4,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0002,
+        "brier_skill_vs_climatology": -0.728,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 234,
+      "mae_c": 3.334,
+      "pinball_c": 1.6669,
+      "coverage_80": 0.009,
+      "coverage_90": 0.009,
+      "tiers": {
+       "watch": {
+        "brier": 0.0513,
+        "brier_skill_vs_climatology": -0.136,
+        "mornings": 234,
+        "cold_mornings": 12,
+        "hits": 0,
+        "misses": 12,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 8,
+        "spells_caught": 0,
+        "spells_missed": 8,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 2
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": 1.0,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    },
+    "jodhpur": {
+     "model": {
+      "mornings": 234,
+      "mae_c": 1.128,
+      "pinball_c": 0.3897,
+      "coverage_80": 0.838,
+      "coverage_90": 0.923,
+      "tiers": {
+       "watch": {
+        "brier": 0.0036,
+        "brier_skill_vs_climatology": 0.247,
+        "mornings": 234,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "model_uncalibrated": {
+      "mornings": 234,
+      "mae_c": 1.117,
+      "pinball_c": 0.3839,
+      "coverage_80": 0.769,
+      "coverage_90": 0.868,
+      "tiers": {
+       "watch": {
+        "brier": 0.0037,
+        "brier_skill_vs_climatology": 0.227,
+        "mornings": 234,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "bias_corrected": {
+      "mornings": 234,
+      "mae_c": 1.174,
+      "pinball_c": 0.403,
+      "coverage_80": 0.889,
+      "coverage_90": 0.932,
+      "tiers": {
+       "watch": {
+        "brier": 0.0035,
+        "brier_skill_vs_climatology": 0.266,
+        "mornings": 234,
+        "cold_mornings": 1,
+        "hits": 1,
+        "misses": 0,
+        "false_alarm_mornings": 2,
+        "recall": 1.0,
+        "precision": 0.3333333333333333,
+        "spells": 1,
+        "spells_caught": 1,
+        "spells_missed": 0,
+        "false_alarm_spells": 2,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0001,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     },
+     "raw_jma": {
+      "mornings": 234,
+      "mae_c": 1.16,
+      "pinball_c": 0.5799,
+      "coverage_80": 0.034,
+      "coverage_90": 0.034,
+      "tiers": {
+       "watch": {
+        "brier": 0.0043,
+        "brier_skill_vs_climatology": 0.11,
+        "mornings": 234,
+        "cold_mornings": 1,
+        "hits": 0,
+        "misses": 1,
+        "false_alarm_mornings": 0,
+        "recall": 0.0,
+        "precision": null,
+        "spells": 1,
+        "spells_caught": 0,
+        "spells_missed": 1,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 1
+       },
+       "frost_possible": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       },
+       "frost_likely": {
+        "brier": 0.0,
+        "brier_skill_vs_climatology": null,
+        "mornings": 234,
+        "cold_mornings": 0,
+        "hits": 0,
+        "misses": 0,
+        "false_alarm_mornings": 0,
+        "recall": null,
+        "precision": null,
+        "spells": 0,
+        "spells_caught": 0,
+        "spells_missed": 0,
+        "false_alarm_spells": 0,
+        "winters_with_spells": 0
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "secondary": {
+  "leave_one_station_out": {
+   "bikaner": {
+    "model": {
+     "mornings": 498,
+     "mae_c": 1.445,
+     "pinball_c": 0.5021,
+     "coverage_80": 0.801,
+     "coverage_90": 0.902,
+     "tiers": {
+      "watch": {
+       "brier": 0.0742,
+       "brier_skill_vs_climatology": 0.215,
+       "mornings": 498,
+       "cold_mornings": 56,
+       "hits": 27,
+       "misses": 29,
+       "false_alarm_mornings": 31,
+       "recall": 0.48214285714285715,
+       "precision": 0.46551724137931033,
+       "spells": 28,
+       "spells_caught": 13,
+       "spells_missed": 15,
+       "false_alarm_spells": 18,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0294,
+       "brier_skill_vs_climatology": 0.176,
+       "mornings": 498,
+       "cold_mornings": 19,
+       "hits": 3,
+       "misses": 16,
+       "false_alarm_mornings": 3,
+       "recall": 0.15789473684210525,
+       "precision": 0.5,
+       "spells": 10,
+       "spells_caught": 1,
+       "spells_missed": 9,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 4
+      },
+      "frost_likely": {
+       "brier": 0.0094,
+       "brier_skill_vs_climatology": 0.044,
+       "mornings": 498,
+       "cold_mornings": 5,
+       "hits": 0,
+       "misses": 5,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 3,
+       "spells_caught": 0,
+       "spells_missed": 3,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 498,
+     "mae_c": 1.444,
+     "pinball_c": 0.5042,
+     "coverage_80": 0.719,
+     "coverage_90": 0.819,
+     "tiers": {
+      "watch": {
+       "brier": 0.0759,
+       "brier_skill_vs_climatology": 0.197,
+       "mornings": 498,
+       "cold_mornings": 56,
+       "hits": 25,
+       "misses": 31,
+       "false_alarm_mornings": 29,
+       "recall": 0.44642857142857145,
+       "precision": 0.46296296296296297,
+       "spells": 28,
+       "spells_caught": 12,
+       "spells_missed": 16,
+       "false_alarm_spells": 19,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0299,
+       "brier_skill_vs_climatology": 0.163,
+       "mornings": 498,
+       "cold_mornings": 19,
+       "hits": 3,
+       "misses": 16,
+       "false_alarm_mornings": 2,
+       "recall": 0.15789473684210525,
+       "precision": 0.6,
+       "spells": 10,
+       "spells_caught": 1,
+       "spells_missed": 9,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 4
+      },
+      "frost_likely": {
+       "brier": 0.0095,
+       "brier_skill_vs_climatology": 0.038,
+       "mornings": 498,
+       "cold_mornings": 5,
+       "hits": 0,
+       "misses": 5,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 3,
+       "spells_caught": 0,
+       "spells_missed": 3,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 498,
+     "mae_c": 1.765,
+     "pinball_c": 0.6118,
+     "coverage_80": 0.886,
+     "coverage_90": 0.952,
+     "tiers": {
+      "watch": {
+       "brier": 0.0814,
+       "brier_skill_vs_climatology": 0.139,
+       "mornings": 498,
+       "cold_mornings": 56,
+       "hits": 31,
+       "misses": 25,
+       "false_alarm_mornings": 49,
+       "recall": 0.5535714285714286,
+       "precision": 0.3875,
+       "spells": 28,
+       "spells_caught": 15,
+       "spells_missed": 13,
+       "false_alarm_spells": 19,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0331,
+       "brier_skill_vs_climatology": 0.072,
+       "mornings": 498,
+       "cold_mornings": 19,
+       "hits": 9,
+       "misses": 10,
+       "false_alarm_mornings": 22,
+       "recall": 0.47368421052631576,
+       "precision": 0.2903225806451613,
+       "spells": 10,
+       "spells_caught": 5,
+       "spells_missed": 5,
+       "false_alarm_spells": 11,
+       "winters_with_spells": 4
+      },
+      "frost_likely": {
+       "brier": 0.011,
+       "brier_skill_vs_climatology": -0.116,
+       "mornings": 498,
+       "cold_mornings": 5,
+       "hits": 1,
+       "misses": 4,
+       "false_alarm_mornings": 4,
+       "recall": 0.2,
+       "precision": 0.2,
+       "spells": 3,
+       "spells_caught": 1,
+       "spells_missed": 2,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 498,
+     "mae_c": 1.975,
+     "pinball_c": 0.9876,
+     "coverage_80": 0.022,
+     "coverage_90": 0.022,
+     "tiers": {
+      "watch": {
+       "brier": 0.1104,
+       "brier_skill_vs_climatology": -0.168,
+       "mornings": 498,
+       "cold_mornings": 56,
+       "hits": 15,
+       "misses": 41,
+       "false_alarm_mornings": 14,
+       "recall": 0.26785714285714285,
+       "precision": 0.5172413793103449,
+       "spells": 28,
+       "spells_caught": 9,
+       "spells_missed": 19,
+       "false_alarm_spells": 7,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0361,
+       "brier_skill_vs_climatology": -0.013,
+       "mornings": 498,
+       "cold_mornings": 19,
+       "hits": 3,
+       "misses": 16,
+       "false_alarm_mornings": 2,
+       "recall": 0.15789473684210525,
+       "precision": 0.6,
+       "spells": 10,
+       "spells_caught": 1,
+       "spells_missed": 9,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 4
+      },
+      "frost_likely": {
+       "brier": 0.01,
+       "brier_skill_vs_climatology": -0.021,
+       "mornings": 498,
+       "cold_mornings": 5,
+       "hits": 0,
+       "misses": 5,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 3,
+       "spells_caught": 0,
+       "spells_missed": 3,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    }
+   },
+   "churu": {
+    "model": {
+     "mornings": 1066,
+     "mae_c": 1.739,
+     "pinball_c": 0.6356,
+     "coverage_80": 0.662,
+     "coverage_90": 0.72,
+     "tiers": {
+      "watch": {
+       "brier": 0.1256,
+       "brier_skill_vs_climatology": 0.571,
+       "mornings": 1066,
+       "cold_mornings": 345,
+       "hits": 246,
+       "misses": 99,
+       "false_alarm_mornings": 62,
+       "recall": 0.7130434782608696,
+       "precision": 0.7987012987012987,
+       "spells": 93,
+       "spells_caught": 63,
+       "spells_missed": 30,
+       "false_alarm_spells": 9,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.0932,
+       "brier_skill_vs_climatology": 0.403,
+       "mornings": 1066,
+       "cold_mornings": 171,
+       "hits": 81,
+       "misses": 90,
+       "false_alarm_mornings": 14,
+       "recall": 0.47368421052631576,
+       "precision": 0.8526315789473684,
+       "spells": 58,
+       "spells_caught": 25,
+       "spells_missed": 33,
+       "false_alarm_spells": 7,
+       "winters_with_spells": 9
+      },
+      "frost_likely": {
+       "brier": 0.0756,
+       "brier_skill_vs_climatology": 0.012,
+       "mornings": 1066,
+       "cold_mornings": 82,
+       "hits": 0,
+       "misses": 82,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 35,
+       "spells_caught": 0,
+       "spells_missed": 35,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 9
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 1066,
+     "mae_c": 1.742,
+     "pinball_c": 0.6552,
+     "coverage_80": 0.512,
+     "coverage_90": 0.646,
+     "tiers": {
+      "watch": {
+       "brier": 0.1292,
+       "brier_skill_vs_climatology": 0.559,
+       "mornings": 1066,
+       "cold_mornings": 345,
+       "hits": 232,
+       "misses": 113,
+       "false_alarm_mornings": 49,
+       "recall": 0.672463768115942,
+       "precision": 0.8256227758007118,
+       "spells": 93,
+       "spells_caught": 59,
+       "spells_missed": 34,
+       "false_alarm_spells": 7,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.1011,
+       "brier_skill_vs_climatology": 0.352,
+       "mornings": 1066,
+       "cold_mornings": 171,
+       "hits": 68,
+       "misses": 103,
+       "false_alarm_mornings": 8,
+       "recall": 0.39766081871345027,
+       "precision": 0.8947368421052632,
+       "spells": 58,
+       "spells_caught": 25,
+       "spells_missed": 33,
+       "false_alarm_spells": 5,
+       "winters_with_spells": 9
+      },
+      "frost_likely": {
+       "brier": 0.0766,
+       "brier_skill_vs_climatology": -0.0,
+       "mornings": 1066,
+       "cold_mornings": 82,
+       "hits": 0,
+       "misses": 82,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 35,
+       "spells_caught": 0,
+       "spells_missed": 35,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 9
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 1066,
+     "mae_c": 2.263,
+     "pinball_c": 0.7775,
+     "coverage_80": 0.746,
+     "coverage_90": 0.857,
+     "tiers": {
+      "watch": {
+       "brier": 0.1402,
+       "brier_skill_vs_climatology": 0.521,
+       "mornings": 1066,
+       "cold_mornings": 345,
+       "hits": 322,
+       "misses": 23,
+       "false_alarm_mornings": 254,
+       "recall": 0.9333333333333333,
+       "precision": 0.5590277777777778,
+       "spells": 93,
+       "spells_caught": 87,
+       "spells_missed": 6,
+       "false_alarm_spells": 28,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.1252,
+       "brier_skill_vs_climatology": 0.198,
+       "mornings": 1066,
+       "cold_mornings": 171,
+       "hits": 156,
+       "misses": 15,
+       "false_alarm_mornings": 258,
+       "recall": 0.9122807017543859,
+       "precision": 0.37681159420289856,
+       "spells": 58,
+       "spells_caught": 50,
+       "spells_missed": 8,
+       "false_alarm_spells": 37,
+       "winters_with_spells": 9
+      },
+      "frost_likely": {
+       "brier": 0.0833,
+       "brier_skill_vs_climatology": -0.088,
+       "mornings": 1066,
+       "cold_mornings": 82,
+       "hits": 74,
+       "misses": 8,
+       "false_alarm_mornings": 195,
+       "recall": 0.9024390243902439,
+       "precision": 0.275092936802974,
+       "spells": 35,
+       "spells_caught": 31,
+       "spells_missed": 4,
+       "false_alarm_spells": 44,
+       "winters_with_spells": 9
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 1066,
+     "mae_c": 2.014,
+     "pinball_c": 1.0068,
+     "coverage_80": 0.018,
+     "coverage_90": 0.018,
+     "tiers": {
+      "watch": {
+       "brier": 0.1726,
+       "brier_skill_vs_climatology": 0.41,
+       "mornings": 1066,
+       "cold_mornings": 345,
+       "hits": 277,
+       "misses": 68,
+       "false_alarm_mornings": 116,
+       "recall": 0.8028985507246377,
+       "precision": 0.7048346055979644,
+       "spells": 93,
+       "spells_caught": 70,
+       "spells_missed": 23,
+       "false_alarm_spells": 17,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.1492,
+       "brier_skill_vs_climatology": 0.044,
+       "mornings": 1066,
+       "cold_mornings": 171,
+       "hits": 134,
+       "misses": 37,
+       "false_alarm_mornings": 122,
+       "recall": 0.783625730994152,
+       "precision": 0.5234375,
+       "spells": 58,
+       "spells_caught": 42,
+       "spells_missed": 16,
+       "false_alarm_spells": 29,
+       "winters_with_spells": 9
+      },
+      "frost_likely": {
+       "brier": 0.0835,
+       "brier_skill_vs_climatology": -0.09,
+       "mornings": 1066,
+       "cold_mornings": 82,
+       "hits": 60,
+       "misses": 22,
+       "false_alarm_mornings": 67,
+       "recall": 0.7317073170731707,
+       "precision": 0.47244094488188976,
+       "spells": 35,
+       "spells_caught": 29,
+       "spells_missed": 6,
+       "false_alarm_spells": 22,
+       "winters_with_spells": 9
+      }
+     }
+    }
+   },
+   "jaisalmer": {
+    "model": {
+     "mornings": 1065,
+     "mae_c": 1.893,
+     "pinball_c": 0.6269,
+     "coverage_80": 0.654,
+     "coverage_90": 0.786,
+     "tiers": {
+      "watch": {
+       "brier": 0.0374,
+       "brier_skill_vs_climatology": 0.078,
+       "mornings": 1065,
+       "cold_mornings": 46,
+       "hits": 4,
+       "misses": 42,
+       "false_alarm_mornings": 1,
+       "recall": 0.08695652173913043,
+       "precision": 0.8,
+       "spells": 26,
+       "spells_caught": 2,
+       "spells_missed": 24,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0057,
+       "brier_skill_vs_climatology": 0.258,
+       "mornings": 1065,
+       "cold_mornings": 7,
+       "hits": 1,
+       "misses": 6,
+       "false_alarm_mornings": 0,
+       "recall": 0.14285714285714285,
+       "precision": 1.0,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 1.0,
+       "mornings": 1065,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 1065,
+     "mae_c": 1.896,
+     "pinball_c": 0.6565,
+     "coverage_80": 0.502,
+     "coverage_90": 0.678,
+     "tiers": {
+      "watch": {
+       "brier": 0.0383,
+       "brier_skill_vs_climatology": 0.054,
+       "mornings": 1065,
+       "cold_mornings": 46,
+       "hits": 4,
+       "misses": 42,
+       "false_alarm_mornings": 1,
+       "recall": 0.08695652173913043,
+       "precision": 0.8,
+       "spells": 26,
+       "spells_caught": 2,
+       "spells_missed": 24,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0057,
+       "brier_skill_vs_climatology": 0.247,
+       "mornings": 1065,
+       "cold_mornings": 7,
+       "hits": 1,
+       "misses": 6,
+       "false_alarm_mornings": 0,
+       "recall": 0.14285714285714285,
+       "precision": 1.0,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 1.0,
+       "mornings": 1065,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 1065,
+     "mae_c": 2.405,
+     "pinball_c": 0.7664,
+     "coverage_80": 0.8,
+     "coverage_90": 0.924,
+     "tiers": {
+      "watch": {
+       "brier": 0.0315,
+       "brier_skill_vs_climatology": 0.223,
+       "mornings": 1065,
+       "cold_mornings": 46,
+       "hits": 22,
+       "misses": 24,
+       "false_alarm_mornings": 21,
+       "recall": 0.4782608695652174,
+       "precision": 0.5116279069767442,
+       "spells": 26,
+       "spells_caught": 12,
+       "spells_missed": 14,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0053,
+       "brier_skill_vs_climatology": 0.301,
+       "mornings": 1065,
+       "cold_mornings": 7,
+       "hits": 2,
+       "misses": 5,
+       "false_alarm_mornings": 4,
+       "recall": 0.2857142857142857,
+       "precision": 0.3333333333333333,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.0005,
+       "brier_skill_vs_climatology": -0.42,
+       "mornings": 1065,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 2,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 1065,
+     "mae_c": 2.731,
+     "pinball_c": 1.3655,
+     "coverage_80": 0.009,
+     "coverage_90": 0.009,
+     "tiers": {
+      "watch": {
+       "brier": 0.0404,
+       "brier_skill_vs_climatology": 0.004,
+       "mornings": 1065,
+       "cold_mornings": 46,
+       "hits": 5,
+       "misses": 41,
+       "false_alarm_mornings": 2,
+       "recall": 0.10869565217391304,
+       "precision": 0.7142857142857143,
+       "spells": 26,
+       "spells_caught": 3,
+       "spells_missed": 23,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 8
+      },
+      "frost_possible": {
+       "brier": 0.0047,
+       "brier_skill_vs_climatology": 0.385,
+       "mornings": 1065,
+       "cold_mornings": 7,
+       "hits": 2,
+       "misses": 5,
+       "false_alarm_mornings": 0,
+       "recall": 0.2857142857142857,
+       "precision": 1.0,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 2
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 1.0,
+       "mornings": 1065,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    }
+   },
+   "jodhpur": {
+    "model": {
+     "mornings": 1070,
+     "mae_c": 1.339,
+     "pinball_c": 0.4458,
+     "coverage_80": 0.762,
+     "coverage_90": 0.89,
+     "tiers": {
+      "watch": {
+       "brier": 0.0118,
+       "brier_skill_vs_climatology": 0.501,
+       "mornings": 1070,
+       "cold_mornings": 19,
+       "hits": 10,
+       "misses": 9,
+       "false_alarm_mornings": 13,
+       "recall": 0.5263157894736842,
+       "precision": 0.43478260869565216,
+       "spells": 12,
+       "spells_caught": 6,
+       "spells_missed": 6,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0007,
+       "brier_skill_vs_climatology": 0.625,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 4,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 0.957,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 1070,
+     "mae_c": 1.339,
+     "pinball_c": 0.4549,
+     "coverage_80": 0.63,
+     "coverage_90": 0.794,
+     "tiers": {
+      "watch": {
+       "brier": 0.0115,
+       "brier_skill_vs_climatology": 0.511,
+       "mornings": 1070,
+       "cold_mornings": 19,
+       "hits": 10,
+       "misses": 9,
+       "false_alarm_mornings": 13,
+       "recall": 0.5263157894736842,
+       "precision": 0.43478260869565216,
+       "spells": 12,
+       "spells_caught": 6,
+       "spells_missed": 6,
+       "false_alarm_spells": 6,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0006,
+       "brier_skill_vs_climatology": 0.677,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 4,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 2,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0,
+       "brier_skill_vs_climatology": 0.989,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 0,
+       "recall": null,
+       "precision": null,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 1070,
+     "mae_c": 1.568,
+     "pinball_c": 0.5682,
+     "coverage_80": 0.925,
+     "coverage_90": 0.971,
+     "tiers": {
+      "watch": {
+       "brier": 0.0418,
+       "brier_skill_vs_climatology": -0.771,
+       "mornings": 1070,
+       "cold_mornings": 19,
+       "hits": 18,
+       "misses": 1,
+       "false_alarm_mornings": 136,
+       "recall": 0.9473684210526315,
+       "precision": 0.11688311688311688,
+       "spells": 12,
+       "spells_caught": 11,
+       "spells_missed": 1,
+       "false_alarm_spells": 55,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0128,
+       "brier_skill_vs_climatology": -5.483,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 47,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 27,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0027,
+       "brier_skill_vs_climatology": -6.902,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 5,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 0
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 1070,
+     "mae_c": 1.356,
+     "pinball_c": 0.6782,
+     "coverage_80": 0.024,
+     "coverage_90": 0.024,
+     "tiers": {
+      "watch": {
+       "brier": 0.0318,
+       "brier_skill_vs_climatology": -0.346,
+       "mornings": 1070,
+       "cold_mornings": 19,
+       "hits": 7,
+       "misses": 12,
+       "false_alarm_mornings": 22,
+       "recall": 0.3684210526315789,
+       "precision": 0.2413793103448276,
+       "spells": 12,
+       "spells_caught": 5,
+       "spells_missed": 7,
+       "false_alarm_spells": 10,
+       "winters_with_spells": 7
+      },
+      "frost_possible": {
+       "brier": 0.0037,
+       "brier_skill_vs_climatology": -0.891,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 4,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 0
+      },
+      "frost_likely": {
+       "brier": 0.0009,
+       "brier_skill_vs_climatology": -1.702,
+       "mornings": 1070,
+       "cold_mornings": 0,
+       "hits": 0,
+       "misses": 0,
+       "false_alarm_mornings": 1,
+       "recall": null,
+       "precision": 0.0,
+       "spells": 0,
+       "spells_caught": 0,
+       "spells_missed": 0,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 0
+      }
+     }
+    }
+   },
+   "naliya": {
+    "model": {
+     "mornings": 1066,
+     "mae_c": 4.014,
+     "pinball_c": 1.6286,
+     "coverage_80": 0.17,
+     "coverage_90": 0.241,
+     "tiers": {
+      "watch": {
+       "brier": 0.0936,
+       "brier_skill_vs_climatology": -0.175,
+       "mornings": 1066,
+       "cold_mornings": 100,
+       "hits": 0,
+       "misses": 100,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 48,
+       "spells_caught": 0,
+       "spells_missed": 48,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.0233,
+       "brier_skill_vs_climatology": -0.046,
+       "mornings": 1066,
+       "cold_mornings": 25,
+       "hits": 0,
+       "misses": 25,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 17,
+       "spells_caught": 0,
+       "spells_missed": 17,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 6
+      },
+      "frost_likely": {
+       "brier": 0.0028,
+       "brier_skill_vs_climatology": 0.056,
+       "mornings": 1066,
+       "cold_mornings": 3,
+       "hits": 0,
+       "misses": 3,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 2,
+       "spells_caught": 0,
+       "spells_missed": 2,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "model_uncalibrated": {
+     "mornings": 1066,
+     "mae_c": 4.023,
+     "pinball_c": 1.7032,
+     "coverage_80": 0.093,
+     "coverage_90": 0.18,
+     "tiers": {
+      "watch": {
+       "brier": 0.0937,
+       "brier_skill_vs_climatology": -0.176,
+       "mornings": 1066,
+       "cold_mornings": 100,
+       "hits": 0,
+       "misses": 100,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 48,
+       "spells_caught": 0,
+       "spells_missed": 48,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.0234,
+       "brier_skill_vs_climatology": -0.05,
+       "mornings": 1066,
+       "cold_mornings": 25,
+       "hits": 0,
+       "misses": 25,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 17,
+       "spells_caught": 0,
+       "spells_missed": 17,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 6
+      },
+      "frost_likely": {
+       "brier": 0.0028,
+       "brier_skill_vs_climatology": 0.056,
+       "mornings": 1066,
+       "cold_mornings": 3,
+       "hits": 0,
+       "misses": 3,
+       "false_alarm_mornings": 0,
+       "recall": 0.0,
+       "precision": null,
+       "spells": 2,
+       "spells_caught": 0,
+       "spells_missed": 2,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "bias_corrected": {
+     "mornings": 1066,
+     "mae_c": 3.604,
+     "pinball_c": 1.2445,
+     "coverage_80": 0.421,
+     "coverage_90": 0.582,
+     "tiers": {
+      "watch": {
+       "brier": 0.0772,
+       "brier_skill_vs_climatology": 0.031,
+       "mornings": 1066,
+       "cold_mornings": 100,
+       "hits": 17,
+       "misses": 83,
+       "false_alarm_mornings": 7,
+       "recall": 0.17,
+       "precision": 0.7083333333333334,
+       "spells": 48,
+       "spells_caught": 9,
+       "spells_missed": 39,
+       "false_alarm_spells": 3,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.0212,
+       "brier_skill_vs_climatology": 0.051,
+       "mornings": 1066,
+       "cold_mornings": 25,
+       "hits": 3,
+       "misses": 22,
+       "false_alarm_mornings": 5,
+       "recall": 0.12,
+       "precision": 0.375,
+       "spells": 17,
+       "spells_caught": 3,
+       "spells_missed": 14,
+       "false_alarm_spells": 4,
+       "winters_with_spells": 6
+      },
+      "frost_likely": {
+       "brier": 0.0022,
+       "brier_skill_vs_climatology": 0.247,
+       "mornings": 1066,
+       "cold_mornings": 3,
+       "hits": 1,
+       "misses": 2,
+       "false_alarm_mornings": 0,
+       "recall": 0.3333333333333333,
+       "precision": 1.0,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    },
+    "raw_jma": {
+     "mornings": 1066,
+     "mae_c": 3.874,
+     "pinball_c": 1.9368,
+     "coverage_80": 0.002,
+     "coverage_90": 0.002,
+     "tiers": {
+      "watch": {
+       "brier": 0.0872,
+       "brier_skill_vs_climatology": -0.095,
+       "mornings": 1066,
+       "cold_mornings": 100,
+       "hits": 8,
+       "misses": 92,
+       "false_alarm_mornings": 1,
+       "recall": 0.08,
+       "precision": 0.8888888888888888,
+       "spells": 48,
+       "spells_caught": 6,
+       "spells_missed": 42,
+       "false_alarm_spells": 1,
+       "winters_with_spells": 9
+      },
+      "frost_possible": {
+       "brier": 0.0225,
+       "brier_skill_vs_climatology": -0.009,
+       "mornings": 1066,
+       "cold_mornings": 25,
+       "hits": 2,
+       "misses": 23,
+       "false_alarm_mornings": 1,
+       "recall": 0.08,
+       "precision": 0.6666666666666666,
+       "spells": 17,
+       "spells_caught": 2,
+       "spells_missed": 15,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 6
+      },
+      "frost_likely": {
+       "brier": 0.0019,
+       "brier_skill_vs_climatology": 0.37,
+       "mornings": 1066,
+       "cold_mornings": 3,
+       "hits": 1,
+       "misses": 2,
+       "false_alarm_mornings": 0,
+       "recall": 0.3333333333333333,
+       "precision": 1.0,
+       "spells": 2,
+       "spells_caught": 1,
+       "spells_missed": 1,
+       "false_alarm_spells": 0,
+       "winters_with_spells": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ "selection": {
+  "lowo": [
+   {
+    "fold": "winter=2016-17",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 243.3,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4265
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4305
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4335
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4543
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4547
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4646
+     }
+    ]
+   },
+   {
+    "fold": "winter=2017-18",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 241.5,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4414
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4429
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4527
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4615
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4617
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4741
+     }
+    ]
+   },
+   {
+    "fold": "winter=2018-19",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 237.4,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4397
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4411
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.45
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4619
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4629
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.475
+     }
+    ]
+   },
+   {
+    "fold": "winter=2019-20",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 220.4,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4347
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4369
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4437
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4523
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4527
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4657
+     }
+    ]
+   },
+   {
+    "fold": "winter=2020-21",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 236.9,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4325
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4344
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4426
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4496
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.45
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4595
+     }
+    ]
+   },
+   {
+    "fold": "winter=2021-22",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 243.8,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4404
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4437
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4469
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4597
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4639
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4741
+     }
+    ]
+   },
+   {
+    "fold": "winter=2022-23",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 243.3,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4316
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4321
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4404
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4501
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.452
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4581
+     }
+    ]
+   },
+   {
+    "fold": "winter=2023-24",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 240.3,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4308
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4325
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4381
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4555
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4566
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4689
+     }
+    ]
+   },
+   {
+    "fold": "winter=2024-25",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 236.8,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4376
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4398
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4454
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4596
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4598
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4724
+     }
+    ]
+   }
+  ],
+  "final_test": [
+   {
+    "fold": "final_test=2023-24+2024-25",
+    "family": "pooled",
+    "config": "medium",
+    "seconds": 176.7,
+    "candidates": [
+     {
+      "family": "pooled",
+      "config": "medium",
+      "oof_pinball_c": 0.4325
+     },
+     {
+      "family": "pooled",
+      "config": "large",
+      "oof_pinball_c": 0.4367
+     },
+     {
+      "family": "pooled",
+      "config": "small",
+      "oof_pinball_c": 0.4389
+     },
+     {
+      "family": "per_station",
+      "config": "medium",
+      "oof_pinball_c": 0.4632
+     },
+     {
+      "family": "per_station",
+      "config": "small",
+      "oof_pinball_c": 0.4646
+     },
+     {
+      "family": "per_station",
+      "config": "large",
+      "oof_pinball_c": 0.4727
+     }
+    ]
+   }
+  ],
+  "loso": [
+   {
+    "fold": "station=churu",
+    "family": "transfer",
+    "config": "large",
+    "seconds": 61.5,
+    "candidates": [
+     {
+      "family": "transfer",
+      "config": "large",
+      "oof_pinball_c": 0.4105
+     },
+     {
+      "family": "transfer",
+      "config": "medium",
+      "oof_pinball_c": 0.4108
+     },
+     {
+      "family": "transfer",
+      "config": "small",
+      "oof_pinball_c": 0.4256
+     }
+    ]
+   },
+   {
+    "fold": "station=bikaner",
+    "family": "transfer",
+    "config": "medium",
+    "seconds": 65.2,
+    "candidates": [
+     {
+      "family": "transfer",
+      "config": "medium",
+      "oof_pinball_c": 0.4228
+     },
+     {
+      "family": "transfer",
+      "config": "large",
+      "oof_pinball_c": 0.4234
+     },
+     {
+      "family": "transfer",
+      "config": "small",
+      "oof_pinball_c": 0.4392
+     }
+    ]
+   },
+   {
+    "fold": "station=jaisalmer",
+    "family": "transfer",
+    "config": "medium",
+    "seconds": 63.9,
+    "candidates": [
+     {
+      "family": "transfer",
+      "config": "medium",
+      "oof_pinball_c": 0.4324
+     },
+     {
+      "family": "transfer",
+      "config": "large",
+      "oof_pinball_c": 0.4335
+     },
+     {
+      "family": "transfer",
+      "config": "small",
+      "oof_pinball_c": 0.4471
+     }
+    ]
+   },
+   {
+    "fold": "station=jodhpur",
+    "family": "transfer",
+    "config": "medium",
+    "seconds": 61.8,
+    "candidates": [
+     {
+      "family": "transfer",
+      "config": "medium",
+      "oof_pinball_c": 0.4282
+     },
+     {
+      "family": "transfer",
+      "config": "large",
+      "oof_pinball_c": 0.4293
+     },
+     {
+      "family": "transfer",
+      "config": "small",
+      "oof_pinball_c": 0.4422
+     }
+    ]
+   },
+   {
+    "fold": "station=naliya",
+    "family": "transfer",
+    "config": "medium",
+    "seconds": 66.9,
+    "candidates": [
+     {
+      "family": "transfer",
+      "config": "medium",
+      "oof_pinball_c": 0.4203
+     },
+     {
+      "family": "transfer",
+      "config": "large",
+      "oof_pinball_c": 0.4215
+     },
+     {
+      "family": "transfer",
+      "config": "small",
+      "oof_pinball_c": 0.4348
+     }
+    ]
+   }
+  ],
+  "deployable": {
+   "family": "pooled",
+   "config": "medium",
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4316
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4327
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4411
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4506
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4512
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4621
+    }
+   ]
+  },
+  "total_minutes": 48.9
+ }
+}

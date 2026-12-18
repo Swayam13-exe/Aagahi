@@ -1,0 +1,540 @@
+{
+ "lowo": [
+  {
+   "fold": "winter=2016-17",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 243.3,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4265
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4305
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4335
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4543
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4547
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4646
+    }
+   ]
+  },
+  {
+   "fold": "winter=2017-18",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 241.5,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4414
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4429
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4527
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4615
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4617
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4741
+    }
+   ]
+  },
+  {
+   "fold": "winter=2018-19",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 237.4,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4397
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4411
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.45
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4619
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4629
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.475
+    }
+   ]
+  },
+  {
+   "fold": "winter=2019-20",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 220.4,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4347
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4369
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4437
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4523
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4527
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4657
+    }
+   ]
+  },
+  {
+   "fold": "winter=2020-21",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 236.9,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4325
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4344
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4426
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4496
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.45
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4595
+    }
+   ]
+  },
+  {
+   "fold": "winter=2021-22",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 243.8,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4404
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4437
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4469
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4597
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4639
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4741
+    }
+   ]
+  },
+  {
+   "fold": "winter=2022-23",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 243.3,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4316
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4321
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4404
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4501
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.452
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4581
+    }
+   ]
+  },
+  {
+   "fold": "winter=2023-24",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 240.3,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4308
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4325
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4381
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4555
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4566
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4689
+    }
+   ]
+  },
+  {
+   "fold": "winter=2024-25",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 236.8,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4376
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4398
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4454
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4596
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4598
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4724
+    }
+   ]
+  }
+ ],
+ "final_test": [
+  {
+   "fold": "final_test=2023-24+2024-25",
+   "family": "pooled",
+   "config": "medium",
+   "seconds": 176.7,
+   "candidates": [
+    {
+     "family": "pooled",
+     "config": "medium",
+     "oof_pinball_c": 0.4325
+    },
+    {
+     "family": "pooled",
+     "config": "large",
+     "oof_pinball_c": 0.4367
+    },
+    {
+     "family": "pooled",
+     "config": "small",
+     "oof_pinball_c": 0.4389
+    },
+    {
+     "family": "per_station",
+     "config": "medium",
+     "oof_pinball_c": 0.4632
+    },
+    {
+     "family": "per_station",
+     "config": "small",
+     "oof_pinball_c": 0.4646
+    },
+    {
+     "family": "per_station",
+     "config": "large",
+     "oof_pinball_c": 0.4727
+    }
+   ]
+  }
+ ],
+ "loso": [
+  {
+   "fold": "station=churu",
+   "family": "transfer",
+   "config": "large",
+   "seconds": 61.5,
+   "candidates": [
+    {
+     "family": "transfer",
+     "config": "large",
+     "oof_pinball_c": 0.4105
+    },
+    {
+     "family": "transfer",
+     "config": "medium",
+     "oof_pinball_c": 0.4108
+    },
+    {
+     "family": "transfer",
+     "config": "small",
+     "oof_pinball_c": 0.4256
+    }
+   ]
+  },
+  {
+   "fold": "station=bikaner",
+   "family": "transfer",
+   "config": "medium",
+   "seconds": 65.2,
+   "candidates": [
+    {
+     "family": "transfer",
+     "config": "medium",
+     "oof_pinball_c": 0.4228
+    },
+    {
+     "family": "transfer",
+     "config": "large",
+     "oof_pinball_c": 0.4234
+    },
+    {
+     "family": "transfer",
+     "config": "small",
+     "oof_pinball_c": 0.4392
+    }
+   ]
+  },
+  {
+   "fold": "station=jaisalmer",
+   "family": "transfer",
+   "config": "medium",
+   "seconds": 63.9,
+   "candidates": [
+    {
+     "family": "transfer",
+     "config": "medium",
+     "oof_pinball_c": 0.4324
+    },
+    {
+     "family": "transfer",
+     "config": "large",
+     "oof_pinball_c": 0.4335
+    },
+    {
+     "family": "transfer",
+     "config": "small",
+     "oof_pinball_c": 0.4471
+    }
+   ]
+  },
+  {
+   "fold": "station=jodhpur",
+   "family": "transfer",
+   "config": "medium",
+   "seconds": 61.8,
+   "candidates": [
+    {
+     "family": "transfer",
+     "config": "medium",
+     "oof_pinball_c": 0.4282
+    },
+    {
+     "family": "transfer",
+     "config": "large",
+     "oof_pinball_c": 0.4293
+    },
+    {
+     "family": "transfer",
+     "config": "small",
+     "oof_pinball_c": 0.4422
+    }
+   ]
+  },
+  {
+   "fold": "station=naliya",
+   "family": "transfer",
+   "config": "medium",
+   "seconds": 66.9,
+   "candidates": [
+    {
+     "family": "transfer",
+     "config": "medium",
+     "oof_pinball_c": 0.4203
+    },
+    {
+     "family": "transfer",
+     "config": "large",
+     "oof_pinball_c": 0.4215
+    },
+    {
+     "family": "transfer",
+     "config": "small",
+     "oof_pinball_c": 0.4348
+    }
+   ]
+  }
+ ],
+ "deployable": {
+  "family": "pooled",
+  "config": "medium",
+  "candidates": [
+   {
+    "family": "pooled",
+    "config": "medium",
+    "oof_pinball_c": 0.4316
+   },
+   {
+    "family": "pooled",
+    "config": "large",
+    "oof_pinball_c": 0.4327
+   },
+   {
+    "family": "pooled",
+    "config": "small",
+    "oof_pinball_c": 0.4411
+   },
+   {
+    "family": "per_station",
+    "config": "small",
+    "oof_pinball_c": 0.4506
+   },
+   {
+    "family": "per_station",
+    "config": "medium",
+    "oof_pinball_c": 0.4512
+   },
+   {
+    "family": "per_station",
+    "config": "large",
+    "oof_pinball_c": 0.4621
+   }
+  ]
+ },
+ "total_minutes": 48.9
+}

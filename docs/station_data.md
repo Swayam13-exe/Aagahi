@@ -8,7 +8,7 @@ Contains modified Copernicus Climate Change Service information (ERA5), via
 
 Target: the minimum in the 08:30 IST report, November to February, 2016-17 to 2024-25.
 Tiers (forecast minimum air temperature, an assumption, see [SOURCES.md](SOURCES.md)):
-watch <= 6 C, danger <= 4 C, severe <= 2 C.
+watch <= 6 C, frost_possible <= 4 C, frost_likely <= 2 C.
 
 ## Mornings with a target, by winter
 
@@ -106,13 +106,22 @@ readings over the UTC day.
 
 Offsets are ERA5 minus station. The `r_` columns correlate day-to-day anomalies.
 
-Not yet computed: ERA5 at the station points has not been downloaded.
+| station | mornings | era5_minus_station_c | on_coldest_tenth_c | r_era5_day_before | r_same_day | r_era5_day_after | era5 <= 6 C | era5 <= 4 C | era5 <= 2 C | station <= 6 C | station <= 4 C | station <= 2 C |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| churu | 1066 | 3.16 | 4.8 | 0.63 | 0.87 | 0.55 | 79 | 17 | 2 | 345 | 171 | 82 |
+| bikaner | 498 | 0.39 | 1.9 | 0.53 | 0.84 | 0.68 | 39 | 6 | 0 | 56 | 19 | 5 |
+| jaisalmer | 1065 | 0.37 | 0.63 | 0.59 | 0.88 | 0.71 | 39 | 5 | 0 | 46 | 7 | 0 |
+| jodhpur | 1070 | 0.62 | 1.04 | 0.62 | 0.9 | 0.59 | 6 | 1 | 0 | 19 | 0 | 0 |
+| barmer | 1066 | -0.43 | -0.45 | 0.62 | 0.88 | 0.64 | 9 | 2 | 0 | 3 | 0 | 0 |
+| deesa | 822 | 0.64 | 1.49 | 0.64 | 0.88 | 0.66 | 0 | 0 | 0 | 1 | 0 | 0 |
+| naliya | 1066 | 5.09 | 6.99 | 0.65 | 0.88 | 0.64 | 0 | 0 | 0 | 100 | 25 | 3 |
+| bhuj | 1067 | 0.45 | 0.66 | 0.69 | 0.91 | 0.71 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Cold mornings and spells
 
 A spell is a run of consecutive cold mornings at one station.
 
-| station | watch mornings | watch spells | danger mornings | danger spells | severe mornings | severe spells |
+| station | watch mornings | watch spells | frost_possible mornings | frost_possible spells | frost_likely mornings | frost_likely spells |
 | --- | --- | --- | --- | --- | --- | --- |
 | churu | 345 | 93 | 171 | 58 | 82 | 35 |
 | bikaner | 56 | 28 | 19 | 10 | 5 | 3 |
@@ -129,12 +138,12 @@ A regional episode is a run of dates with any station cold, so one cold wave cou
 | tier | at_or_below_c | all stations | without churu and bikaner |
 | --- | --- | --- | --- |
 | watch | 6.0 | 93 | 50 |
-| danger | 4.0 | 62 | 17 |
-| severe | 2.0 | 35 | 2 |
+| frost_possible | 4.0 | 62 | 17 |
+| frost_likely | 2.0 | 35 | 2 |
 
 ## What each test fold contains
 
-| test fold | test mornings | watch mornings | watch spells | danger mornings | danger spells | severe mornings | severe spells |
+| test fold | test mornings | watch mornings | watch spells | frost_possible mornings | frost_possible spells | frost_likely mornings | frost_likely spells |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | station=churu | 1066 | 345 | 93 | 171 | 58 | 82 | 35 |
 | station=bikaner | 498 | 56 | 28 | 19 | 10 | 5 | 3 |
@@ -163,3 +172,18 @@ A regional episode is a run of dates with any station cold, so one cold wave cou
 | deesa | 219 | 0 | 0 | 0 |
 | naliya | 273 | 0 | 0 | 0 |
 | bhuj | 274 | 0 | 0 | 0 |
+
+## Feature table
+
+Rows with a target and every forecast feature:
+
+| station | rows |
+| --- | --- |
+| barmer | 1066 |
+| bhuj | 1067 |
+| bikaner | 498 |
+| churu | 1066 |
+| deesa | 822 |
+| jaisalmer | 1065 |
+| jodhpur | 1070 |
+| naliya | 1066 |

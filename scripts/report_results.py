@@ -97,7 +97,7 @@ def reliability_figure(result, path):
     fig, axes = plt.subplots(1, len(TIERS), figsize=(12, 4.2), sharey=True)
     for ax, (tier, threshold) in zip(axes, TIERS.items()):
         ax.plot([0, 1], [0, 1], linestyle=(0, (6, 4)), linewidth=1.5, color="#666666")
-        ax.text(0.97, 0.9, "perfect calibration", color="#666666", fontsize=8, ha="right", rotation=0)
+        ax.text(0.97, 0.04, "dashed: perfect calibration", color="#666666", fontsize=8, ha="right")
         for method, colour in colours.items():
             bins = result[method]["tiers"][tier]["reliability"]
             x = [b["mean_probability"] for b in bins]

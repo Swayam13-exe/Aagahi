@@ -1,0 +1,258 @@
+{
+ "source": "leave-one-winter-out over 2016-17 to 2024-25 (primary, temporal)",
+ "rule": "tested: >= 10 distinct cold spells over >= 3 winters; thin: at least 1 spell; untested: none",
+ "warn_probability": 0.3,
+ "stations": {
+  "churu": {
+   "crops": [
+    "mustard"
+   ],
+   "mornings_tested": 1066,
+   "tiers": {
+    "watch": {
+     "name": "Watch",
+     "threshold_c": 6.0,
+     "label": "tested",
+     "spells": 93,
+     "winters_with_spells": 9,
+     "cold_mornings": 345,
+     "spells_caught": 81,
+     "spells_missed": 12,
+     "false_alarm_spells": 14
+    },
+    "frost_possible": {
+     "name": "Frost possible",
+     "threshold_c": 4.0,
+     "label": "tested",
+     "spells": 58,
+     "winters_with_spells": 9,
+     "cold_mornings": 171,
+     "spells_caught": 43,
+     "spells_missed": 15,
+     "false_alarm_spells": 17
+    },
+    "frost_likely": {
+     "name": "Frost likely",
+     "threshold_c": 2.0,
+     "label": "tested",
+     "spells": 35,
+     "winters_with_spells": 9,
+     "cold_mornings": 82,
+     "spells_caught": 24,
+     "spells_missed": 11,
+     "false_alarm_spells": 6
+    }
+   }
+  },
+  "bikaner": {
+   "crops": [
+    "mustard",
+    "jeera"
+   ],
+   "mornings_tested": 498,
+   "tiers": {
+    "watch": {
+     "name": "Watch",
+     "threshold_c": 6.0,
+     "label": "tested",
+     "spells": 28,
+     "winters_with_spells": 7,
+     "cold_mornings": 56,
+     "spells_caught": 14,
+     "spells_missed": 14,
+     "false_alarm_spells": 14
+    },
+    "frost_possible": {
+     "name": "Frost possible",
+     "threshold_c": 4.0,
+     "label": "tested",
+     "spells": 10,
+     "winters_with_spells": 4,
+     "cold_mornings": 19,
+     "spells_caught": 1,
+     "spells_missed": 9,
+     "false_alarm_spells": 4
+    },
+    "frost_likely": {
+     "name": "Frost likely",
+     "threshold_c": 2.0,
+     "label": "thin",
+     "spells": 3,
+     "winters_with_spells": 1,
+     "cold_mornings": 5,
+     "spells_caught": 0,
+     "spells_missed": 3,
+     "false_alarm_spells": 0
+    }
+   }
+  },
+  "jaisalmer": {
+   "crops": [
+    "mustard",
+    "jeera"
+   ],
+   "mornings_tested": 1065,
+   "tiers": {
+    "watch": {
+     "name": "Watch",
+     "threshold_c": 6.0,
+     "label": "tested",
+     "spells": 26,
+     "winters_with_spells": 8,
+     "cold_mornings": 46,
+     "spells_caught": 11,
+     "spells_missed": 15,
+     "false_alarm_spells": 6
+    },
+    "frost_possible": {
+     "name": "Frost possible",
+     "threshold_c": 4.0,
+     "label": "thin",
+     "spells": 2,
+     "winters_with_spells": 2,
+     "cold_mornings": 7,
+     "spells_caught": 1,
+     "spells_missed": 1,
+     "false_alarm_spells": 2
+    },
+    "frost_likely": {
+     "name": "Frost likely",
+     "threshold_c": 2.0,
+     "label": "untested",
+     "spells": 0,
+     "winters_with_spells": 0,
+     "cold_mornings": 0,
+     "spells_caught": 0,
+     "spells_missed": 0,
+     "false_alarm_spells": 0
+    }
+   }
+  },
+  "jodhpur": {
+   "crops": [
+    "mustard",
+    "jeera"
+   ],
+   "mornings_tested": 1070,
+   "tiers": {
+    "watch": {
+     "name": "Watch",
+     "threshold_c": 6.0,
+     "label": "tested",
+     "spells": 12,
+     "winters_with_spells": 7,
+     "cold_mornings": 19,
+     "spells_caught": 4,
+     "spells_missed": 8,
+     "false_alarm_spells": 0
+    },
+    "frost_possible": {
+     "name": "Frost possible",
+     "threshold_c": 4.0,
+     "label": "untested",
+     "spells": 0,
+     "winters_with_spells": 0,
+     "cold_mornings": 0,
+     "spells_caught": 0,
+     "spells_missed": 0,
+     "false_alarm_spells": 0
+    },
+    "frost_likely": {
+     "name": "Frost likely",
+     "threshold_c": 2.0,
+     "label": "untested",
+     "spells": 0,
+     "winters_with_spells": 0,
+     "cold_mornings": 0,
+     "spells_caught": 0,
+     "spells_missed": 0,
+     "false_alarm_spells": 0
+    }
+   }
+  },
+  "barmer": {
+   "crops": [
+    "mustard",
+    "jeera"
+   ],
+   "mornings_tested": 1066,
+   "tiers": {
+    "watch": {
+     "name": "Watch",
+     "threshold_c": 6.0,
+     "label": "thin",
+     "spells": 3,
+     "winters_with_spells": 3,
+     "cold_mornings": 3,
+     "spells_caught": 0,
+     "spells_missed": 3,
+     "false_alarm_spells": 1
+    },
+    "frost_possible": {
+     "name": "Frost possible",
+     "threshold_c": 4.0,
+     "label": "untested",
+     "spells": 0,
+     "winters_with_spells": 0,
+     "cold_mornings": 0,
+     "spells_caught": 0,
+     "spells_missed": 0,
+     "false_alarm_spells": 0
+    },
+    "frost_likely": {
+     "name": "Frost likely",
+     "threshold_c": 2.0,
+     "label": "untested",
+     "spells": 0,
+     "winters_with_spells": 0,
+     "cold_mornings": 0,
+     "spells_caught": 0,
+     "spells_missed": 0,
+     "false_alarm_spells": 0
+    }
+   }
+  },
+  "deesa": {
+   "crops": [
+    "mustard",
+    "jeera"
+   ],
+   "mornings_tested": 822,
+   "tiers": {
+    "watch": {
+     "name": "Watch",
+     "threshold_c": 6.0,
+     "label": "thin",
+     "spells": 1,
+     "winters_with_spells": 1,
+     "cold_mornings": 1,
+     "spells_caught": 0,
+     "spells_missed": 1,
+     "false_alarm_spells": 0
+    },
+    "frost_possible": {
+     "name": "Frost possible",
+     "threshold_c": 4.0,
+     "label": "untested",
+     "spells": 0,
+     "winters_with_spells": 0,
+     "cold_mornings": 0,
+     "spells_caught": 0,
+     "spells_missed": 0,
+     "false_alarm_spells": 0
+    },
+    "frost_likely": {
+     "name": "Frost likely",
+     "threshold_c": 2.0,
+     "label": "untested",
+     "spells": 0,
+     "winters_with_spells": 0,
+     "cold_mornings": 0,
+     "spells_caught": 0,
+     "spells_missed": 0,
+     "false_alarm_spells": 0
+    }
+   }
+  }
+ }
+}
