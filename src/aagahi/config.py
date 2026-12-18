@@ -96,7 +96,20 @@ STATION_WINTERS = range(2016, 2025)  # first year of each winter: 2016-17 to 202
 
 # Forecast minimum air temperature (C, at screen height) at or below which a tier applies.
 # These are assumptions informed by docs/SOURCES.md, not validated damage thresholds.
-TIERS = {"watch": 6.0, "danger": 4.0, "severe": 2.0}
+TIERS = {"watch": 6.0, "frost_possible": 4.0, "frost_likely": 2.0}
+TIER_NAMES = {"watch": "Watch", "frost_possible": "Frost possible", "frost_likely": "Frost likely"}
+# Issue a tier's warning when its calibrated probability is at least this. Fixed before any results.
+WARN_PROBABILITY = 0.30
+
+# Model and evaluation, fixed before any model exists.
+QUANTILES = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
+FINAL_TEST_WINTERS = ("2023-24", "2024-25")
+# Evidence label per station and tier, from the temporal (leave-one-winter-out) evaluation.
+EVIDENCE_MIN_SPELLS = 10
+EVIDENCE_MIN_WINTERS = 3
+# Integer codes for the station feature; never reorder, saved models depend on them.
+STATION_CODES = {key: code for code, key in enumerate(
+    ("churu", "bikaner", "jaisalmer", "jodhpur", "barmer", "deesa", "naliya", "bhuj"))}
 
 # Evaluation design, fixed before any model exists.
 HELD_OUT_STATIONS = ("churu", "bikaner", "jaisalmer", "jodhpur", "naliya")

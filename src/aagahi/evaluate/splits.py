@@ -56,3 +56,11 @@ def tuning_folds(table: pd.DataFrame, fold: Fold, by: str = "winter"):
     for value in sorted(inner[by].unique()):
         held = inner[by] == value
         yield Fold(f"{fold.name}/tune {by}={value}", inner.index[~held], inner.index[held])
+
+
+def final_test(table: pd.DataFrame, test_winters):
+    """Train on every winter before `test_winters`, test on them."""
+    held = table.winter.isin(test_winters)
+    first_test = min(test_winters)
+    train = table.winter < first_test
+    yield Fold(f"final_test={'+'.join(test_winters)}", table.index[train], table.index[held])

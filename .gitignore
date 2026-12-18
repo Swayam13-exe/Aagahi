@@ -19,6 +19,7 @@ study-notes/
 __pycache__/
 *.py[cod]
 .venv/
+.venv312/
 venv/
 *.egg-info/
 build/

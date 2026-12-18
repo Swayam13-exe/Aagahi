@@ -63,5 +63,21 @@ def test_a_spell_is_caught_if_any_of_its_mornings_was_warned():
     table = cold_table()
     warned = pd.Series([False, True, True, False, False, False, False, False])
     score = tier_scores(table, warned, 4)
-    assert (score["hits"], score["misses"], score["false_alarms"]) == (1, 3, 1)
-    assert (score["spells"], score["spells_caught"]) == (3, 1)
+    assert (score["hits"], score["misses"], score["false_alarm_mornings"]) == (1, 3, 1)
+    assert (score["spells"], score["spells_caught"], score["spells_missed"]) == (3, 1, 2)
+    # Churu was warned on 2 and 3 January: one run, and it includes a cold morning.
+    assert score["false_alarm_spells"] == 0
+
+
+def test_a_warned_run_with_no_cold_morning_is_one_false_alarm_spell():
+    table = cold_table()
+    warned = pd.Series([False, False, True, False, True, False, True, True])
+    # Churu 3 Jan (warm). Naliya 1 Jan, then 3 and 5 Jan joined across the unobserved 4th.
+    assert tier_scores(table, warned, 4)["false_alarm_spells"] == 3
+
+
+def test_a_missing_morning_does_not_split_a_spell():
+    observed = pd.to_datetime(["2025-01-01", "2025-01-03", "2025-01-04"])
+    assert [run[2] for run in spells(observed, observed)] == [3]
+    assert [run[2] for run in spells(["2025-01-01", "2025-01-03"],
+                                     ["2025-01-01", "2025-01-02", "2025-01-03"])] == [1, 1]
