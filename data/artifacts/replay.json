@@ -1,0 +1,366 @@
+{
+ "rule": "- Churu, 14, 17 and 28 January 2023 (leave-one-winter-out fold with 2022-23 held out):\n  the onset and coldest morning of the 14-18 January spell, and the coldest morning of the\n  26-28 January spell.\n- The coldest observed morning at Churu, Bikaner and Jaisalmer in each final-test winter\n  (2023-24, 2024-25).\n- The final-test forecast with the highest Frost possible probability whose morning was\n  not at or below 4 C (the worst false alarm). This one is chosen from predictions by design.",
+ "nights": [
+  {
+   "station": "churu",
+   "target_date": "2023-01-14",
+   "why": "onset of the 14-18 Jan 2023 spell",
+   "evaluation": "lowo",
+   "issued_ist": "2023-01-13 18:00",
+   "inputs": {
+    "jma_raw_min_c": 6.7
+   },
+   "forecast": {
+    "median_c": 6.7,
+    "interval_80_c": [
+     3.6,
+     8.7
+    ],
+    "probabilities": {
+     "watch": 0.406,
+     "frost_possible": 0.113,
+     "frost_likely": 0.0
+    },
+    "warned_tiers": [
+     "Watch"
+    ]
+   },
+   "baselines": {
+    "bias_corrected_median_c": 7.2
+   },
+   "observed_min_c": -0.7,
+   "outcome": {
+    "Watch": "hit",
+    "Frost possible": "miss",
+    "Frost likely": "miss"
+   }
+  },
+  {
+   "station": "churu",
+   "target_date": "2023-01-17",
+   "why": "coldest morning of the 14-18 Jan 2023 spell",
+   "evaluation": "lowo",
+   "issued_ist": "2023-01-16 18:00",
+   "inputs": {
+    "jma_raw_min_c": -2.8
+   },
+   "forecast": {
+    "median_c": 0.8,
+    "interval_80_c": [
+     -1.6,
+     5.6
+    ],
+    "probabilities": {
+     "watch": 0.909,
+     "frost_possible": 0.862,
+     "frost_likely": 0.654
+    },
+    "warned_tiers": [
+     "Watch",
+     "Frost possible",
+     "Frost likely"
+    ]
+   },
+   "baselines": {
+    "bias_corrected_median_c": -2.3
+   },
+   "observed_min_c": -2.7,
+   "outcome": {
+    "Watch": "hit",
+    "Frost possible": "hit",
+    "Frost likely": "hit"
+   }
+  },
+  {
+   "station": "churu",
+   "target_date": "2023-01-28",
+   "why": "coldest morning of the 26-28 Jan 2023 spell",
+   "evaluation": "lowo",
+   "issued_ist": "2023-01-27 18:00",
+   "inputs": {
+    "jma_raw_min_c": 0.1
+   },
+   "forecast": {
+    "median_c": 2.3,
+    "interval_80_c": [
+     0.2,
+     5.9
+    ],
+    "probabilities": {
+     "watch": 0.903,
+     "frost_possible": 0.817,
+     "frost_likely": 0.4
+    },
+    "warned_tiers": [
+     "Watch",
+     "Frost possible",
+     "Frost likely"
+    ]
+   },
+   "baselines": {
+    "bias_corrected_median_c": 0.6
+   },
+   "observed_min_c": -1.1,
+   "outcome": {
+    "Watch": "hit",
+    "Frost possible": "hit",
+    "Frost likely": "hit"
+   }
+  },
+  {
+   "station": "churu",
+   "target_date": "2024-01-11",
+   "why": "coldest observed morning at churu in 2023-24",
+   "evaluation": "final_test",
+   "issued_ist": "2024-01-10 18:00",
+   "inputs": {
+    "jma_raw_min_c": 4.6
+   },
+   "forecast": {
+    "median_c": 4.2,
+    "interval_80_c": [
+     2.3,
+     8.2
+    ],
+    "probabilities": {
+     "watch": 0.731,
+     "frost_possible": 0.465,
+     "frost_likely": 0.067
+    },
+    "warned_tiers": [
+     "Watch",
+     "Frost possible"
+    ]
+   },
+   "baselines": {
+    "bias_corrected_median_c": 5.1
+   },
+   "observed_min_c": 1.0,
+   "outcome": {
+    "Watch": "hit",
+    "Frost possible": "hit",
+    "Frost likely": "miss"
+   }
+  },
+  {
+   "station": "bikaner",
+   "target_date": "2024-01-19",
+   "why": "coldest observed morning at bikaner in 2023-24",
+   "evaluation": "final_test",
+   "issued_ist": "2024-01-18 18:00",
+   "inputs": {
+    "jma_raw_min_c": 8.9
+   },
+   "forecast": {
+    "median_c": 7.9,
+    "interval_80_c": [
+     5.0,
+     10.7
+    ],
+    "probabilities": {
+     "watch": 0.236,
+     "frost_possible": 0.0,
+     "frost_likely": 0.0
+    },
+    "warned_tiers": []
+   },
+   "baselines": {
+    "bias_corrected_median_c": 7.1
+   },
+   "observed_min_c": 2.4,
+   "outcome": {
+    "Watch": "miss",
+    "Frost possible": "miss",
+    "Frost likely": "correct no-warning"
+   }
+  },
+  {
+   "station": "jaisalmer",
+   "target_date": "2024-01-24",
+   "why": "coldest observed morning at jaisalmer in 2023-24",
+   "evaluation": "final_test",
+   "issued_ist": "2024-01-23 18:00",
+   "inputs": {
+    "jma_raw_min_c": 12.1
+   },
+   "forecast": {
+    "median_c": 9.6,
+    "interval_80_c": [
+     8.2,
+     11.9
+    ],
+    "probabilities": {
+     "watch": 0.0,
+     "frost_possible": 0.0,
+     "frost_likely": 0.0
+    },
+    "warned_tiers": []
+   },
+   "baselines": {
+    "bias_corrected_median_c": 9.6
+   },
+   "observed_min_c": 4.7,
+   "outcome": {
+    "Watch": "miss",
+    "Frost possible": "correct no-warning",
+    "Frost likely": "correct no-warning"
+   }
+  },
+  {
+   "station": "churu",
+   "target_date": "2024-12-16",
+   "why": "coldest observed morning at churu in 2024-25",
+   "evaluation": "final_test",
+   "issued_ist": "2024-12-15 18:00",
+   "inputs": {
+    "jma_raw_min_c": 0.1
+   },
+   "forecast": {
+    "median_c": 2.2,
+    "interval_80_c": [
+     0.1,
+     5.6
+    ],
+    "probabilities": {
+     "watch": 0.907,
+     "frost_possible": 0.855,
+     "frost_likely": 0.442
+    },
+    "warned_tiers": [
+     "Watch",
+     "Frost possible",
+     "Frost likely"
+    ]
+   },
+   "baselines": {
+    "bias_corrected_median_c": 0.6
+   },
+   "observed_min_c": 1.5,
+   "outcome": {
+    "Watch": "hit",
+    "Frost possible": "hit",
+    "Frost likely": "hit"
+   }
+  },
+  {
+   "station": "bikaner",
+   "target_date": "2024-12-15",
+   "why": "coldest observed morning at bikaner in 2024-25",
+   "evaluation": "final_test",
+   "issued_ist": "2024-12-14 18:00",
+   "inputs": {
+    "jma_raw_min_c": 4.6
+   },
+   "forecast": {
+    "median_c": 4.5,
+    "interval_80_c": [
+     1.9,
+     7.3
+    ],
+    "probabilities": {
+     "watch": 0.753,
+     "frost_possible": 0.389,
+     "frost_likely": 0.115
+    },
+    "warned_tiers": [
+     "Watch",
+     "Frost possible"
+    ]
+   },
+   "baselines": {
+    "bias_corrected_median_c": 2.8
+   },
+   "observed_min_c": 4.8,
+   "outcome": {
+    "Watch": "hit",
+    "Frost possible": "false alarm",
+    "Frost likely": "correct no-warning"
+   }
+  },
+  {
+   "station": "jaisalmer",
+   "target_date": "2025-01-14",
+   "why": "coldest observed morning at jaisalmer in 2024-25",
+   "evaluation": "final_test",
+   "issued_ist": "2025-01-13 18:00",
+   "inputs": {
+    "jma_raw_min_c": 9.5
+   },
+   "forecast": {
+    "median_c": 7.3,
+    "interval_80_c": [
+     5.6,
+     9.5
+    ],
+    "probabilities": {
+     "watch": 0.199,
+     "frost_possible": 0.0,
+     "frost_likely": 0.0
+    },
+    "warned_tiers": []
+   },
+   "baselines": {
+    "bias_corrected_median_c": 7.0
+   },
+   "observed_min_c": 4.7,
+   "outcome": {
+    "Watch": "miss",
+    "Frost possible": "correct no-warning",
+    "Frost likely": "correct no-warning"
+   }
+  },
+  {
+   "station": "churu",
+   "target_date": "2024-12-21",
+   "why": "highest Frost possible probability on a morning above 4 C (final test)",
+   "evaluation": "final_test",
+   "issued_ist": "2024-12-20 18:00",
+   "inputs": {
+    "jma_raw_min_c": 1.3
+   },
+   "forecast": {
+    "median_c": 3.5,
+    "interval_80_c": [
+     0.2,
+     5.7
+    ],
+    "probabilities": {
+     "watch": 0.911,
+     "frost_possible": 0.749,
+     "frost_likely": 0.297
+    },
+    "warned_tiers": [
+     "Watch",
+     "Frost possible"
+    ]
+   },
+   "baselines": {
+    "bias_corrected_median_c": 1.8
+   },
+   "observed_min_c": 6.7,
+   "outcome": {
+    "Watch": "false alarm",
+    "Frost possible": "false alarm",
+    "Frost likely": "correct no-warning"
+   }
+  }
+ ],
+ "outcome_counts": {
+  "Watch": {
+   "hit": 6,
+   "miss": 3,
+   "false alarm": 1
+  },
+  "Frost possible": {
+   "miss": 2,
+   "hit": 4,
+   "correct no-warning": 2,
+   "false alarm": 2
+  },
+  "Frost likely": {
+   "miss": 2,
+   "hit": 3,
+   "correct no-warning": 5
+  }
+ }
+}

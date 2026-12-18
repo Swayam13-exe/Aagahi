@@ -50,22 +50,22 @@ def outcome(warned: bool, cold: bool) -> str:
 
 
 def entry(row, night) -> dict:
-    issue = pd.Timestamp(row.issue_time_utc) + pd.Timedelta(hours=5, minutes=30)
-    probabilities = {t: round(float(getattr(row, f"model_p_{t}")), 3) for t in TIERS}
+    issue = pd.Timestamp(row["issue_time_utc"]) + pd.Timedelta(hours=5, minutes=30)
+    probabilities = {t: round(float(row[f"model_p_{t}"]), 3) for t in TIERS}
     warned = {t: p >= json.loads((ARTIFACTS / "metrics.json").read_text())["warn_probability"]
               for t, p in probabilities.items()}
     return {
         **night,
         "issued_ist": f"{issue:%Y-%m-%d %H:%M}",
-        "inputs": {"jma_raw_min_c": round(float(row.raw_min_c), 1)},
-        "forecast": {"median_c": round(float(row._asdict()["model_q0.50"]), 1),
-                     "interval_80_c": [round(float(row._asdict()["model_q0.10"]), 1),
-                                       round(float(row._asdict()["model_q0.90"]), 1)],
+        "inputs": {"jma_raw_min_c": round(float(row["raw_min_c"]), 1)},
+        "forecast": {"median_c": round(float(row["model_q0.50"]), 1),
+                     "interval_80_c": [round(float(row["model_q0.10"]), 1),
+                                       round(float(row["model_q0.90"]), 1)],
                      "probabilities": probabilities,
                      "warned_tiers": [TIER_NAMES[t] for t, w in warned.items() if w]},
-        "baselines": {"bias_corrected_median_c": round(float(row._asdict()["bias_corrected_q0.50"]), 1)},
-        "observed_min_c": float(row.tmin_c),
-        "outcome": {TIER_NAMES[t]: outcome(warned[t], row.tmin_c <= threshold)
+        "baselines": {"bias_corrected_median_c": round(float(row["bias_corrected_q0.50"]), 1)},
+        "observed_min_c": float(row["tmin_c"]),
+        "outcome": {TIER_NAMES[t]: outcome(warned[t], row["tmin_c"] <= threshold)
                     for t, threshold in TIERS.items()},
     }
 
@@ -85,7 +85,7 @@ def main():
     for night in nights:
         frame = predictions[night["evaluation"]].set_index("key")
         row = frame.loc[f"{night['station']}|{night['target_date']}"]
-        entries.append(entry(next(pd.DataFrame([row]).itertuples(index=False)), night))
+        entries.append(entry(row, night))
 
     final = predictions["final_test"]
     candidates = final[final.deployed & final.tmin_c.notna() & (final.tmin_c > TIERS["frost_possible"])]
@@ -93,7 +93,7 @@ def main():
     night = {"station": worst.station, "target_date": str(worst.target_date.date()),
              "why": "highest Frost possible probability on a morning above 4 C (final test)",
              "evaluation": "final_test"}
-    entries.append(entry(next(pd.DataFrame([worst]).itertuples(index=False)), night))
+    entries.append(entry(worst, night))
 
     tally = {}
     for e in entries:
