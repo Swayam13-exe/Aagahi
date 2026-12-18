@@ -1,6 +1,7 @@
 """HTTP API: read-only. Standard library and boto3 only."""
 
 import base64
+import gzip
 import json
 import mimetypes
 import os
@@ -125,9 +126,10 @@ def static_file(relative):
     kind = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
     data = target.read_bytes()
     text = kind.startswith(TEXT_TYPES)
+    # Vendored libraries never change under the same name; our own files may change on any deploy.
+    long_lived = target.name.endswith(".min.js")
     headers = {"content-type": f"{kind}; charset=utf-8" if text else kind,
-               "cache-control": "public, max-age=300" if target.name == "index.html"
-               else "public, max-age=86400"}
+               "cache-control": "public, max-age=86400" if long_lived else "public, max-age=300"}
     if text:
         return {"statusCode": 200, "headers": headers, "body": data.decode("utf-8")}
     return {"statusCode": 200, "headers": headers, "isBase64Encoded": True,
@@ -152,7 +154,33 @@ def audio(file):
     return {"statusCode": 302, "headers": {"location": url, "cache-control": "no-store"}, "body": ""}
 
 
+GZIP_MIN_BYTES = 1400
+
+
+def compress(response, event):
+    """gzip a text response when the client accepts it. Others pass through unchanged.
+
+    HTTP API needs the compressed bytes as base64 with isBase64Encoded set; the client sees
+    ordinary gzip. Responses that are already binary (images) or redirects are left alone.
+    """
+    body = response.get("body")
+    if (response.get("statusCode") != 200 or response.get("isBase64Encoded") or not isinstance(body, str)
+            or len(body) < GZIP_MIN_BYTES):
+        return response
+    headers = {**response["headers"], "vary": "accept-encoding"}
+    accepted = (event.get("headers") or {}).get("accept-encoding", "")
+    if "gzip" not in accepted.lower():
+        return {**response, "headers": headers}
+    packed = gzip.compress(body.encode("utf-8"), compresslevel=9, mtime=0)
+    return {**response, "headers": {**headers, "content-encoding": "gzip"}, "isBase64Encoded": True,
+            "body": base64.b64encode(packed).decode("ascii")}
+
+
 def handler(event, context):
+    return compress(route(event), event)
+
+
+def route(event):
     path = event.get("rawPath", "")
     if path == "/":
         return static_file("index.html")

@@ -100,3 +100,42 @@ def test_expected_target_follows_the_18_ist_issue():
     assert at(12, 0) == "2026-12-18"  # 17:30 IST: the forecast issued last evening is current
     assert at(12, 59) == "2026-12-18"  # 18:29 IST: 30 minutes of grace after the issue time
     assert at(13, 1) == "2026-12-19"  # 18:31 IST: tonight's forecast is now expected
+
+
+def _body(response):
+    import gzip
+    import json
+    raw = base64.b64decode(response["body"]) if response.get("isBase64Encoded") else response["body"].encode()
+    if response["headers"].get("content-encoding") == "gzip":
+        raw = gzip.decompress(raw)
+    return json.loads(raw) if response["headers"]["content-type"].startswith("application/json") else raw
+
+
+def test_json_routes_work_with_and_without_gzip(api):
+    plain = call(api, "/metrics")
+    packed = call(api, "/metrics", headers={"accept-encoding": "gzip, deflate, br"})
+    assert not plain.get("isBase64Encoded") and "content-encoding" not in plain["headers"]
+    assert packed["isBase64Encoded"] and packed["headers"]["content-encoding"] == "gzip"
+    assert packed["headers"]["content-type"] == "application/json"
+    assert len(packed["body"]) < len(plain["body"]) / 3
+    assert _body(packed) == _body(plain)  # identical content either way
+    assert plain["headers"]["vary"] == packed["headers"]["vary"] == "accept-encoding"
+
+
+def test_small_or_binary_or_redirect_responses_are_not_compressed(api, monkeypatch):
+    accept = {"headers": {"accept-encoding": "gzip"}}
+    assert not call(api, "/", **accept).get("isBase64Encoded")  # tiny page
+    png = call(api, "/assets/logo.png", **accept)
+    assert png["isBase64Encoded"] and "content-encoding" not in png["headers"]
+    assert call(api, "/forecast/atlantis", pathParameters={"station": "atlantis"}, **accept)["statusCode"] == 404
+
+
+def test_big_script_is_gzipped_and_cached_by_kind(api):
+    (api.WEB / "assets" / "lib.js").write_text("var x = 1;\n" * 400, encoding="utf-8")
+    (api.WEB / "assets" / "chart.umd.min.js").write_text("var y = 2;\n" * 400, encoding="utf-8")
+    own = call(api, "/assets/lib.js", headers={"accept-encoding": "gzip"})
+    vendored = call(api, "/assets/chart.umd.min.js", headers={"accept-encoding": "gzip"})
+    assert own["headers"]["content-encoding"] == "gzip" and _body(own).startswith(b"var x")
+    assert own["headers"]["cache-control"] == "public, max-age=300"
+    assert vendored["headers"]["cache-control"] == "public, max-age=86400"
+    assert own["headers"]["content-type"].startswith(("text/javascript", "application/javascript"))
