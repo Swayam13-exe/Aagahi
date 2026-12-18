@@ -120,13 +120,32 @@ remove everything with `scripts/teardown.ps1`.
 | Forecast Lambda (container image) | Fetches live inputs (two Open-Meteo calls), builds the 37 model inputs, predicts, writes one DynamoDB item per station and target date, makes Polly audio, publishes SNS alerts |
 | DynamoDB | One item per station and morning, deleted after 90 days |
 | API (HTTP API + Lambda) | `GET /locations`, `/forecast/{station}`, `/replay`, `/metrics`, `/health` |
-| S3 + CloudFront | The site and the audio files |
+| S3 (private) | Polly audio files, handed out as short-lived links by the API |
+| API Lambda | Also serves the web app from the same address (CloudFront is blocked on this account) |
 | SNS | Email alert when a tier is warned |
 
 If an input is missing, nothing is invented: the station's last good forecast is marked stale and the API says so.
 The serve-time feature builder is checked against the training table by `tests/test_serve_parity.py`.
 Hindi and Gujarati advisory text was drafted by Claude and needs proofreading
 ([TRANSLATION_STATUS.md](data/advisories/TRANSLATION_STATUS.md)).
+
+## The web app
+
+Plain HTML, CSS and JavaScript in `web/`, no build step and no framework, served by the API Lambda from the same
+address as the API. Four screens in English, Hindi and Gujarati (the language is remembered on the phone):
+
+| Screen | What it shows |
+| --- | --- |
+| Tonight | Pick a place; warning level, most likely lowest temperature with its 80% range, chance of reaching each level, what to do, Hindi and English audio, how well this warning was tested, and the air-temperature caveat. If the nightly forecast did not complete, the screen says so and shows no forecast as current |
+| Replay | Ten real cold nights from past winters, replayed with models that had not seen them: the hits, the misses and the false alarms |
+| Accuracy | Model against two baselines on held-out and final-test winters, cold spells caught and false alarms with and without Churu and Bikaner, the descriptive trade-off at other triggers, a test label for every place and level, and a Limits list |
+| About | What Aagahi is, who it is for, how it is built, credits |
+
+If the API cannot be reached the app falls back to `web/assets/seed.json`, a saved snapshot built by `python scripts/build_seed.py`
+and always labelled "Sample data, not live". Chart.js 4.4.7 (MIT) is vendored in `web/assets/` and loads only on the Replay screen.
+Hindi and Gujarati text is drafted by Claude and needs proofreading ([TRANSLATION_STATUS.md](data/advisories/TRANSLATION_STATUS.md)).
+Screenshots at 390 px width: [Tonight](docs/figures/app-tonight-en.png), [Replay](docs/figures/app-replay-en.png),
+[Accuracy](docs/figures/app-accuracy-en.png), [About](docs/figures/app-about-en.png), and the same in Hindi (`-hi`).
 
 ## Data attribution
 

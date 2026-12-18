@@ -11,3 +11,24 @@ see them, especially:
 
 Placeholders in braces, such as `{median}`, are filled at runtime and must be kept exactly.
 `tests/test_advisory.py` checks that every placeholder survives in every language.
+
+## App screen text (added with the web app)
+
+All Hindi and Gujarati text on the screens lives in one file, `web/assets/strings.js`: the `hi` and `gu`
+objects, about 170 strings each (screen titles, the Tonight/Replay/Accuracy/About text, the
+Limits list, the evidence wording, table headings, the replay captions, month names and the
+architecture-diagram labels). **All of it is drafted by Claude and none has been proofread.**
+`tests/web/lib.test.mjs` checks that every English key exists in both languages and that every
+`{placeholder}` is kept.
+
+Please look first at:
+
+- the tier names (Hindi: सुरक्षित, निगरानी, पाला संभव, पाला संभावित; Gujarati: સલામત, નજર રાખો, હિમની શક્યતા, હિમની પ્રબળ શક્યતા), which match the advisory templates;
+- `limits_title` and `lim_1` to `lim_7` (the Limits list on the Accuracy screen), `meaning_*`, `safe_note`, `caveat` and `warm_note`, because they carry the honesty caveats;
+- the replay captions `cap_caught`, `cap_missed`, `cap_counts`, `cap_false`, `cap_limit`;
+- the table headings on the Accuracy screen: "Brier" is kept as a name; `th_*`, `hl_*`, `sp_*`, `tr_*`;
+- the month names (full names are written out so a wrong month cannot appear): `months` in each language;
+- Hindi `m_bias` / Gujarati `m_bias` ("bias-corrected"), which has no everyday word in either language.
+
+The brand name Aagahi, the crop and place names, and the data credits stay in the form shown in the app.
+Gujarati and Hindi advisory text that comes from the API is covered by the first section above.

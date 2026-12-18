@@ -278,3 +278,21 @@ Deployed addresses: the API and the site share one URL, written to `web/config.j
 ## 2026-12-18: The irrigation sentence was removed from the advisories
 
 The frost advisories said "Light irrigation in the evening is commonly advised before a frost night; ask your local agriculture office...". `docs/SOURCES.md` has no source for it (no crop-specific or irrigation advice was found), so it was removed from the English, Hindi and Gujarati frost-tier templates. Advice content now follows `docs/SOURCES.md` only: frost forms on calm, clear nights, check fields at dawn, look for damage, and the air-temperature caveat. Nothing was added in its place. A test (`test_no_template_gives_unsourced_irrigation_advice`) fails if irrigation wording returns. No stored forecast contained the sentence (it only appears in the Frost possible and Frost likely texts, and today's items are Watch or Safe); the forecast image is rebuilt at the next deploy, so future frost-tier items use the shorter text. The earlier entry that mentions the sentence is left as history.
+
+## 2026-12-18: The web app
+
+**Plain files, no framework.** The app is HTML, CSS and JavaScript with no build step. Reason: the Lambda already serves a folder of files, nothing has to be compiled or kept in sync, and a farmer's phone downloads about 125 KB of our own files (about 30 KB gzipped; most of it is the three languages of text). The only library is Chart.js (MIT, vendored, pinned to 4.4.7), loaded only when the Replay screen opens.
+
+**One address.** The app is served by the API Lambda next to the API, so it uses relative URLs and needs no CORS. Text files are gzipped when the browser asks (`Accept-Encoding`), which takes Chart.js from 205 KB to 70 KB and `/metrics` from 127 KB to 12 KB; JSON routes work with and without it (tested). Browsers cache the vendored library for a day and our own files for five minutes, so a redeploy shows quickly.
+
+**Crops: chips, no selector.** The sourced advice is the same for mustard and cumin (we found no crop-specific temperature limits), so a crop selector would imply a difference we cannot support. Each place shows the crops it covers as chips, with a line saying the same advice applies to every crop listed.
+
+**Honesty built into the screens.** The tier name is always written next to its colour and shape (circle, triangle, diamond, square); the colours were checked for colour-blind separation against the page background, and the amber tier is only used as a fill beside dark text because it is too light to read alone on paper. Every forecast shows how well that warning was tested next to it. Evidence wording says "tested" means enough cold spells to judge, not that it works. The Churu and Deesa note about the weather model running warm is on the Tonight screen, not only in these notes. A stale or missing forecast shows no number as current. The Accuracy screen shows the model catching fewer cold spells than the bias-corrected baseline in most rows, and the rows without Churu and Bikaner, where the model caught far fewer of the cold spells that happened.
+
+**Advice text.** Short action sentences are shown first; the full advisory (the same text as the alert) is in an expander so the numbers and the evidence sentence appear once.
+
+**Saved snapshot.** `web/assets/seed.json` (about 56 KB) is fetched from the live API by `scripts/build_seed.py`, nothing is typed in. It is under `assets/` because the API only serves `/`, `/assets/*` and `/config.json`. It can be days old, so it is always marked "Sample data, not live" and each forecast carries a "Sample, not live" label.
+
+**Gujarati last.** Hindi and Gujarati UI text is drafted by Claude and listed in `data/advisories/TRANSLATION_STATUS.md`. Missing keys would fall back to English per key; none are missing, and a test fails if one is.
+
+**Screenshots.** Headless Chrome refuses windows narrower than about 500 px, so pages are shown in a 390 px frame and cropped. Captures use a saved copy of the API output so they do not depend on timing; the figures were checked by eye.
