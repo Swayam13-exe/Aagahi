@@ -252,3 +252,13 @@ So "tested" only means we had enough cold spells to judge, and in several places
 **Alerts** go by email through SNS, once per station and morning, when the warned tier first appears or changes. The advisory in the email repeats the caveat that the reading is air temperature and ground frost can occur at higher readings.
 
 **Estimated cost**, a few dollars at most per month: Lambda, DynamoDB, API Gateway, SNS and Scheduler are inside free tiers or cents; ECR for an image of about 1 GB uncompressed is cents; Polly neural is $16 per million characters, so at most about $1.50 a month if every night were a new text for every station.
+
+## 2026-12-18: CloudFront is blocked on this account, so the API Lambda serves the site
+
+The first deploy rolled back because CloudFront refused to create a distribution: "Your account must be verified before you can add new CloudFront resources. To verify your account, please contact AWS Support ... (Service: CloudFront, Status Code: 403)". We did not contact support and did not upgrade the account. Nothing else failed.
+
+**What we did instead.** CloudFront is out of the template. The HTTP API Lambda serves the site: `GET /` (index.html), `GET /assets/{proxy+}` and `GET /config.json` from a `web/` folder packaged into the zip (staged by `scripts/stage_api_data.py`, called from `deploy.ps1`, like the JSON artifacts). Content types come from the file name, text is sent as text and everything else as base64, paths cannot leave the folder. The app and the API therefore share one address and one origin, so the app needs no CORS. `/config.json` answers with the address the request came to, so it is right whatever the API id is; `web/config.json` in git records the same values.
+
+**Audio.** The S3 bucket stays private, with no public access and no website hosting, and holds only `audio/{sha256}.mp3`. `GET /audio/{sha256}.mp3` answers 302 to a presigned S3 link valid for 15 minutes. Only names that look like a 64-character hash plus `.mp3` are accepted. The API role can read `audio/*` and nothing else. Forecast items keep the S3 keys, and the forecast response adds `audio_urls` with the matching `/audio/...` paths. A request for a hash that does not exist redirects to an S3 error page, because the role has no list permission to tell "missing" from "forbidden"; this is harmless since hashes are not guessable.
+
+**Cost of the change.** None worth counting: static files go through a Lambda (a few milliseconds per request), and API Gateway charges about $1 per million requests. There is no CDN caching, so heavy traffic would cost more; the cache headers let browsers cache assets for a day. If CloudFront is ever verified, the app can move there unchanged because it only uses relative URLs.

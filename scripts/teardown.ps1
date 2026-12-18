@@ -15,11 +15,11 @@ $identity = aws sts get-caller-identity | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw "aws sts get-caller-identity failed" }
 if ($identity.Account -ne $ExpectedAccount) { throw "wrong AWS account $($identity.Account), expected $ExpectedAccount" }
 
-$answer = Read-Host "Type '$StackName' to delete the stack, its S3 contents, DynamoDB data and ECR images"
+$answer = Read-Host "Type '$StackName' to delete the stack, its audio files, DynamoDB data and ECR images"
 if ($answer -ne $StackName) { Write-Host "Cancelled."; exit 1 }
 
 $bucket = aws cloudformation describe-stacks --stack-name $StackName `
-    --query "Stacks[0].Outputs[?OutputKey=='SiteBucketName'].OutputValue | [0]" --output text
+    --query "Stacks[0].Outputs[?OutputKey=='AudioBucketName'].OutputValue | [0]" --output text
 if ($LASTEXITCODE -eq 0 -and $bucket -and $bucket -ne "None") {
     aws s3 rm "s3://$bucket" --recursive | Out-Null
 }

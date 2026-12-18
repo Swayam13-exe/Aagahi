@@ -1,7 +1,10 @@
 """HTTP API: read-only. Standard library and boto3 only."""
 
+import base64
 import json
+import mimetypes
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -12,8 +15,21 @@ from boto3.dynamodb.conditions import Key
 DATA = Path(__file__).parent / "data"
 CREDITS = ("Weather data: Open-Meteo.com (CC BY 4.0). Past temperatures: ERA5, "
            "Copernicus Climate Change Service / ECMWF. Station records: NOAA.")
+WEB = Path(__file__).parent / "web"
+AUDIO_PATTERN = re.compile(r"^[0-9a-f]{64}\.mp3$")
+PRESIGN_SECONDS = 15 * 60
+TEXT_TYPES = ("text/", "application/json", "application/javascript", "image/svg+xml", "application/xml")
 IST = timezone(timedelta(hours=5, minutes=30))
 _table = None
+_s3 = None
+
+
+def s3():
+    global _s3
+    if _s3 is None:
+        from botocore.config import Config
+        _s3 = boto3.client("s3", config=Config(signature_version="s3v4"))
+    return _s3
 
 
 def _load(name):
@@ -82,7 +98,8 @@ def forecast(station):
     state = freshness(item)
     note = ("This forecast is out of date: the latest nightly run did not complete. Do not rely on it."
             if state == "stale" else None)
-    return respond({**item, "freshness": state, "freshness_note": note})
+    links = {lang: "/" + key for lang, key in item.get("audio", {}).items()}  # same origin: /audio/{sha256}.mp3
+    return respond({**item, "audio_urls": links, "freshness": state, "freshness_note": note})
 
 
 def health():
@@ -96,8 +113,52 @@ def health():
                     "stations": rows})
 
 
+def static_file(relative):
+    """Serve a file from the packaged web/ folder, with a content type and cache header."""
+    root = WEB.resolve()
+    target = (root / relative).resolve()
+    if root not in target.parents or not target.is_file():
+        return respond({"error": "not found"}, 404)
+    kind = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+    data = target.read_bytes()
+    text = kind.startswith(TEXT_TYPES)
+    headers = {"content-type": f"{kind}; charset=utf-8" if text else kind,
+               "cache-control": "public, max-age=300" if target.name == "index.html"
+               else "public, max-age=86400"}
+    if text:
+        return {"statusCode": 200, "headers": headers, "body": data.decode("utf-8")}
+    return {"statusCode": 200, "headers": headers, "isBase64Encoded": True,
+            "body": base64.b64encode(data).decode("ascii")}
+
+
+def site_config(event):
+    """Same-origin config: the API address is wherever this request came from."""
+    domain = event.get("requestContext", {}).get("domainName", "")
+    base = f"https://{domain}" if domain else ""
+    return {"statusCode": 200, "headers": {"content-type": "application/json", "cache-control": "no-cache"},
+            "body": json.dumps({"apiBaseUrl": base, "siteUrl": base, "region": "ap-south-1"})}
+
+
+def audio(file):
+    """302 to a 15-minute presigned S3 link. Only audio/{sha256}.mp3 keys are accepted."""
+    if not AUDIO_PATTERN.match(file or ""):
+        return respond({"error": "not found"}, 404)
+    url = s3().generate_presigned_url(
+        "get_object", Params={"Bucket": os.environ["AUDIO_BUCKET"], "Key": f"audio/{file}"},
+        ExpiresIn=PRESIGN_SECONDS)
+    return {"statusCode": 302, "headers": {"location": url, "cache-control": "no-store"}, "body": ""}
+
+
 def handler(event, context):
     path = event.get("rawPath", "")
+    if path == "/":
+        return static_file("index.html")
+    if path.startswith("/assets/"):
+        return static_file(path.lstrip("/"))
+    if path == "/config.json":
+        return site_config(event)
+    if path.startswith("/audio/"):
+        return audio((event.get("pathParameters") or {}).get("file", path.split("/")[-1]))
     if path == "/locations":
         return locations()
     if path.startswith("/forecast/"):

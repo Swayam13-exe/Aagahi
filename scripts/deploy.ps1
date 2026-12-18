@@ -1,7 +1,7 @@
 <#
 Deploy the Aagahi backend to AWS (profile coldstart, ap-south-1).
 Usage: powershell -File scripts/deploy.ps1 -AlertEmail you@example.com
-Stops at the first failing step. Gates: tests (including the serve-path parity test) must pass,
+Stops at the first failing step. The site is served by the API Lambda (CloudFront is not available on this account). Gates: tests (including the serve-path parity test) must pass,
 and the image build runs the in-image model check.
 #>
 param(
@@ -47,15 +47,9 @@ $outputs = @{}
 (aws cloudformation describe-stacks --stack-name $StackName --query "Stacks[0].Outputs" | ConvertFrom-Json) |
     ForEach-Object { $outputs[$_.OutputKey] = $_.OutputValue }
 
-# Public values the web app reads (safe to commit).
-$config = [ordered]@{ apiBaseUrl = $outputs.ApiUrl; siteUrl = $outputs.SiteUrl; region = "ap-south-1" }
+# The API is also the site, so one address serves both. Public values, safe to commit.
+$config = [ordered]@{ apiBaseUrl = $outputs.ApiUrl; siteUrl = $outputs.ApiUrl; region = "ap-south-1" }
 $config | ConvertTo-Json | Set-Content -Path (Join-Path $Root "web\config.json") -Encoding utf8
-
-Step "upload site" {
-    aws s3 cp web/index.html "s3://$($outputs.SiteBucketName)/index.html" --content-type "text/html; charset=utf-8" --cache-control "max-age=60"
-    aws s3 cp web/config.json "s3://$($outputs.SiteBucketName)/config.json" --content-type "application/json" --cache-control "max-age=60"
-}
-Step "invalidate CloudFront" { aws cloudfront create-invalidation --distribution-id $outputs.DistributionId --paths "/index.html" "/config.json" --query "Invalidation.Status" }
 
 # Keep only the newest 3 images in the SAM-managed repository (best effort).
 $repo = aws ecr describe-repositories --query "repositories[?contains(repositoryName, 'aagahi')].repositoryName | [0]" --output text
@@ -65,6 +59,6 @@ if ($repo -and $repo -ne "None") {
 }
 
 Write-Host "`nAPI base URL : $($outputs.ApiUrl)"
-Write-Host "CloudFront   : $($outputs.SiteUrl)"
+Write-Host "Site URL     : $($outputs.ApiUrl)   (same address: the API Lambda serves the site and audio)"
 Write-Host "Written to web/config.json"
 Write-Host "If AlertEmail is new, click the confirmation link AWS sent to $AlertEmail."

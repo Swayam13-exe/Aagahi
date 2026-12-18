@@ -49,8 +49,10 @@ Resources:
       Protocol: email
       Endpoint: !Ref AlertEmail
 
-  # ---------- Site and audio: private S3 bucket behind CloudFront (origin access control) ----------
-  SiteBucket:
+  # ---------- Audio: private S3 bucket (no public access, no website hosting) ----------
+  # Only audio/{sha256}.mp3 lives here. The API hands out short-lived presigned links.
+  # CloudFront is not used: this account is not verified for it (see docs/DECISIONS.md).
+  AudioBucket:
     Type: AWS::S3::Bucket
     Properties:
       PublicAccessBlockConfiguration:
@@ -60,56 +62,6 @@ Resources:
         RestrictPublicBuckets: true
       Tags:
         - { Key: project, Value: agahi }
-
-  SiteOriginAccessControl:
-    Type: AWS::CloudFront::OriginAccessControl
-    Properties:
-      OriginAccessControlConfig:
-        Name: !Sub "${AWS::StackName}-site"
-        OriginAccessControlOriginType: s3
-        SigningBehavior: always
-        SigningProtocol: sigv4
-
-  SiteDistribution:
-    Type: AWS::CloudFront::Distribution
-    Properties:
-      Tags:
-        - { Key: project, Value: agahi }
-      DistributionConfig:
-        Enabled: true
-        Comment: Aagahi site and audio
-        DefaultRootObject: index.html
-        HttpVersion: http2
-        PriceClass: PriceClass_100
-        Origins:
-          - Id: site
-            DomainName: !GetAtt SiteBucket.RegionalDomainName
-            S3OriginConfig:
-              OriginAccessIdentity: ""
-            OriginAccessControlId: !GetAtt SiteOriginAccessControl.Id
-        DefaultCacheBehavior:
-          TargetOriginId: site
-          ViewerProtocolPolicy: redirect-to-https
-          AllowedMethods: [GET, HEAD]
-          Compress: true
-          # Managed policy "CachingOptimized"
-          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
-
-  SiteBucketPolicy:
-    Type: AWS::S3::BucketPolicy
-    Properties:
-      Bucket: !Ref SiteBucket
-      PolicyDocument:
-        Statement:
-          - Sid: AllowCloudFrontRead
-            Effect: Allow
-            Principal:
-              Service: cloudfront.amazonaws.com
-            Action: s3:GetObject
-            Resource: !Sub "${SiteBucket.Arn}/*"
-            Condition:
-              StringEquals:
-                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}"
 
   # ---------- Nightly forecast (container image) ----------
   ForecastLogGroup:
@@ -137,7 +89,7 @@ Resources:
       Environment:
         Variables:
           TABLE_NAME: !Ref ForecastTable
-          AUDIO_BUCKET: !Ref SiteBucket
+          AUDIO_BUCKET: !Ref AudioBucket
           TOPIC_ARN: !Ref AlertTopic
       Policies:
         - Version: "2012-10-17"
@@ -147,11 +99,11 @@ Resources:
               Resource: !GetAtt ForecastTable.Arn
             - Effect: Allow
               Action: [s3:PutObject, s3:GetObject]
-              Resource: !Sub "${SiteBucket.Arn}/audio/*"
+              Resource: !Sub "${AudioBucket.Arn}/audio/*"
             # Without ListBucket, a missing object looks like "403" instead of "404".
             - Effect: Allow
               Action: s3:ListBucket
-              Resource: !GetAtt SiteBucket.Arn
+              Resource: !GetAtt AudioBucket.Arn
               Condition:
                 StringLike:
                   s3:prefix: audio/*
@@ -242,13 +194,29 @@ Resources:
       Environment:
         Variables:
           TABLE_NAME: !Ref ForecastTable
+          AUDIO_BUCKET: !Ref AudioBucket
       Policies:
         - Version: "2012-10-17"
           Statement:
             - Effect: Allow
               Action: dynamodb:Query
               Resource: !GetAtt ForecastTable.Arn
+            - Effect: Allow
+              Action: s3:GetObject
+              Resource: !Sub "${AudioBucket.Arn}/audio/*"
       Events:
+        Site:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: /, Method: GET }
+        Assets:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: "/assets/{proxy+}", Method: GET }
+        SiteConfig:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: /config.json, Method: GET }
+        Audio:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: "/audio/{file}", Method: GET }
         Locations:
           Type: HttpApi
           Properties: { ApiId: !Ref Api, Path: /locations, Method: GET }
@@ -270,14 +238,11 @@ Resources:
 Outputs:
   ForecastTableName:
     Value: !Ref ForecastTable
+  # The API is also the site: one address, one origin, no CORS needed for the app.
   ApiUrl:
     Value: !Sub "https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
-  SiteUrl:
-    Value: !Sub "https://${SiteDistribution.DomainName}"
-  SiteBucketName:
-    Value: !Ref SiteBucket
-  DistributionId:
-    Value: !Ref SiteDistribution
+  AudioBucketName:
+    Value: !Ref AudioBucket
   AlertTopicArn:
     Value: !Ref AlertTopic
   ForecastFunctionName:
