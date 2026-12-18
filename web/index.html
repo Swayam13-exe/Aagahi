@@ -3,12 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B2A59">
 <title>Aagahi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
-<h1>Aagahi</h1>
-<p>Nightly cold and frost warning for mustard and jeera farmers in western Rajasthan and north Gujarat.</p>
-<p>The app is coming soon. Warnings are forecasts of air temperature in a weather shelter; ground frost can occur at higher readings.</p>
-<footer><small>Weather data: Open-Meteo.com (CC BY 4.0). Past temperatures: ERA5, Copernicus Climate Change Service / ECMWF.</small></footer>
+<a class="skip" id="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="brand">
+    <h1 id="brand">Aagahi</h1>
+    <p id="tagline"></p>
+  </div>
+  <div class="langs" role="group" id="langs" aria-label="Language">
+    <button type="button" data-lang="en" lang="en">English</button>
+    <button type="button" data-lang="hi" lang="hi">हिन्दी</button>
+    <button type="button" data-lang="gu" lang="gu">ગુજરાતી</button>
+  </div>
+</header>
+<div id="banner"></div>
+<main id="main" tabindex="-1"><p class="loading">Loading…</p></main>
+<footer class="foot">
+  <p id="credits"></p>
+  <p id="not-official"></p>
+</footer>
+<nav class="tabs" id="tabs" aria-label="Screens">
+  <a href="#/tonight" data-route="tonight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span></span></a>
+  <a href="#/replay" data-route="replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg><span></span></a>
+  <a href="#/accuracy" data-route="accuracy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span></span></a>
+  <a href="#/about" data-route="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span></span></a>
+</nav>
+<noscript><p style="padding:1rem">Aagahi needs JavaScript. Cold and frost warnings for mustard and jeera farmers.</p></noscript>
+<script src="/assets/strings.js"></script>
+<script src="/assets/lib.js"></script>
+<script src="/assets/app.js"></script>
 </body>
 </html>

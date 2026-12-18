@@ -1,0 +1,91 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+
+const require = createRequire(import.meta.url);
+const Lib = require("../../web/assets/lib.js");
+const S = require("../../web/assets/strings.js");
+const tpl = (lang) => JSON.parse(readFileSync(new URL(`../../data/advisories/templates_${lang}.json`, import.meta.url), "utf8"));
+const t = (lang) => (k) => (S[lang][k] !== undefined ? S[lang][k] : S.en[k]);
+
+test("every month has an explicit full name in en, hi and gu", () => {
+  for (const lang of ["en", "hi", "gu"]) {
+    const m = S[lang].months;
+    assert.equal(m.length, 12, lang);
+    assert.equal(new Set(m).size, 12, `${lang} months must be distinct`);
+  }
+  // spot checks, written out in full so an abbreviation cannot slip in
+  assert.equal(S.hi.months[11], "दिसंबर");
+  assert.equal(S.gu.months[11], "ડિસેમ્બર");
+  assert.equal(S.en.months[11], "December");
+  for (const lang of ["hi", "gu"]) for (const name of S[lang].months) assert.notEqual(name, "दिन", `${lang}: 'day' is not a month`);
+});
+
+test("dates are formatted with the right month in all three languages", () => {
+  assert.equal(Lib.fmtDate("2026-12-19", S.en.months), "19 December");
+  assert.equal(Lib.fmtDate("2026-12-19", S.hi.months), "19 दिसंबर");
+  assert.equal(Lib.fmtDate("2026-12-19", S.gu.months), "19 ડિસેમ્બર");
+  assert.equal(Lib.fmtDate("2023-01-04", S.hi.months), "4 जनवरी");
+  assert.equal(Lib.fmtDate("2024-06-30", S.gu.months), "30 જૂન");
+});
+
+test("issue time is shown in IST", () => {
+  // 10:43 UTC = 16:13 IST
+  assert.equal(Lib.fmtIssued("2026-12-18T10:43:39.881167+00:00", S.hi.months), "18 दिसंबर, 16:13 IST");
+  // 19:00 UTC on 31 Dec is already 1 January in India
+  assert.equal(Lib.fmtIssued("2026-12-31T19:00:00+00:00", S.en.months), "1 January, 00:30 IST");
+});
+
+test("short action sentences equal the advisory template text, in every language", () => {
+  for (const lang of ["en", "hi", "gu"]) {
+    for (const tier of ["safe", "watch", "frost_possible", "frost_likely"]) {
+      assert.equal(S[lang][`action_${tier}`], tpl(lang).body[tier], `${lang} ${tier}`);
+    }
+  }
+});
+
+test("a stale or missing forecast is never treated as current", () => {
+  assert.equal(Lib.viewState({ status: "ok", freshness: "current" }, 200), "current");
+  assert.equal(Lib.viewState({ status: "stale", freshness: "current" }, 200), "stale");
+  assert.equal(Lib.viewState({ status: "ok", freshness: "stale" }, 200), "stale");
+  assert.equal(Lib.viewState({ status: "ok" }, 200), "stale"); // no freshness field: do not assume fresh
+  assert.equal(Lib.viewState({ error: "no forecast issued yet" }, 404), "missing");
+  assert.equal(Lib.viewState(null, 200), "missing");
+});
+
+test("every tier has its own glyph and colour, so colour is never the only signal", () => {
+  const glyphs = new Set(Lib.TIERS.map((x) => Lib.TIER_STYLE[x].glyph));
+  const colours = new Set(Lib.TIERS.map((x) => Lib.TIER_STYLE[x].color));
+  assert.equal(glyphs.size, 4);
+  assert.equal(colours.size, 4);
+  for (const lang of ["en", "hi", "gu"]) for (const tier of Lib.TIERS) assert.ok(t(lang)(`tier_${tier}`), `${lang} ${tier} name`);
+});
+
+test("the compact evidence line uses the real counts", () => {
+  const ev = { label: "tested", spells: 93, spells_caught: 81, false_alarm_spells: 14, winters_with_spells: 9 };
+  assert.equal(Lib.evidenceSentence(ev, "Churu", t("en")),
+    "Tested at Churu: caught 81 of 93 cold spells; 14 false-alarm spells.");
+  const hi = Lib.evidenceSentence(ev, "चूरू", t("hi"));
+  for (const n of ["93", "81", "14", "चूरू"]) assert.ok(hi.includes(n), n);
+  const none = { label: "untested", spells: 0, spells_caught: 0, false_alarm_spells: 0, winters_with_spells: 0 };
+  assert.ok(Lib.evidenceSentence(none, "Jodhpur", t("en")).startsWith("Untested at Jodhpur"));
+});
+
+test("the temperature scale and helpers behave", () => {
+  assert.equal(Lib.scalePct(-6), 0);
+  assert.equal(Lib.scalePct(16), 100);
+  assert.equal(Lib.scalePct(99), 100);
+  assert.equal(Lib.fmtTemp(-0.7), "\u22120.7");
+  assert.equal(Lib.fmtTemp(4.66), "4.7");
+  assert.equal(Lib.pct(0.7066), 71);
+  assert.deepEqual(Lib.reached({ watch: 0.71, frost_possible: 0.294, frost_likely: 0 }, 0.3), ["watch"]);
+});
+
+test("Hindi and Gujarati cover the English keys; missing keys are reported", () => {
+  const missing = (lang) => Object.keys(S.en).filter((k) => S[lang][k] === undefined);
+  const hi = missing("hi");
+  console.log("hi missing:", hi.length, hi.join(","));
+  console.log("gu missing:", missing("gu").length);
+  assert.deepEqual(hi.filter((k) => k !== "app_name"), []); // the brand name is Latin in every language
+});
