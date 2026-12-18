@@ -21,14 +21,52 @@ For Churu, Bikaner, Jaisalmer, Jodhpur, Barmer and Deesa, Aagahi will forecast t
 | --- | --- |
 | Safe | above 6 °C |
 | Watch | 6 °C or lower |
-| Danger | 4 °C or lower |
-| Severe | 2 °C or lower |
+| Frost possible | 4 °C or lower |
+| Frost likely | 2 °C or lower |
 
 The tiers are [assumptions](docs/SOURCES.md), not validated damage thresholds. Ground frost can occur while a thermometer still reads above zero.
 
-**Status:** the data layer is built. There is no model, no forecast skill result and no deployment yet.
-See the [station data report](docs/station_data.md) for what the data can and cannot support, and the
-earlier [feasibility study](docs/data_coverage.md) for why the scope changed.
+**Status:** phase 1 (model and evaluation) is complete. There is no API, app or deployment yet.
+
+## Why each station needs its own history
+
+ERA5 and the forecast grids are blind to local cold pockets. ERA5 reads warmer than the thermometer by 3.2 °C on average at Churu (4.8 °C on the coldest tenth of mornings) and by 5.1 °C at Naliya (7.0 °C). The model therefore learns each station's offset from that station's own thermometer record, and it cannot be used at a place with no such record. Details: [station data report](docs/station_data.md).
+
+## Results so far
+
+Out-of-sample forecasts for the next morning's minimum at the six deployed stations, issued at 6 PM IST the evening before. Full tables: [model results](docs/model_results.md).
+
+| Evaluation | Method | MAE | 80% interval coverage | Brier: Watch / Frost possible / Frost likely |
+| --- | --- | --- | --- | --- |
+| Leave one winter out, 9 winters, 5,587 mornings | **Model** | **1.24 °C** | 0.81 | **0.036 / 0.017 / 0.009** |
+| | Bias-corrected JMA | 1.71 °C | 0.77 | 0.049 / 0.025 / 0.013 |
+| | Raw JMA | 1.97 °C | - | 0.062 / 0.034 / 0.017 |
+| Final test: trained to 2022-23, tested on 2023-24 and 2024-25, 1,401 mornings | **Model** | **1.30 °C** | 0.78 | **0.034 / 0.010 / 0.003** |
+| | Bias-corrected JMA | 1.66 °C | 0.80 | 0.041 / 0.017 / 0.005 |
+| | Raw JMA | 1.90 °C | - | 0.047 / 0.019 / 0.006 |
+
+Cold spells caught when a tier is warned at 30% probability, leave one winter out:
+
+| Tier | Spells | Model: caught / false-alarm spells | Bias-corrected JMA | Raw JMA |
+| --- | --- | --- | --- | --- |
+| Watch (<= 6 °C) | 163 | 110 / 35 | 118 / 104 | 88 / 54 |
+| Frost possible (<= 4 °C) | 70 | 45 / 23 | 52 / 57 | 44 / 39 |
+| Frost likely (<= 2 °C) | 38 | 24 / 6 | 30 / 41 | 29 / 23 |
+
+**The model is more accurate, but it does not catch more cold spells.** At the fixed 30% trigger it misses more spells than the bias-corrected baseline, in exchange for far fewer false alarms. Most cold spells are at Churu; elsewhere the model catches few of the rare cold mornings.
+
+Each location shows how well each tier has been tested:
+
+| Station | Crops | Watch | Frost possible | Frost likely |
+| --- | --- | --- | --- | --- |
+| Churu | mustard | tested (93 spells) | tested (58) | tested (35) |
+| Bikaner | mustard, jeera | tested (28) | tested (10) | thin (3) |
+| Jaisalmer | mustard, jeera | tested (26) | thin (2) | untested |
+| Jodhpur | mustard, jeera | tested (12) | untested | untested |
+| Barmer | mustard, jeera | thin (3) | untested | untested |
+| Deesa | mustard, jeera | thin (1) | untested | untested |
+
+"Tested" means at least 10 cold spells over at least 3 winters; "thin" means at least one.
 
 ## Layout
 
@@ -59,8 +97,12 @@ pip install -e .
 python scripts/download_data.py      # NOAA station files, then ERA5 and forecasts; cached in data/raw
 python scripts/build_features.py     # writes data/processed/features.parquet
 python scripts/describe_stations.py  # writes docs/station_data.md
+python scripts/check_live_features.py  # every model input is fetchable at 6 PM IST
+python scripts/train_evaluate.py     # about 50 minutes; predictions and data/artifacts/model
+python scripts/report_results.py     # metrics.json, evidence_labels.json, docs/model_results.md
+python scripts/replay.py             # data/artifacts/replay.json
 python scripts/verify_lead_time.py   # checks no forecast value comes from after issue time
-pytest
+pytest                               # includes a Python 3.12 check, see tests/test_model_portability.py
 
 # The earlier six-district feasibility study (large download)
 python scripts/download_data.py --feasibility

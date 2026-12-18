@@ -105,3 +105,77 @@ The station archive is months behind, so it will not exist when we forecast for 
 This replaces the earlier proposal to train on 2016-17 to 2022-23 and test on 2025-26.
 
 **What the data already says about its limits.** Churu has most of the cold: 171 of 222 Danger mornings. Without Churu and Bikaner there are only 2 regional Severe episodes, too few to judge that tier. Barmer and Deesa have no Danger mornings at all, so Danger warnings there cannot be checked. Bikaner has large gaps before 2022-23.
+
+## 2026-12-18: ERA5 and the forecast grid are blind to local cold pockets
+
+At Churu, ERA5 reads 3.2 °C warmer than the thermometer on average, and 4.8 °C warmer on the coldest tenth of mornings. At Naliya the figures are 5.1 °C and 7.0 °C. Elsewhere the gap is under 1 °C on average. A 25 km grid averages over the cold hollow the thermometer sits in, and the JMA forecast grid is coarser still. So the model is given each station's identity and learns that station's offset from its own history. A new location with no thermometer history cannot get that correction. That is why new-site transfer is reported separately and not used for the evidence labels. Numbers: [station_data.md](station_data.md).
+
+## 2026-12-18: Every model input can be fetched live
+
+Checked on 18 December 2026 at 13:11 IST, before that evening's 6 PM issue, for all 8 stations (`scripts/check_live_features.py`, results in `data/reports/live_feature_check.csv`). All 37 inputs came back, and the forecast came from the same grid cell as the training data. No feature was dropped.
+
+| Feature | How it is obtained at 6 PM IST |
+| --- | --- |
+| `d1_*`, `d2_*` (temperature, dew point, humidity, cloud, wind, pressure at 17:30, 23:30 and 05:30 IST) | Previous Runs API, `models=jma_gsm`, the station's coordinates, `_previous_day1` and `_previous_day2` at 12:00 and 18:00 UTC that day and 00:00 UTC the next |
+| `raw_min` | The colder of `d1_temp_night` and `d1_temp_dawn` |
+| `obs_tmin_recent` | Historical Weather API, `models=era5`, IST days, mean daily minimum from 13 to 7 days before the target morning |
+| `doy_sin`, `doy_cos` | The calendar |
+| Station identity | Configuration |
+
+## 2026-12-18: Tier names, the warning trigger and evidence labels
+
+- **Tier names.** The tiers are now Watch (6 °C or lower), Frost possible (4 °C or lower) and Frost likely (2 °C or lower), replacing Danger and Severe. They are still assumptions.
+- **Warning trigger.** A tier is warned when its calibrated probability is 30% or more. This was fixed before any results and is not tuned. It leans towards catching cold spells, at the price of more false alarms.
+- **Evidence labels.** Each deployed station and tier gets a label from the leave-one-winter-out evaluation only:
+  - tested: at least 10 distinct cold spells over at least 3 winters;
+  - thin: at least one spell;
+  - untested: none.
+  
+  The API and the app must show the label next to the forecast.
+- **Spell counting.** A missing reading inside a run of cold mornings (up to 3 days) no longer splits the run into two spells, so a gap cannot inflate the spell count.
+
+## 2026-12-18: Calibration is fitted on out-of-fold training predictions
+
+The quantile model's spread is checked on winters it did not train on. Within each fold, the training winters are predicted one at a time by models that left them out. The distribution of where each observed minimum fell in its forecast distribution is then used to stretch or shrink every later forecast. The same mapping turns into both the intervals and the tier probabilities, so they cannot disagree. The test winter is never used.
+
+## 2026-12-18: Replay nights were fixed before the results
+
+The nights and the rule for choosing them were set in the plan, before any model was trained. The replay script was committed before the full results existed. One exception: the one-fold timing run had already printed predictions for Churu on 13 to 18 January 2023 before that commit. The nights had been fixed before that run, and none was changed after it. Churu's worst spell of January 2023 was **14 to 18 January**: -0.7, -2.5, -2.5, -2.7 and -1.2 °C. This matches IMD figures reported in the press. That is mid-January, not late January. A second spell followed on 26 to 28 January (1.0, -0.5 and -1.1 °C), and both are replayed. Misses and false alarms are shown as they came out.
+
+## 2026-12-18: One pooled model with station identity, not one model per station
+
+Every fold's own cross-validation preferred the pooled model, at the medium setting: 8 leaves, 300 rounds, at least 30 mornings per leaf. Per-station models were worse because each station has too few cold mornings to learn from alone. The pooled model learns cold-night behaviour from all eight stations, and each station's offset from its identity. The full run took 49 minutes, so no cuts to the planned search were needed. Every leave-one-winter-out fold chose its settings from its own training winters.
+
+## 2026-12-18: Results: better forecasts, but not more cold spells caught
+
+All figures are out of sample, on the six deployed stations. Full tables: [model_results.md](model_results.md).
+
+**Where the model wins.** In leave-one-winter-out (5,587 mornings), the median misses by 1.24 °C on average, against 1.71 °C for bias-corrected JMA and 1.97 °C for raw JMA. On the final test (1,401 mornings) the figures are 1.30, 1.66 and 1.90 °C. The Brier score is lower at every tier in both evaluations. Calibration moved 80% interval coverage from 0.71 to 0.81 in leave-one-winter-out. On the final test it is 0.78, and 90% coverage is 0.87, slightly narrow.
+
+**Where it does not.** With a warning at 30% probability, it catches fewer cold spells than the bias-corrected baseline in leave-one-winter-out:
+
+| Tier | Spells | Model: caught / false-alarm spells | Bias-corrected JMA |
+| --- | --- | --- | --- |
+| Watch | 163 | 110 / 35 | 118 / 104 |
+| Frost possible | 70 | 45 / 23 | 52 / 57 |
+| Frost likely | 38 | 24 / 6 | 30 / 41 |
+
+Raw JMA caught 29 of the 38 Frost likely spells, also more than the model. On the final test, both caught 5 of 11 Frost possible spells, with 6 false-alarm spells for the model against 11 for the baseline.
+
+**So the model is not better at catching cold spells.** It is more accurate and far more selective. We did not move the 30% trigger after seeing these results. Choosing a different trigger is a product decision, and it would have to be made on training folds.
+
+**Away from Churu and Bikaner, it is too cautious.** In leave-one-winter-out it caught 15 of 42 Watch spells, against 27 for the bias-corrected baseline, with 7 false-alarm spells against 62. On the final test it caught none of the 10 Watch spells at Barmer, Deesa, Jaisalmer and Jodhpur. Cold mornings there are rare, so the model rarely gives them a high probability.
+
+**A new site cannot be served.** With its own history left out, Naliya's error is 4.0 °C (bias-corrected JMA with the pooled offset: 3.6 °C), and all 17 of its Frost possible spells are missed. At Churu, 0 of 35 Frost likely spells are caught. This confirms that the offset has to be learned from the station's own record, and it is not used for the evidence labels.
+
+**Evidence labels**, from leave-one-winter-out:
+
+| Tier | tested | thin | untested |
+| --- | --- | --- | --- |
+| Watch | Churu, Bikaner, Jaisalmer, Jodhpur | Barmer, Deesa | |
+| Frost possible | Churu, Bikaner | Jaisalmer | Jodhpur, Barmer, Deesa |
+| Frost likely | Churu | Bikaner | the rest |
+
+The deployable model is trained on all nine winters. Its skill is the evaluation above, not measured on itself.
+
+**The replay** (10 nights, `data/artifacts/replay.json`): Churu's onset morning, 14 January 2023, was a miss. The forecast median was 6.7 °C and the thermometer read -0.7 °C. JMA said 6.7 °C too. The coldest mornings of both January 2023 spells were hits at every tier. The coldest mornings at Bikaner (2.4 °C) and Jaisalmer (4.7 °C) in 2023-24, and at Jaisalmer in 2024-25, were all missed. The worst Frost possible false alarm was Churu on 21 December 2024, at 75% probability, on a morning that reached 6.7 °C.

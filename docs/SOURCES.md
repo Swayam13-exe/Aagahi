@@ -35,12 +35,12 @@ Looked up on 17 December 2026. Only pages and documents that were actually opene
 
 ## The tiers, and why
 
-Set in `src/aagahi/config.py`. **They are assumptions**, the same for both crops.
+Set in `src/aagahi/config.py` (`TIERS`, `TIER_NAMES`). **They are assumptions**, the same for both crops. The names are ours.
 
 | Tier | Forecast minimum air temperature | Basis |
 | --- | --- | --- |
 | Watch | 6 °C or lower | Assumption with no direct source: a margin above the reported frost level, because field surfaces can be colder than the thermometer. |
-| Danger | 4 °C or lower | Matches the two Indian reports above. |
-| Severe | 2 °C or lower | DPIRD's inspection trigger. The name "Severe" is ours. |
+| Frost possible | 4 °C or lower | Matches the two Indian reports above. |
+| Frost likely | 2 °C or lower | DPIRD's inspection trigger. |
 
 Thermometers read air temperature inside a screen, above the ground. **Ground frost can occur while the thermometer still reads several degrees above zero.** Advisories should say so.
