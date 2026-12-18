@@ -2,14 +2,17 @@ AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: Aagahi - nightly cold and frost warning for mustard and jeera farmers
 
-Globals:
-  Function:
-    # Local development is on 3.10; see docs/DECISIONS.md.
-    Runtime: python3.12
-    Timeout: 30
-    MemorySize: 256
+Parameters:
+  AlertEmail:
+    Type: String
+    Default: ""
+    Description: Email address for warning alerts (SNS). Empty means no subscription. Not stored in git.
+
+Conditions:
+  HasAlertEmail: !Not [!Equals [!Ref AlertEmail, ""]]
 
 Resources:
+  # ---------- Data ----------
   ForecastTable:
     Type: AWS::DynamoDB::Table
     Properties:
@@ -24,7 +27,258 @@ Resources:
           KeyType: HASH
         - AttributeName: forecast_date
           KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+      Tags:
+        - { Key: project, Value: agahi }
+
+  # ---------- Alerts ----------
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Aagahi alerts
+      Tags:
+        - { Key: project, Value: agahi }
+
+  AlertSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      TopicArn: !Ref AlertTopic
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+
+  # ---------- Site and audio: private S3 bucket behind CloudFront (origin access control) ----------
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      Tags:
+        - { Key: project, Value: agahi }
+
+  SiteOriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${AWS::StackName}-site"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  SiteDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      Tags:
+        - { Key: project, Value: agahi }
+      DistributionConfig:
+        Enabled: true
+        Comment: Aagahi site and audio
+        DefaultRootObject: index.html
+        HttpVersion: http2
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: site
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+            OriginAccessControlId: !GetAtt SiteOriginAccessControl.Id
+        DefaultCacheBehavior:
+          TargetOriginId: site
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          # Managed policy "CachingOptimized"
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Statement:
+          - Sid: AllowCloudFrontRead
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub "${SiteBucket.Arn}/*"
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub "arn:aws:cloudfront::${AWS::AccountId}:distribution/${SiteDistribution}"
+
+  # ---------- Nightly forecast (container image) ----------
+  ForecastLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/aagahi-forecast
+      RetentionInDays: 7
+      Tags:
+        - { Key: project, Value: agahi }
+
+  ForecastFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      Dockerfile: lambdas/forecast/Dockerfile
+      DockerContext: ..
+      DockerTag: forecast
+    Properties:
+      FunctionName: aagahi-forecast
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: 1024
+      Timeout: 120
+      LoggingConfig:
+        LogGroup: !Ref ForecastLogGroup
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref ForecastTable
+          AUDIO_BUCKET: !Ref SiteBucket
+          TOPIC_ARN: !Ref AlertTopic
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: [dynamodb:PutItem, dynamodb:UpdateItem, dynamodb:Query]
+              Resource: !GetAtt ForecastTable.Arn
+            - Effect: Allow
+              Action: [s3:PutObject, s3:GetObject]
+              Resource: !Sub "${SiteBucket.Arn}/audio/*"
+            # Without ListBucket, a missing object looks like "403" instead of "404".
+            - Effect: Allow
+              Action: s3:ListBucket
+              Resource: !GetAtt SiteBucket.Arn
+              Condition:
+                StringLike:
+                  s3:prefix: audio/*
+            # Polly synthesis cannot be limited to a resource.
+            - Effect: Allow
+              Action: polly:SynthesizeSpeech
+              Resource: "*"
+            - Effect: Allow
+              Action: sns:Publish
+              Resource: !Ref AlertTopic
+      Tags:
+        project: agahi
+
+  SchedulerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: scheduler.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+      Policies:
+        - PolicyName: invoke-forecast
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: lambda:InvokeFunction
+                Resource: !GetAtt ForecastFunction.Arn
+      Tags:
+        - { Key: project, Value: agahi }
+
+  NightlySchedule:
+    Type: AWS::Scheduler::Schedule
+    Properties:
+      Name: aagahi-nightly-1800-ist
+      Description: Issue tomorrow morning's cold and frost forecast at 6 PM IST
+      ScheduleExpression: cron(0 18 * * ? *)
+      ScheduleExpressionTimezone: Asia/Kolkata
+      FlexibleTimeWindow:
+        Mode: "OFF"
+      Target:
+        Arn: !GetAtt ForecastFunction.Arn
+        RoleArn: !GetAtt SchedulerRole.Arn
+        RetryPolicy:
+          MaximumRetryAttempts: 2
+          MaximumEventAgeInSeconds: 3600
+
+  # ---------- API ----------
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/aagahi-api
+      RetentionInDays: 7
+      Tags:
+        - { Key: project, Value: agahi }
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowMethods: [GET, OPTIONS]
+        AllowHeaders: [content-type]
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+      Tags:
+        project: agahi
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: aagahi-api
+      CodeUri: ../lambdas/api/
+      Handler: app.handler
+      Runtime: python3.12
+      MemorySize: 256
+      Timeout: 10
+      LoggingConfig:
+        LogGroup: !Ref ApiLogGroup
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref ForecastTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt ForecastTable.Arn
+      Events:
+        Locations:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: /locations, Method: GET }
+        Forecast:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: "/forecast/{station}", Method: GET }
+        Replay:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: /replay, Method: GET }
+        Metrics:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: /metrics, Method: GET }
+        Health:
+          Type: HttpApi
+          Properties: { ApiId: !Ref Api, Path: /health, Method: GET }
+      Tags:
+        project: agahi
 
 Outputs:
   ForecastTableName:
     Value: !Ref ForecastTable
+  ApiUrl:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
+  SiteUrl:
+    Value: !Sub "https://${SiteDistribution.DomainName}"
+  SiteBucketName:
+    Value: !Ref SiteBucket
+  DistributionId:
+    Value: !Ref SiteDistribution
+  AlertTopicArn:
+    Value: !Ref AlertTopic
+  ForecastFunctionName:
+    Value: !Ref ForecastFunction

@@ -1,0 +1,13 @@
+*
+!src/aagahi/__init__.py
+!src/aagahi/config.py
+!src/aagahi/model/__init__.py
+!src/aagahi/model/serve.py
+!src/aagahi/live
+!data/artifacts/model
+!data/artifacts/evidence_labels.json
+!data/advisories/templates_en.json
+!data/advisories/templates_hi.json
+!data/advisories/templates_gu.json
+!lambdas/forecast/app.py
+**/__pycache__
