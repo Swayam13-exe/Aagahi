@@ -154,7 +154,13 @@ test("the 'What it does well' numbers come straight from the metrics", async () 
   // the values shown on the screen (these equal model_results.md)
   assert.deepEqual(g.levels.map((l) => [l.caught.model, l.caught.bias]), [[110, 118], [45, 52], [24, 30]]);
   assert.deepEqual(g.levels.map((l) => [l.falseAlarms.model, l.falseAlarms.bias]), [[35, 104], [23, 57], [6, 41]]);
-  assert.ok(g.brierBetter >= 0 && g.brierBetter <= 3);
+  assert.equal(g.brierBetter, undefined); // no "n of 3" summary: one row per level
+  assert.equal(g.mae.raw, b.raw_jma.mae_c);
+  assert.deepEqual(g.brier.map((r) => r.tier), ["watch", "frost_possible", "frost_likely"]);
+  for (const r of g.brier) {
+    assert.equal(r.model, b.model.tiers[r.tier].brier);
+    assert.equal(r.bias, b.bias_corrected.tiers[r.tier].brier);
+  }
 });
 
 test("on a Safe night the evidence line names the level, with the real counts, in every language", () => {

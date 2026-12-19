@@ -142,7 +142,6 @@
     var tiers = TRIGGER_TIERS.map(function (x) { return x[0]; });
     return {
       mae: { model: m.mae_c, bias: bc.mae_c, raw: raw.mae_c },
-      brierBetter: tiers.filter(function (k) { return m.tiers[k].brier < bc.tiers[k].brier; }).length,
       brier: tiers.map(function (k) { return { tier: k, model: m.tiers[k].brier, bias: bc.tiers[k].brier }; }),
       // One level at a time: the counts are never added across levels.
       levels: tiers.map(function (k) {

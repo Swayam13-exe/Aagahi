@@ -320,8 +320,7 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
 .tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s4); background: var(--page); }
 .tile .tl { font-size: .86rem; font-weight: 600; color: var(--text-soft); }
 .tile .tv { font-family: var(--display); font-stretch: 88%; font-weight: 700; font-size: 2.1rem; line-height: 1.15; color: var(--ink); margin-top: var(--s1); font-variant-numeric: tabular-nums; }
-.tile .ts { font-size: .86rem; color: var(--text); margin-top: auto; padding-top: var(--s3); }
-.tile .ts2 { margin-top: 0; padding-top: var(--s2); color: var(--text-soft); }
+.tile .ts { font-size: .86rem; color: var(--text); margin-top: var(--s3); }
 .tile .lv { list-style: none; margin: var(--s2) 0 0; padding: 0; }
 .tile .lv li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 6px 0; border-top: 1px solid var(--line); font-size: .95rem; }
 .tile .lv li:first-child { border-top: 0; }

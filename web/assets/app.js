@@ -613,10 +613,6 @@
   // First screen: what the model does well, read from /metrics, with the cost stated in the same row.
   function strengthsHtml(metrics) {
     var g = L.strengths(metrics);
-    function tile(label, value, sub, extra) {
-      return '<div class="tile"><p class="tl">' + esc(label) + '</p><p class="tv">' + esc(value) + '</p><p class="ts">' + esc(sub) + "</p>" +
-        (extra ? '<p class="ts ts2">' + esc(extra) + "</p>" : "") + "</div>";
-    }
     // A tile with one row per level (model vs bias-corrected JMA); numbers are per level, never summed.
     function levelTile(label, pick, sub, cls) {
       var rows = g.levels.map(function (lv) {
@@ -625,12 +621,28 @@
       }).join("");
       return '<div class="tile' + (cls ? " " + cls : "") + '"><p class="tl">' + esc(label) + '</p><ul class="lv">' + rows + '</ul><p class="ts">' + esc(sub) + "</p></div>";
     }
+    function rowsTile(label, head, rows, note) {
+      return '<div class="tile"><p class="tl">' + esc(label) + "</p>" + (head ? '<p class="tv">' + esc(head) + "</p>" : "") + '<ul class="lv">' + rows + '</ul><p class="ts">' + esc(note) + "</p></div>";
+    }
+    // Average error: the headline value, then the three methods, all from /metrics.
+    function maeTile() {
+      var rows = [["m_model", g.mae.model], ["m_bias", g.mae.bias], ["m_raw", g.mae.raw]].map(function (r) {
+        return "<li><span>" + esc(t(r[0])) + "</span><strong>" + esc(num(r[1], 2)) + " \u00B0C</strong></li>";
+      }).join("");
+      return rowsTile(t("well_mae"), num(g.mae.model, 2) + " \u00B0C", rows, t("well_lower"));
+    }
+    // Brier score: one row per level, model vs bias-corrected JMA.
+    function brierTile() {
+      var rows = g.brier.map(function (r) {
+        return '<li style="' + style(r.tier) + '"><span>' + glyph(r.tier) + esc(t("tier_" + r.tier)) + "</span><strong>" + esc(f("well_pair", { a: num(r.model, 4), b: num(r.bias, 4) })) + "</strong></li>";
+      }).join("");
+      return rowsTile(t("well_brier"), "", rows, t("well_brier_sub"));
+    }
     var fewerAll = g.levels.every(function (lv) { return lv.caught.model < lv.caught.bias; });
     var fewerAny = g.levels.some(function (lv) { return lv.caught.model < lv.caught.bias; });
     var caughtNote = fewerAll ? t("well_caught_fewer") : fewerAny ? t("well_caught_mixed") : t("well_caught_more");
     return '<section class="card" aria-labelledby="well-h"><h2 id="well-h">' + esc(t("well_title")) + '</h2><p class="small">' + esc(t("well_intro")) + '</p><div class="tiles">' +
-      tile(t("well_mae"), num(g.mae.model, 2) + " \u00B0C", f("well_mae_sub", { bias: num(g.mae.bias, 2), raw: num(g.mae.raw, 2) }), t("well_scope")) +
-      tile(t("well_brier"), f("well_levels", { n: g.brierBetter }), t("well_brier_sub"), t("well_scope")) +
+      maeTile() + brierTile() +
       levelTile(t("well_fa"), function (lv) { return lv.falseAlarms; }, t("well_scope")) +
       levelTile(t("well_caught"), function (lv) { return lv.caught; }, t("well_scope") + " " + caughtNote, fewerAny ? "cost" : "") +
       "</div></section>";
