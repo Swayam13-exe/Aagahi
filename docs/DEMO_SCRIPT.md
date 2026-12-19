@@ -1,34 +1,25 @@
-# Demo script (target 2:20, hard limit 2:45)
+# Demo script (estimated about 2:28 with pauses, hard limit 2:45)
 
-Spoken words are in plain text. **[LIVE: ...]** marks a value you read off the screen at recording time, after 18:30 IST on 19 December, when the first fully automatic run should have written the 20 December forecasts. Never say tonight's numbers from memory, and never say a live number you cannot see on screen. The Replay numbers and the accuracy figures are fixed and come from the repository's results files.
+Spoken words are in plain text. Values on the live site (scene 2, and the CloudWatch line in scene 4) are read off the screen at recording time: they stay fixed until the next 18:00 IST run, so check them against the screen before you record and never say a live number you cannot see. The Replay numbers and the accuracy figures are fixed and come from the repository's results files.
 
-Pace: about 2.3 words a second. Each scene's word count is below its heading.
+Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 55 (plus about 6 s of Hindi audio), 3: 101, 4: 59, 5: 47, 6: 24; 309 in all, about 2:14 of speech plus 6 s of audio, so about 2:20 before the clicks between screens. Scenes 3 and 5 run about 4 s and 2 s over their windows at 2.3 words a second; the pauses absorb it, or read them a little faster (about 2.5 words a second).
 
-## 1. The problem (0:00 to 0:10, 10 s, about 22 words)
+## 1. The problem (0:00 to 0:10, 10 s)
 
 *Screen: the Tonight page, Churu selected, the header lockup visible.*
 
 "A cold night can hurt mustard and cumin, but forecasts describe a wide grid, not a farmer's own cold hollow. This is Aagahi."
 
-## 2. Live on Tonight: Churu and the Hindi audio (0:10 to 0:50, 40 s, about 75 spoken words plus 8 s of audio, so read briskly)
+## 2. Live on Tonight, Safe (0:10 to 0:40, 30 s)
+*Screen: Tonight, Churu selected, no scrolling. Read the values off the screen at recording time; they stay fixed until the next 18:00 IST run.*
+"This is the live site: Churu, for the morning of 20 December. Safe, which means no level reached a 30% chance; it does not mean frost is impossible. Most likely lowest temperature 7.6 degrees, four times out of five between 5.3 and 9.9. Now the Hindi audio."
+*Click "Play in Hindi", let it play about 6 seconds, then say:* "Spoken advice, for people who would rather listen."
 
-*Screen: Tonight at 1920x1080. Point with the mouse at each thing as you name it. Do not scroll.*
+## 3. Replay: what a warning looks like (0:40 to 1:20, 40 s)
+*Screen: Replay. Open "View as forecast card" on 17 January 2023 (Churu), go back, then scroll to the 14 January 2023 and 21 December 2024 night cards.*
+"Tonight is Safe, so here is what a warning looks like, from a real past night. This is a replay, not live. Churu, 17 January 2023, forecast by a model that had never seen that winter: Frost likely, 65 percent. It forecast 0.8 degrees; the thermometer read minus 2.7. All three levels warned, and all three happened. Not every night is a hit. 14 January 2023, the start of that cold wave: forecast 6.7, observed minus 0.7. Only Watch was warned; Frost possible was missed. And a false alarm: 21 December 2024, Frost possible warned, and the morning stayed at 6.7."
 
-"This is the live site. Churu, for the morning of [LIVE: date]. The level is [LIVE: level name], with a [LIVE: chance of the first warned level]% chance of reaching [LIVE: temperature level, e.g. 6 °C or lower]. Most likely lowest temperature [LIVE: median] °C, four times out of five between [LIVE: low] and [LIVE: high]. The advice: [LIVE: read the "What to do" sentence]. Next to it, how well this warning has been tested: at Churu, Watch caught 81 of 93 cold spells, with 14 false-alarm spells. Now the Hindi audio."
-
-*Click "Play in Hindi". Let it play about 8 seconds, then talk over it:*
-
-"Spoken advice, for people who would rather listen."
-
-*If Churu is Safe on the day: say "Safe", read the note on screen ("Safe means no level reached a 30% chance; it does not mean frost is impossible"), and say the Watch evidence line instead; the scene still works.*
-
-## 3. Replay: the honest miss and a false alarm (0:50 to 1:25, 35 s, about 72 words)
-
-*Screen: Replay. Scroll so the chart and the first night card are visible, then the 21 December 2024 card.*
-
-"Replay shows ten real past nights, forecast by a model that had never seen that winter. Churu, 14 January 2023, the start of the worst cold wave: forecast 6.7 degrees, thermometer minus 0.7. Only Watch was warned, at 41 percent; Frost possible, at 11 percent, was missed. Three days later it warned all three levels, rightly. A false alarm: Churu, 21 December 2024. Watch and Frost possible warned, forecast 3.5, and the morning stayed at 6.7."
-
-## 4. AWS evidence (1:25 to 1:55, 30 s, about 50 words, the clicks between tabs take the rest)
+## 4. AWS evidence (1:20 to 1:50, about 25 s of speech, the clicks between tabs take the rest)
 
 *Screen: browser tabs prepared in this order. Keep every ARN line off screen (see the checklist).*
 
@@ -36,19 +27,17 @@ Pace: about 2.3 words a second. Each scene's word count is below its heading.
 
 *Show, in order: Scheduler schedule (18:00, Asia/Kolkata), Lambda configuration (image, 1024 MB), DynamoDB items tab, CloudWatch log line with the scheduled run's start time.*
 
-## 5. The limits (1:55 to 2:10, 15 s, about 33 words)
-
+## 5. The limits (1:50 to 2:08, 18 s)
 *Screen: Accuracy, the "What it does well" tiles with the Limits list under them.*
+"Across the six places, with each winter held out, Frost likely caught 24 of 38 cold spells with 6 false-alarm spells, against 30 caught with 41 for the baseline: more selective, not better at catching. It works at Churu, is weak elsewhere, and the levels are assumptions."
 
-"Across the six places, with each winter held out, Frost likely caught 24 of 38 cold spells, with 6 false-alarm spells. It works at Churu, is weak elsewhere, and the levels are assumptions."
-
-## 6. Closing (2:10 to 2:20, 10 s, about 24 words)
+## 6. Closing (2:08 to 2:18, 10 s)
 
 *Screen: Tonight again, then the header lockup.*
 
 "Aagahi: a warning that shows how far to trust it. Built solo on AWS with Claude Code; the Hindi and Gujarati text needs proofreading."
 
-Total about 2:20, which leaves about 25 s for pauses and clicks under the 2:45 limit.
+Total: scenes end at 2:18; with about 10 s of pauses and clicks, about 2:28, which leaves about 17 s under the 2:45 limit.
 
 ## Rules for every number you say
 
@@ -61,13 +50,15 @@ Total about 2:20, which leaves about 25 s for pauses and clicks under the 2:45 l
 | Frost likely: 24 of 38 cold spells caught, 6 false-alarm spells (across the six places, each winter held out) | Primary 1, leave one winter out |
 | Churu Watch: 81 of 93 cold spells caught, 14 false-alarm spells | per-station table, churu |
 | 14 January 2023 at Churu: forecast 6.7, observed -0.7, Watch warned at 41%, Frost possible 11% | `data/artifacts/replay.json` |
-| 17 January 2023 at Churu: all three levels warned and hit | `data/artifacts/replay.json` |
+| 17 Jan 2023 Churu: Frost likely 65%, forecast 0.8, observed -2.7; all three levels warned and hit | `data/artifacts/replay.json` |
+| Baseline (bias-corrected JMA) Frost likely: 30 caught, 41 false-alarm spells, against the model's 24 caught, 6 false-alarm, from 38 spells (across the six places, each winter held out) | Primary 1, leave one winter out |
 | 21 December 2024 at Churu: forecast 3.5, observed 6.7, Watch and Frost possible false alarms | `data/artifacts/replay.json` |
 
 If a limit is asked about, the safe extra facts are: Bikaner Frost possible caught 1 of 10 cold spells; in the final test at the four places other than Churu and Bikaner, Watch caught 0 of 10; new places without thermometer history cannot be served.
 
 ## Recording checklist
 
+- [ ] Record tonight (19 Dec) or after 18:30 IST on 20 Dec; between 09:00 and 18:30 on 20 Dec the Tonight page is in the 'past' state.
 - [ ] Time is after 18:30 IST on 19 December and `scripts/aws_evidence.ps1` was re-run, so the CloudWatch evidence and the DynamoDB 20 December items are real (see the command in the README).
 - [ ] Screen 1920x1080, browser zoom 100 to 110%, full-screen or a clean window.
 - [ ] Hide bookmarks bar, extensions, other tabs and any profile picture or name. Turn off notifications and mail pop-ups.
