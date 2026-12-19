@@ -456,9 +456,9 @@
   function outcomeRows(n) {
     return Object.keys(L.TIER_OF_NAME).map(function (name) {
       var tier = L.TIER_OF_NAME[name], word = L.outcomeWord(n.outcome[name]);
-      return '<li style="' + style(tier) + '" class="out ' + word + '"><span class="ico" aria-hidden="true">' + ICON[word] + "</span> " +
+      return '<li style="' + style(tier) + '" class="out ' + word + '"><span class="ico" aria-hidden="true">' + ICON[word] + '</span><span class="out-body">' +
         glyph(tier) + "<strong>" + esc(t("tier_" + tier)) + ":</strong> " + esc(t("out_" + word)) +
-        ' <span class="small">(' + esc(t("out_" + word + "_long")) + ")</span></li>";
+        ' <span class="small">(' + esc(t("out_" + word + "_long")) + ")</span></span></li>";
     }).join("");
   }
   function nightHref(n) { return "#/replay/night/" + n.station + "/" + n.target_date; }
@@ -555,8 +555,9 @@
       document.body.setAttribute("data-tier", item.warned_tier);
       main.innerHTML = '<section class="hero rn-hero">' + horizonSvg() + '<div class="wrap"><p><a class="backlink" href="#/replay">\u2190 ' + esc(t("rn_back")) + "</a></p>" +
         '<p class="eyebrow">' + esc(t("rn_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
-        '<div class="rn-grid"><div class="rn-side"><div class="rn-banner" role="note"><p><strong>' + esc(f("rn_banner", { date: longDate(date), place: t("st_" + station) })) + "</strong></p>" +
-        '<p class="rn-obs">' + esc(f("rn_observed", { observed: L.fmtTemp(n.observed_min_c) })) + '</p><ul class="outs">' + outcomeRows(n) + "</ul></div></div>" +
+        '<div class="rn-banner" role="note"><p class="rn-text"><strong>' + esc(f("rn_banner", { date: longDate(date), place: t("st_" + station) })) + "</strong></p>" +
+        '<p class="rn-obs"><span class="rn-obs-l">' + esc(t("rn_observed_label")) + '</span><span class="rn-obs-v">' + esc(L.fmtTemp(n.observed_min_c)) + " \u00B0C</span></p></div>" +
+        '<div class="rn-grid"><ul class="outs rn-outs">' + outcomeRows(n) + "</ul>" +
         '<div class="rn-card">' + summaryHtml(item, false, true) + "</div></div></div></section>";
       window.scrollTo(0, 0);
     }).catch(function () {

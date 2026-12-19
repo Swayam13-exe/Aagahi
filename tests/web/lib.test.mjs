@@ -207,9 +207,34 @@ test("a replay night renders as a forecast card from its own row only", () => {
 
 test("the replay card strings exist in en, hi and gu and say it is not live", () => {
   for (const lang of ["en", "hi", "gu"]) {
-    for (const k of ["rn_btn", "rn_back", "rn_eyebrow", "rn_banner", "rn_observed", "rn_missing"]) assert.ok(S[lang][k], `${lang}.${k}`);
+    for (const k of ["rn_btn", "rn_back", "rn_eyebrow", "rn_banner", "rn_observed_label", "rn_missing"]) assert.ok(S[lang][k], `${lang}.${k}`);
     for (const ph of ["{date}", "{place}"]) assert.ok(S[lang].rn_banner.includes(ph), `${lang} banner ${ph}`);
-    assert.ok(S[lang].rn_observed.includes("{observed}"));
   }
   assert.match(S.en.rn_banner, /Not a live forecast\./);
+});
+
+test("a displayed percentage never contradicts the 30% warning trigger", () => {
+  assert.equal(Lib.pct(0.296), 29); // would round to 30, but no warning was issued
+  assert.equal(Lib.pct(0.2999), 29);
+  assert.equal(Lib.pct(0.30), 30);
+  assert.equal(Lib.pct(0.304), 30);
+  assert.equal(Lib.pct(0.2951), 29);
+  assert.equal(Lib.pct(0.3049), 30);
+  assert.equal(Lib.pct(0.7066), 71); // otherwise normal rounding
+  assert.equal(Lib.pct(0), 0);
+  assert.equal(Lib.pct(1), 100);
+  assert.equal(Lib.pct(0.294), 29);
+});
+
+test("for the ten replay nights no percentage contradicts the warned flag", () => {
+  const seed = JSON.parse(readFileSync(new URL("../../web/assets/seed.json", import.meta.url), "utf8"));
+  const names = { watch: "Watch", frost_possible: "Frost possible", frost_likely: "Frost likely" };
+  for (const n of seed.replay.nights) {
+    for (const [tier, p] of Object.entries(n.forecast.probabilities)) {
+      const warned = n.forecast.warned_tiers.includes(names[tier]), shown = Lib.pct(p);
+      assert.equal(shown >= 30, warned, `${n.station} ${n.target_date} ${tier}: ${p} shows ${shown}%, warned=${warned}`);
+    }
+  }
+  const n21 = Lib.findNight(seed.replay.nights, "churu", "2024-12-21");
+  assert.equal(Lib.pct(n21.forecast.probabilities.frost_likely), 29);
 });

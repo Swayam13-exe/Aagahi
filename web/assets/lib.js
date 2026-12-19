@@ -33,7 +33,13 @@
     return item.warned_tier && item.warned_tier !== "safe" ? item.warned_tier : "watch";
   }
 
-  function pct(p) { return Math.round(100 * p); }
+  // The one way a probability becomes a percentage. The warning trigger is 30%, so the number must never
+  // contradict the warning: below 0.30 shows at most 29%, 0.30 or more shows at least 30%.
+  var TRIGGER = 0.30;
+  function pct(p) {
+    var r = Math.round(100 * p);
+    return p < TRIGGER ? Math.min(r, 29) : Math.max(r, 30);
+  }
 
   function fmtTemp(x) { return (Math.round(x * 10) / 10).toFixed(1).replace("-", "\u2212"); }
 
