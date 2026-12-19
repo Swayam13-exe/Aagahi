@@ -1,6 +1,6 @@
 <div align="center">
 
-# Aagahi
+<h1 align="center"><img src="web/assets/logo.svg" width="56" alt=""> Aagahi</h1>
 
 **A nightly cold and frost warning for mustard and cumin (jeera) farmers in western Rajasthan and north Gujarat**
 
@@ -13,7 +13,9 @@ Team Cold Start · WeMakeDevs × AWS Builder Center Winter Hacks 2026
 ![AWS SAM](https://img.shields.io/badge/deploy-AWS%20SAM-orange)
 ![Status: deployed](https://img.shields.io/badge/status-deployed-brightgreen)
 
-![Tonight screen on a laptop: Churu, Watch](docs/figures/app-tonight-desktop-en.png)
+![Tonight screen on a laptop: Churu, Watch](docs/figures/app-tonight-desktop-en-crop.png)
+
+*The Tonight screen, forecast issued 18 December for the morning of 19 December.*
 
 </div>
 
@@ -75,14 +77,23 @@ Not used, and why: CloudFront and Amazon Translate were refused on this account 
 
 Out-of-sample forecasts of the next morning's minimum at the six deployed places, issued at 6 PM IST the evening before. Full tables: [model results](docs/model_results.md).
 
-| Evaluation | Method | MAE | 80% interval coverage | Brier: Watch / Frost possible / Frost likely |
-| --- | --- | --- | --- | --- |
-| Each of 9 winters held out in turn, 5,587 mornings | **Aagahi model** | **1.24 °C** | 0.81 | **0.036 / 0.017 / 0.009** |
-| | Bias-corrected JMA | 1.71 °C | 0.77 | 0.049 / 0.025 / 0.013 |
-| | Raw JMA | 1.97 °C | - | 0.062 / 0.034 / 0.017 |
-| Final test: trained to 2022-23, tested on 2023-24 and 2024-25, 1,401 mornings | **Aagahi model** | **1.30 °C** | 0.78 | **0.034 / 0.010 / 0.003** |
-| | Bias-corrected JMA | 1.66 °C | 0.80 | 0.041 / 0.017 / 0.005 |
-| | Raw JMA | 1.90 °C | - | 0.047 / 0.019 / 0.006 |
+**Each of 9 winters held out in turn, 5,587 mornings**
+
+| Method | MAE | 80% interval coverage | Brier: Watch / Frost possible / Frost likely |
+| --- | --- | --- | --- |
+| **Aagahi model** | **1.24 °C** | 0.81 | **0.036 / 0.017 / 0.009** |
+| Bias-corrected JMA | 1.71 °C | 0.77 | 0.049 / 0.025 / 0.013 |
+| Raw JMA | 1.97 °C | - | 0.062 / 0.034 / 0.017 |
+
+**Final test: trained to 2022-23, tested on 2023-24 and 2024-25, 1,401 mornings**
+
+| Method | MAE | 80% interval coverage | Brier: Watch / Frost possible / Frost likely |
+| --- | --- | --- | --- |
+| **Aagahi model** | **1.30 °C** | 0.78 | **0.034 / 0.010 / 0.003** |
+| Bias-corrected JMA | 1.66 °C | 0.80 | 0.041 / 0.017 / 0.005 |
+| Raw JMA | 1.90 °C | - | 0.047 / 0.019 / 0.006 |
+
+\- means raw JMA gives a single number with no range, so there is no coverage to report.
 
 Cold spells caught when a level is warned at 30%, across the six places with each winter held out (a spell is a run of consecutive cold mornings; a false-alarm spell is a run of warned mornings with no cold morning). Counts are per level and are not added together:
 
@@ -194,7 +205,9 @@ On a laptop (1000 px and wider) Tonight is a dashboard: a schematic map of the s
 warning level, beside the forecast summary. On a phone the places are chips and everything stacks in one column.
 Replay and Accuracy are grouped in the navigation as "How much to trust this".
 
-![Tonight on a laptop](docs/figures/app-tonight-desktop-en.png)
+| Replay: a forecast card for a real past night (17 January 2023, Churu) | Accuracy: "What it does well" |
+| --- | --- |
+| ![Replay forecast card, Churu, 17 January 2023](docs/figures/app-replay-card-churu-2023-01-17-en-crop.png) | ![Accuracy: What it does well](docs/figures/app-accuracy-desktop-en-crop.png) |
 
 Desktop (1920x1080): [Tonight](docs/figures/app-tonight-desktop-en.png) (also [Hindi](docs/figures/app-tonight-desktop-hi.png),
 [Gujarati](docs/figures/app-tonight-desktop-gu.png), [a Safe place](docs/figures/app-tonight-desktop-safe.png),
@@ -217,4 +230,4 @@ Aagahi was built with **Claude Code** (Anthropic's coding agent): the data layer
 
 ## License
 
-[MIT](LICENSE)
+This project is released under the MIT License (see [LICENSE](LICENSE)). The weather and station data it uses has its own licences: Open-Meteo (CC BY 4.0), ERA5 / Copernicus Climate Change Service, and NOAA station records. See the credits above.
