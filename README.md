@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1 align="center"><img src="web/assets/logo.svg" width="56" alt=""> Aagahi</h1>
+<h1 align="center"><img src="docs/figures/readme-lockup.png" alt="Aagahi" height="72"></h1>
 
 **A nightly cold and frost warning for mustard and cumin (jeera) farmers in western Rajasthan and north Gujarat**
 
@@ -34,9 +34,7 @@ A level is warned when its calibrated chance is 30% or more. The levels are [ass
 
 The app is one address for the page and the API. [Design and defence](docs/DESIGN.md) · [Decisions](docs/DECISIONS.md) · [AWS evidence](docs/aws_evidence.md) · [Submission text](docs/SUBMISSION.md) · [Demo script](docs/DEMO_SCRIPT.md)
 
-| Tonight | Replay | Accuracy |
-| --- | --- | --- |
-| ![Tonight](docs/figures/app-tonight-desktop-en.png) | ![Replay](docs/figures/app-replay-desktop-en.png) | ![Accuracy](docs/figures/app-accuracy-desktop-en.png) |
+**Tonight** is the first screen (shown above), **Replay** steps back through past nights, and **Accuracy** shows what the forecasts got right and wrong.
 
 ## Architecture
 
@@ -207,7 +205,7 @@ Replay and Accuracy are grouped in the navigation as "How much to trust this".
 
 | Replay: a forecast card for a real past night (17 January 2023, Churu) | Accuracy: "What it does well" |
 | --- | --- |
-| ![Replay forecast card, Churu, 17 January 2023](docs/figures/app-replay-card-churu-2023-01-17-en-crop.png) | ![Accuracy: What it does well](docs/figures/app-accuracy-desktop-en-crop.png) |
+| <a href="docs/figures/app-replay-card-churu-2023-01-17-en-crop.png"><img src="docs/figures/app-replay-card-churu-2023-01-17-en-crop.png" alt="Replay forecast card, Churu, 17 January 2023"></a> | <a href="docs/figures/app-accuracy-desktop-en-crop.png"><img src="docs/figures/app-accuracy-desktop-en-crop.png" alt="Accuracy: What it does well"></a> |
 
 Desktop (1920x1080): [Tonight](docs/figures/app-tonight-desktop-en.png) (also [Hindi](docs/figures/app-tonight-desktop-hi.png),
 [Gujarati](docs/figures/app-tonight-desktop-gu.png), [a Safe place](docs/figures/app-tonight-desktop-safe.png),
