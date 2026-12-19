@@ -10,7 +10,7 @@ Stops at the first failing step.
 #>
 param(
     [string]$FunctionName = "aagahi-api",
-    [string]$ExpectedAccount = "965847494495"
+    [string]$ExpectedAccount = $env:AAGAHI_ACCOUNT_ID  # set locally, never committed
 )
 $ErrorActionPreference = "Stop"
 $env:AWS_PROFILE = "coldstart"
@@ -30,6 +30,7 @@ function Step($name, [scriptblock]$block) {
 
 $identity = aws sts get-caller-identity | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw "aws sts get-caller-identity failed" }
+if (-not $ExpectedAccount) { throw "set `$env:AAGAHI_ACCOUNT_ID to the 12-digit AWS account id (kept out of git)" }
 if ($identity.Account -ne $ExpectedAccount) { throw "wrong AWS account $($identity.Account), expected $ExpectedAccount" }
 
 # Only replace code on the function this stack created, with the runtime and handler it expects.

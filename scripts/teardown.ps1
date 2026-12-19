@@ -4,7 +4,7 @@ Usage: powershell -File scripts/teardown.ps1            (asks you to type the st
 #>
 param(
     [string]$StackName = "aagahi",
-    [string]$ExpectedAccount = "965847494495"
+    [string]$ExpectedAccount = $env:AAGAHI_ACCOUNT_ID  # set locally, never committed
 )
 $ErrorActionPreference = "Stop"
 $env:AWS_PROFILE = "coldstart"
@@ -13,6 +13,7 @@ $env:SAM_CLI_TELEMETRY = "0"
 
 $identity = aws sts get-caller-identity | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw "aws sts get-caller-identity failed" }
+if (-not $ExpectedAccount) { throw "set `$env:AAGAHI_ACCOUNT_ID to the 12-digit AWS account id (kept out of git)" }
 if ($identity.Account -ne $ExpectedAccount) { throw "wrong AWS account $($identity.Account), expected $ExpectedAccount" }
 
 $answer = Read-Host "Type '$StackName' to delete the stack, its audio files, DynamoDB data and the image repository"

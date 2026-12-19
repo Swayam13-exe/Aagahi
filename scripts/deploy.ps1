@@ -7,7 +7,7 @@ and the image build runs the in-image model check.
 param(
     [Parameter(Mandatory = $true)][string]$AlertEmail,
     [string]$StackName = "aagahi",
-    [string]$ExpectedAccount = "965847494495"
+    [string]$ExpectedAccount = $env:AAGAHI_ACCOUNT_ID  # set locally, never committed
 )
 $ErrorActionPreference = "Stop"
 $env:AWS_PROFILE = "coldstart"
@@ -29,6 +29,7 @@ function Step($name, [scriptblock]$block) {
 
 $identity = aws sts get-caller-identity | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw "aws sts get-caller-identity failed" }
+if (-not $ExpectedAccount) { throw "set `$env:AAGAHI_ACCOUNT_ID to the 12-digit AWS account id (kept out of git)" }
 if ($identity.Account -ne $ExpectedAccount) { throw "wrong AWS account $($identity.Account), expected $ExpectedAccount" }
 Write-Host "AWS account $($identity.Account) as $($identity.Arn)"
 
