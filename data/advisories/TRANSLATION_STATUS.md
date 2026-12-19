@@ -38,6 +38,7 @@ Added with the redesign (also drafted by Claude, not proofread):
 - the "What it does well" tiles on Accuracy: `well_*`; please check `well_caught_fewer`, which states the cost (fewer cold spells caught), and `well_scope` and `well_caught_mixed` (added 19 December, per-level tiles);
 - `nights_title` on Replay, and `lim_2`, which now says the tables are below the Limits list (नीचे / નીચેનાં).
 - the "past" state (added 19 December): `past_banner`, `past_show`, `past_label` and `map_waiting`.
+- the Replay "View as forecast card" screen (added 19 December): `rn_btn`, `rn_back`, `rn_eyebrow`, `rn_banner`, `rn_observed`, `rn_missing`; `rn_banner` says it is a real past night and not a live forecast, so please check that meaning is clear.
 
 The brand name Aagahi, the crop and place names, and the data credits stay in the form shown in the app.
 Gujarati and Hindi advisory text that comes from the API is covered by the first section above.
