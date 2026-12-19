@@ -139,3 +139,41 @@ def test_big_script_is_gzipped_and_cached_by_kind(api):
     assert own["headers"]["cache-control"] == "public, max-age=300"
     assert vendored["headers"]["cache-control"] == "public, max-age=86400"
     assert own["headers"]["content-type"].startswith(("text/javascript", "application/javascript"))
+
+
+def _module():
+    spec = importlib.util.spec_from_file_location("aagahi_api3", ROOT / "lambdas" / "api" / "app.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _ist(day, h, m=0):
+    from datetime import timedelta
+    return datetime(2026, 12, day, h, m, tzinfo=timezone(timedelta(hours=5, minutes=30)))
+
+
+def test_forecast_is_current_until_09_ist_on_its_target_date():
+    module = _module()
+    item = {"location": "churu", "forecast_date": "2026-12-20", "status": "ok"}
+    assert module.freshness(item, _ist(19, 20, 0)) == "current"  # 20:00 the evening before
+    assert module.freshness(item, _ist(20, 2, 0)) == "current"   # 02:00 on the target date, hours before dawn
+    assert module.freshness(item, _ist(20, 8, 59)) == "current"
+    assert module.freshness(item, _ist(20, 9, 0)) == "stale"     # the morning it was for is over
+    assert module.freshness(item, _ist(20, 10, 0)) == "stale"
+    assert module.freshness(item, _ist(21, 3, 0)) == "stale"     # a missed run is never shown as current
+
+
+def test_missing_and_stored_stale_items_are_never_current():
+    module = _module()
+    assert module.freshness(None, _ist(20, 2, 0)) == "none"
+    item = {"location": "churu", "forecast_date": "2026-12-20", "status": "stale"}
+    assert module.freshness(item, _ist(19, 20, 0)) == "stale"    # the nightly run marked it stale
+
+
+def test_health_tracks_the_nightly_run_not_the_time_of_day():
+    module = _module()
+    today = {"location": "churu", "forecast_date": "2026-12-20", "status": "ok"}
+    assert module.run_complete(today, _ist(20, 10, 0)) is True     # daytime: the run for the 20th happened
+    assert module.run_complete(today, _ist(20, 18, 31)) is False   # after 18:30 the 21st's forecast is due
+    assert module.run_complete(None, _ist(20, 10, 0)) is False

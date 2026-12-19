@@ -76,12 +76,26 @@ def latest(station):
     return _plain(items[0]) if items else None
 
 
+CURRENT_UNTIL_HOUR_IST = 9  # a forecast is for the dawn of its target date; after 09:00 IST that morning it is over
+
+
 def freshness(item, now=None):
+    """'none', 'stale' or 'current'. A forecast is current from when it is issued (18:00 IST the evening
+    before) until 09:00 IST on its target date, and stale after that. A stored item marked stale by the
+    nightly run is stale at any time."""
     if item is None:
         return "none"
-    if item.get("status") == "stale" or item["forecast_date"] < expected_target(now).isoformat():
+    now = (now or datetime.now(timezone.utc)).astimezone(IST)
+    ends = datetime.fromisoformat(item["forecast_date"]).replace(hour=CURRENT_UNTIL_HOUR_IST, tzinfo=IST)
+    if item.get("status") == "stale" or now >= ends:
         return "stale"
     return "current"
+
+
+def run_complete(item, now=None):
+    """Did the nightly run happen? The newest item must be for the date expected at this time (18:00 IST
+    issue plus 30 minutes of grace). This is what /health reports; it does not change during the day."""
+    return item is not None and item.get("status") != "stale" and item["forecast_date"] >= expected_target(now).isoformat()
 
 
 def locations():
@@ -111,8 +125,10 @@ def health():
     for station in _load("stations.json"):
         item = latest(station)
         rows[station] = {"forecast_date": item and item["forecast_date"], "issued_at": item and item["issued_at"],
-                         "status": item and item["status"], "freshness": freshness(item)}
-    ok = all(r["freshness"] == "current" for r in rows.values())
+                         "status": item and item["status"], "freshness": freshness(item),
+                         "run_complete": run_complete(item)}
+    # Health is about the nightly run, not the time of day: by day a forecast is correctly "stale".
+    ok = all(r["run_complete"] for r in rows.values())
     return respond({"status": "ok" if ok else "degraded", "expected_target_date": expected_target().isoformat(),
                     "stations": rows})
 
