@@ -238,3 +238,37 @@ test("for the ten replay nights no percentage contradicts the warned flag", () =
   const n21 = Lib.findNight(seed.replay.nights, "churu", "2024-12-21");
   assert.equal(Lib.pct(n21.forecast.probabilities.frost_likely), 29);
 });
+
+test("replay card rows: chips agree with the warned flag and the observed value for every level", () => {
+  const seed = JSON.parse(readFileSync(new URL("../../web/assets/seed.json", import.meta.url), "utf8"));
+  const names = { watch: "Watch", frost_possible: "Frost possible", frost_likely: "Frost likely" };
+  assert.equal(seed.replay.nights.length, 10);
+  for (const n of seed.replay.nights) {
+    const facts = Lib.levelFacts(n);
+    assert.deepEqual(facts.map((x) => [x.tier, x.threshold]), [["watch", 6], ["frost_possible", 4], ["frost_likely", 2]]);
+    for (const x of facts) {
+      const where = `${n.station} ${n.target_date} ${x.tier}`;
+      assert.equal(x.warned, n.forecast.warned_tiers.includes(names[x.tier]), `${where} warned flag`);
+      assert.equal(x.warned, x.pct >= 30, `${where} percentage vs warned`);
+      assert.equal(x.happened, n.observed_min_c <= x.threshold, `${where} happened vs observed`);
+      assert.equal(x.observed, n.observed_min_c);
+      // the verdict word is exactly what warned and happened imply
+      const word = x.warned ? (x.happened ? "hit" : "false_alarm") : (x.happened ? "miss" : "correct_none");
+      assert.equal(x.word, word, `${where} verdict`);
+    }
+  }
+  const n14 = Lib.findNight(seed.replay.nights, "churu", "2023-01-14");
+  const f14 = Lib.levelFacts(n14);
+  assert.deepEqual(f14.map((x) => x.word), ["hit", "miss", "miss"]);
+  assert.equal(f14[1].pct, 11); // frost possible: not warned, 11%
+});
+
+test("the replay row strings exist in en, hi and gu with their placeholders", () => {
+  const need = { rn_warned_yes: ["{pct}"], rn_warned_no: ["{pct}"], rn_happened_yes: ["{observed}"], rn_happened_no: ["{observed}"] };
+  for (const lang of ["en", "hi", "gu"]) {
+    for (const [k, phs] of Object.entries(need)) {
+      assert.ok(S[lang][k], `${lang}.${k}`);
+      for (const ph of phs) assert.ok(S[lang][k].includes(ph), `${lang}.${k} ${ph}`);
+    }
+  }
+});

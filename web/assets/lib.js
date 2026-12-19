@@ -140,6 +140,17 @@
     return { warned_tier: tier, median_c: n.forecast.median_c, interval_80_c: n.forecast.interval_80_c, probabilities: n.forecast.probabilities };
   }
 
+  // Per level facts for one replay night, from the row only: was it warned (and the shared percentage), and did it
+  // happen (observed lowest temperature at or below the level's threshold).
+  function levelFacts(n) {
+    return TRIGGER_TIERS.map(function (x) {
+      var name = Object.keys(TIER_OF_NAME).filter(function (k) { return TIER_OF_NAME[k] === x[0]; })[0];
+      var word = outcomeWord(n.outcome[name]);
+      return { tier: x[0], threshold: x[1], word: word, warned: word === "hit" || word === "false_alarm",
+               happened: word === "hit" || word === "miss", pct: pct(n.forecast.probabilities[x[0]]), observed: n.observed_min_c };
+    });
+  }
+
   // What a map marker shows. Only a current forecast gets a tier colour and shape;
   // stale, missing and not-yet-loaded places are drawn grey and say so.
   function mapMarker(entry) {
@@ -165,7 +176,7 @@
     };
   }
 
-  return { replayItem: replayItem, strengths: strengths, mapLayout: mapLayout, mapMarker: mapMarker, TIER_OF_NAME: TIER_OF_NAME, sortNights: sortNights, findNight: findNight, shortDate: shortDate, TIERS: TIERS, TIER_STYLE: TIER_STYLE, TRIGGER_TIERS: TRIGGER_TIERS, STATIONS: STATIONS,
+  return { levelFacts: levelFacts, replayItem: replayItem, strengths: strengths, mapLayout: mapLayout, mapMarker: mapMarker, TIER_OF_NAME: TIER_OF_NAME, sortNights: sortNights, findNight: findNight, shortDate: shortDate, TIERS: TIERS, TIER_STYLE: TIER_STYLE, TRIGGER_TIERS: TRIGGER_TIERS, STATIONS: STATIONS,
            WARM_NOTE_STATIONS: WARM_NOTE_STATIONS, SCALE: SCALE, viewState: viewState,
            evidenceTier: evidenceTier, pct: pct, fmtTemp: fmtTemp, fmtDate: fmtDate, fmtIssued: fmtIssued,
            scalePct: scalePct, fill: fill, evidenceSentence: evidenceSentence, reached: reached,

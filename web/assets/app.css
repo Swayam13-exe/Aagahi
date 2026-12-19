@@ -375,7 +375,12 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
 .outs li { display: flex; align-items: flex-start; }
 .outs .out-body { display: block; min-width: 0; }
 .outs .ico { flex: none; }
-.rn-outs li { flex: 1; align-items: center; margin-top: 0; font-size: 1.05rem; color: var(--text); }
+.rn-outs li { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: var(--s2); margin-top: 0; padding: var(--s3) var(--s4); color: var(--text); }
+.rn-outs .lv-head { margin: 0; display: flex; align-items: center; font-size: 1.15rem; }
+.rn-outs .lv-head strong { margin-right: .35em; }
+.rn-outs .lv-chips { margin: 0; display: flex; gap: var(--s2); }
+.rn-outs .fact { flex: 1 1 0; min-width: 0; background: rgba(255, 255, 255, .7); border: 1px solid rgba(26, 32, 51, .25); border-radius: var(--r-sm); padding: 6px var(--s3); display: flex; align-items: center; justify-content: center; font-size: .9rem; font-weight: 600; color: var(--ink); text-align: center; }
+.rn-outs .lv-line { margin: 0; font-size: .88rem; color: var(--text-soft); }
 .rn-card > .summary { height: 100%; }
 @media (min-width: 1000px) {
   .rn-banner { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); }

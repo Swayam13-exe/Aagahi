@@ -461,6 +461,16 @@
         ' <span class="small">(' + esc(t("out_" + word + "_long")) + ")</span></span></li>";
     }).join("");
   }
+  // The replay card's hit/miss rows: verdict, two fact chips (warned / happened), one plain line. Replay data only.
+  function levelRows(n) {
+    return L.levelFacts(n).map(function (x) {
+      var w = esc(f(x.warned ? "rn_warned_yes" : "rn_warned_no", { pct: x.pct })),
+          h = esc(f(x.happened ? "rn_happened_yes" : "rn_happened_no", { observed: L.fmtTemp(x.observed) }));
+      return '<li style="' + style(x.tier) + '" class="out ' + x.word + '"><p class="lv-head"><span class="ico" aria-hidden="true">' + ICON[x.word] + "</span>" +
+        glyph(x.tier) + "<strong>" + esc(t("tier_" + x.tier)) + ":</strong> " + esc(t("out_" + x.word)) + '</p><p class="lv-chips"><span class="fact">' + w +
+        '</span><span class="fact">' + h + '</span></p><p class="lv-line">' + esc(t("out_" + x.word + "_long")) + "</p></li>";
+    }).join("");
+  }
   function nightHref(n) { return "#/replay/night/" + n.station + "/" + n.target_date; }
   function nightCard(n) {
     var rows = outcomeRows(n);
@@ -557,7 +567,7 @@
         '<p class="eyebrow">' + esc(t("rn_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
         '<div class="rn-banner" role="note"><p class="rn-text"><strong>' + esc(f("rn_banner", { date: longDate(date), place: t("st_" + station) })) + "</strong></p>" +
         '<p class="rn-obs"><span class="rn-obs-l">' + esc(t("rn_observed_label")) + '</span><span class="rn-obs-v">' + esc(L.fmtTemp(n.observed_min_c)) + " \u00B0C</span></p></div>" +
-        '<div class="rn-grid"><ul class="outs rn-outs">' + outcomeRows(n) + "</ul>" +
+        '<div class="rn-grid"><ul class="outs rn-outs">' + levelRows(n) + "</ul>" +
         '<div class="rn-card">' + summaryHtml(item, false, true) + "</div></div></div></section>";
       window.scrollTo(0, 0);
     }).catch(function () {
