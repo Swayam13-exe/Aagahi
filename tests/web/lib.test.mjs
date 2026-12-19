@@ -49,6 +49,8 @@ test("a stale or missing forecast is never treated as current", () => {
   assert.equal(Lib.viewState({ status: "ok", freshness: "current" }, 200), "current");
   assert.equal(Lib.viewState({ status: "stale", freshness: "current" }, 200), "stale");
   assert.equal(Lib.viewState({ status: "ok", freshness: "stale" }, 200), "stale");
+  assert.equal(Lib.viewState({ status: "ok", freshness: "past" }, 200), "past");
+  assert.equal(Lib.viewState({ status: "stale", freshness: "past" }, 200), "stale");
   assert.equal(Lib.viewState({ status: "ok" }, 200), "stale"); // no freshness field: do not assume fresh
   assert.equal(Lib.viewState({ error: "no forecast issued yet" }, 404), "missing");
   assert.equal(Lib.viewState(null, 200), "missing");
@@ -127,6 +129,9 @@ test("a map marker shows a tier only for a current forecast", () => {
   assert.equal(Lib.mapMarker({ status: 200, item: { ...item, status: "stale", freshness: "stale" } }).kind, "stale");
   assert.equal(Lib.mapMarker({ status: 404, item: { error: "none" } }).kind, "missing");
   assert.equal(Lib.mapMarker(undefined).kind, "loading");
+  const past = Lib.mapMarker({ status: 200, item: { ...item, freshness: "past" } });
+  assert.equal(past.kind, "past");
+  assert.equal(past.tier, undefined); // "past" never renders a tier as current
   for (const k of ["stale", "missing", "loading"]) assert.equal(Lib.mapMarker(k === "loading" ? null : { status: k === "missing" ? 404 : 200, item: { status: "stale", freshness: "stale" } }).tier, undefined);
 });
 

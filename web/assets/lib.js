@@ -23,8 +23,9 @@
   // What to show for a forecast response. A stale or missing forecast must never be shown as fresh.
   function viewState(item, httpStatus) {
     if (httpStatus === 404 || !item || item.error) return "missing";
-    if (item.status === "stale" || item.freshness !== "current") return "stale";
-    return "current";
+    if (item.status === "stale") return "stale";
+    if (item.freshness === "current" || item.freshness === "past") return item.freshness;
+    return "stale"; // "stale", or no freshness field: never assume fresh
   }
 
   // The tier whose evidence we describe: the warned tier, or Watch on a Safe night.

@@ -18,6 +18,7 @@ body[data-tier="safe"]           { --sky-top: #0E2150; --sky-bot: #1F3F74; --glo
 body[data-tier="watch"]          { --sky-top: #191C46; --sky-bot: #33335F; --glow: 217, 161, 74; }
 body[data-tier="frost_possible"] { --sky-top: #120F38; --sky-bot: #2A1E55; --glow: 224, 113, 58; }
 body[data-tier="frost_likely"]   { --sky-top: #0A0824; --sky-bot: #22164A; --glow: 176, 80, 138; }
+body[data-tier="past"]           { --sky-top: #1A2A44; --sky-bot: #38577F; --glow: 150, 190, 230; }
 body[data-tier="stale"]          { --sky-top: #1B2130; --sky-bot: #323B4E; --glow: 138, 147, 166; }
 
 * { box-sizing: border-box; }
@@ -101,6 +102,7 @@ a { color: var(--ink); }
 .map .stn:focus-visible .foc { opacity: 1; }
 .map .stn:hover .disc { fill: #fff; }
 .map .shape { stroke: var(--ink); stroke-width: 1.2; }
+.map .past { fill: #DCE8F5; stroke: #5A7599; stroke-width: 1.5; }
 .map .grey { fill: #B7BFCE; stroke: #59627A; stroke-width: 1.5; stroke-dasharray: 3 2; }
 .mapkey { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) 5px; }
 .mapkey li { background: var(--frost); color: var(--text); border-radius: 999px; padding: 1px 8px; font-size: .82rem; font-weight: 600; white-space: nowrap; }
@@ -165,6 +167,8 @@ details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: 
 
 .alert { border: 2px solid var(--ink); background: #FFE7A3; padding: var(--s4) var(--s5); border-radius: var(--r); color: var(--text); }
 .alert h2 { color: var(--ink); }
+.info { border: 1px solid #5A7599; background: #E8F0FA; padding: var(--s4) var(--s5); border-radius: var(--r); color: var(--text); }
+.info p { margin: 0; }
 .skeleton { height: 9rem; border-radius: var(--r); background: rgba(255, 255, 255, .12); }
 .body .skeleton { background: var(--muted); }
 .ghost { opacity: .75; }

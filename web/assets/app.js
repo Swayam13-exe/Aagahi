@@ -139,10 +139,11 @@
       return '<rect class="shape" x="-7" y="-7" width="14" height="14" fill="' + c + '"/>';
     }
     if (kind === "loading") return '<circle r="4" fill="#B7BFCE"/>';
+    if (kind === "past") return '<circle class="past" r="7.5"/>';
     return '<circle class="grey" r="8.5"/><path d="M-4 0h8" stroke="#2A3145" stroke-width="2"/>';
   }
   function markerWord(m) {
-    return m.kind === "tier" ? t("tier_" + m.tier) : m.kind === "stale" ? t("map_out") : m.kind === "missing" ? t("map_none") : t("map_loading");
+    return m.kind === "tier" ? t("tier_" + m.tier) : m.kind === "past" ? t("map_waiting") : m.kind === "stale" ? t("map_out") : m.kind === "missing" ? t("map_none") : t("map_loading");
   }
   // Label side per place, chosen so names never overlap (Bikaner sits just west of Churu).
   var LABEL_LEFT = ["bikaner"];
@@ -151,7 +152,7 @@
     locations.stations.forEach(function (s) { byId[s.id] = s; });
     var list = L.STATIONS.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id]; });
     var lay = L.mapLayout(list, 380, 0.45), W = lay.w, H = lay.h;
-    var s = '<svg class="map" viewBox="-36 -24 ' + (W + 112) + " " + (H + 50) + '" aria-hidden="false" role="radiogroup" aria-label="' + esc(t("map_title")) + '">';
+    var s = '<svg class="map" viewBox="-36 -24 ' + (W + 165) + " " + (H + 50) + '" aria-hidden="false" role="radiogroup" aria-label="' + esc(t("map_title")) + '">';
     lay.grid.lats.forEach(function (a) {
       var y = lay.y(a);
       s += '<line class="grat" x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text class="gl" x="-6" y="' + (y + 4) + '" text-anchor="end">' + a + "\u00B0N</text>";
@@ -176,7 +177,7 @@
   function mapKey() {
     return '<ul class="mapkey" aria-label="' + esc(t("map_key")) + '">' + L.TIERS.map(function (x) {
       return '<li style="' + style(x) + '">' + glyph(x) + esc(t("tier_" + x)) + "</li>";
-    }).join("") + '<li><span aria-hidden="true" style="color:#59627A;margin-right:4px">\u25CC</span>' + esc(t("map_out")) + "</li></ul>";
+    }).join("") + '<li><span aria-hidden="true" style="color:#59627A;margin-right:4px">\u25CC</span>' + esc(t("map_out")) + '</li><li><span aria-hidden="true" style="color:#5A7599;margin-right:4px">\u25CB</span>' + esc(t("map_waiting")) + "</li></ul>";
   }
   function mapCardHtml() {
     return '<section class="mapcard" aria-labelledby="map-h"><h2 id="map-h">' + esc(t("map_title")) + '</h2><p class="hint">' + esc(t("map_hint")) + "</p>" +
@@ -326,6 +327,11 @@
     if (kind === "missing") {
       return '<div class="alert fade" role="alert"><h2>' + esc(t("missing_title")) + "</h2><p>" + esc(f("missing_body", { station: name })) + "</p></div>";
     }
+    if (kind === "past") {
+      return '<div class="stack fade"><div class="info" role="status"><p>' + esc(f("past_banner", { date: L.fmtDate(item.forecast_date, months) })) + "</p></div>" +
+        '<details class="card"><summary>' + esc(t("past_show")) + '</summary><p><span class="label untested">' + esc(t("past_label")) +
+        '</span></p><div class="ghost">' + ghostHtml(item) + "</div></details></div>";
+    }
     return '<div class="stack fade"><div class="alert" role="alert"><h2>' + esc(t("stale_title")) + "</h2><p>" +
       esc(f("stale_body", { station: name, issued: L.fmtIssued(item.issued_at, months), date: L.fmtDate(item.forecast_date, months) })) + "</p>" +
       (item.freshness_note ? '<p class="small" style="margin-top:6px">' + esc(item.freshness_note) + "</p>" : "") + "</div>" +
@@ -358,7 +364,7 @@
     getForecast(station).then(function (res) {
       if (token !== state.token) return;
       var kind = L.viewState(res.item, res.status), item = res.item;
-      document.body.setAttribute("data-tier", kind === "current" ? item.warned_tier : "stale");
+      document.body.setAttribute("data-tier", kind === "current" ? item.warned_tier : kind === "past" ? "past" : "stale");
       seedBanner(res.seed);
       if (kind === "current") main.innerHTML = heroHtml(station, metaLine(item), summaryHtml(item, res.seed)) + detailsHtml(item);
       else main.innerHTML = heroHtml(station, "", problemHtml(kind, item, station)) + '<div class="wrap body">' + footNotes() + "</div>";

@@ -2,6 +2,7 @@
 
 import base64
 import importlib.util
+import json
 import os
 import sys
 from datetime import datetime, timezone
@@ -153,27 +154,50 @@ def _ist(day, h, m=0):
     return datetime(2026, 12, day, h, m, tzinfo=timezone(timedelta(hours=5, minutes=30)))
 
 
-def test_forecast_is_current_until_09_ist_on_its_target_date():
+def test_four_freshness_states_across_the_day():
     module = _module()
     item = {"location": "churu", "forecast_date": "2026-12-20", "status": "ok"}
-    assert module.freshness(item, _ist(19, 20, 0)) == "current"  # 20:00 the evening before
-    assert module.freshness(item, _ist(20, 2, 0)) == "current"   # 02:00 on the target date, hours before dawn
-    assert module.freshness(item, _ist(20, 8, 59)) == "current"
-    assert module.freshness(item, _ist(20, 9, 0)) == "stale"     # the morning it was for is over
-    assert module.freshness(item, _ist(20, 10, 0)) == "stale"
-    assert module.freshness(item, _ist(21, 3, 0)) == "stale"     # a missed run is never shown as current
+    cases = [(_ist(19, 20, 0), "current"),   # evening before
+             (_ist(20, 2, 0), "current"),
+             (_ist(20, 8, 59), "current"),
+             (_ist(20, 9, 0), "past"),       # the morning it was for is over; expected gap
+             (_ist(20, 14, 0), "past"),
+             (_ist(20, 18, 29), "past"),     # tonight's run is not yet due
+             (_ist(20, 18, 31), "stale")]    # run missed: no item for the 21st
+    for when, want in cases:
+        assert module.freshness(item, when) == want, when
 
 
-def test_missing_and_stored_stale_items_are_never_current():
+def test_missing_and_stored_stale_items_are_never_current_or_past():
     module = _module()
     assert module.freshness(None, _ist(20, 2, 0)) == "none"
+    assert module.freshness(None, _ist(20, 14, 0)) == "none"
     item = {"location": "churu", "forecast_date": "2026-12-20", "status": "stale"}
-    assert module.freshness(item, _ist(19, 20, 0)) == "stale"    # the nightly run marked it stale
+    for when in (_ist(19, 20, 0), _ist(20, 2, 0), _ist(20, 14, 0)):
+        assert module.freshness(item, when) == "stale"
 
 
-def test_health_tracks_the_nightly_run_not_the_time_of_day():
+def test_notes_say_what_each_state_means():
     module = _module()
-    today = {"location": "churu", "forecast_date": "2026-12-20", "status": "ok"}
-    assert module.run_complete(today, _ist(20, 10, 0)) is True     # daytime: the run for the 20th happened
-    assert module.run_complete(today, _ist(20, 18, 31)) is False   # after 18:30 the 21st's forecast is due
-    assert module.run_complete(None, _ist(20, 10, 0)) is False
+    item = {"forecast_date": "2026-12-19"}
+    past = module.freshness_note(item, "past")
+    assert "morning of 19 December" in past and "18:00 IST" in past
+    assert "did not complete" in module.freshness_note(item, "stale")
+    assert module.freshness_note(item, "current") is None and module.freshness_note(None, "none") is None
+
+
+def test_health_is_ok_for_current_and_past_but_degraded_for_stale_or_none(monkeypatch):
+    module = _module()
+    monkeypatch.setattr(module, "_load", lambda name: {"churu": {}, "bikaner": {}})
+    real = module.freshness
+
+    def run(items, now):
+        monkeypatch.setattr(module, "latest", lambda st: items[st])
+        monkeypatch.setattr(module, "freshness", lambda it, n=None: real(it, now))
+        return json.loads(module.health()["body"])["status"]
+    ok = {"forecast_date": "2026-12-20", "issued_at": "x", "status": "ok"}
+    both = {"churu": ok, "bikaner": ok}
+    assert run(both, _ist(20, 10, 0)) == "ok"           # past: expected
+    assert run(both, _ist(20, 3, 0)) == "ok"            # current
+    assert run(both, _ist(20, 18, 31)) == "degraded"    # stale: run missed
+    assert run({"churu": ok, "bikaner": None}, _ist(20, 10, 0)) == "degraded"

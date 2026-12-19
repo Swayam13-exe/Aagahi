@@ -80,22 +80,31 @@ CURRENT_UNTIL_HOUR_IST = 9  # a forecast is for the dawn of its target date; aft
 
 
 def freshness(item, now=None):
-    """'none', 'stale' or 'current'. A forecast is current from when it is issued (18:00 IST the evening
-    before) until 09:00 IST on its target date, and stale after that. A stored item marked stale by the
-    nightly run is stale at any time."""
+    """'current', 'past', 'stale' or 'none'.
+    current: from issue (18:00 IST the evening before) until 09:00 IST on the target date.
+    past:    the target morning has gone and tonight's run is not yet due (before 18:30 IST). An expected gap.
+    stale:   the nightly run was missed (after 18:30 IST there is no item for the next target date), or the
+             stored item is marked stale. This is a failure.
+    none:    no item at all."""
     if item is None:
         return "none"
+    if item.get("status") == "stale":
+        return "stale"
     now = (now or datetime.now(timezone.utc)).astimezone(IST)
     ends = datetime.fromisoformat(item["forecast_date"]).replace(hour=CURRENT_UNTIL_HOUR_IST, tzinfo=IST)
-    if item.get("status") == "stale" or now >= ends:
-        return "stale"
-    return "current"
+    if now < ends:
+        return "current"
+    return "past" if item["forecast_date"] >= expected_target(now).isoformat() else "stale"
 
 
-def run_complete(item, now=None):
-    """Did the nightly run happen? The newest item must be for the date expected at this time (18:00 IST
-    issue plus 30 minutes of grace). This is what /health reports; it does not change during the day."""
-    return item is not None and item.get("status") != "stale" and item["forecast_date"] >= expected_target(now).isoformat()
+def freshness_note(item, state):
+    if state == "past":
+        d = datetime.fromisoformat(item["forecast_date"])
+        return (f"This forecast was for the morning of {d.day} {d.strftime('%B')}. "
+                "Tonight's forecast arrives at about 18:00 IST.")
+    if state == "stale":
+        return "This forecast is out of date: the latest nightly run did not complete. Do not rely on it."
+    return None
 
 
 def locations():
@@ -114,8 +123,7 @@ def forecast(station):
         return respond({"error": "no forecast issued yet", "station": station}, 404)
     item.pop("expires_at", None)
     state = freshness(item)
-    note = ("This forecast is out of date: the latest nightly run did not complete. Do not rely on it."
-            if state == "stale" else None)
+    note = freshness_note(item, state)
     links = {lang: "/" + key for lang, key in item.get("audio", {}).items()}  # same origin: /audio/{sha256}.mp3
     return respond({**item, "audio_urls": links, "freshness": state, "freshness_note": note})
 
@@ -125,10 +133,9 @@ def health():
     for station in _load("stations.json"):
         item = latest(station)
         rows[station] = {"forecast_date": item and item["forecast_date"], "issued_at": item and item["issued_at"],
-                         "status": item and item["status"], "freshness": freshness(item),
-                         "run_complete": run_complete(item)}
-    # Health is about the nightly run, not the time of day: by day a forecast is correctly "stale".
-    ok = all(r["run_complete"] for r in rows.values())
+                         "status": item and item["status"], "freshness": freshness(item)}
+    # "past" is an expected gap (morning over, tonight's run not yet due). Only stale or none is a failure.
+    ok = all(r["freshness"] in ("current", "past") for r in rows.values())
     return respond({"status": "ok" if ok else "degraded", "expected_target_date": expected_target().isoformat(),
                     "stations": rows})
 
