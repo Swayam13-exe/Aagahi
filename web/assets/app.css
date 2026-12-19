@@ -359,3 +359,14 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
 @media (min-width: 640px) { .dgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .dgrid .band { max-width: 440px; margin-left: auto; margin-right: auto; }
 .tile .lv .g { margin-right: 6px; }
+
+/* Replay night as a forecast card: always framed as a past night, never as Tonight. */
+.night-act { margin-top: var(--s3); }
+.night-act .btn { display: inline-flex; align-items: center; text-decoration: none; }
+.backlink { color: var(--on-sky); font-weight: 600; }
+.rn-hero { padding-bottom: 112px; }
+.rn-grid { display: grid; gap: var(--s5); margin-top: var(--s4); align-items: start; }
+.rn-banner { background: #E8F0FA; color: var(--text); border: 3px solid var(--ink); border-radius: var(--r); padding: var(--s4) var(--s5); }
+.rn-banner > p:first-child { font-size: 1.15rem; line-height: 1.4; color: var(--ink); }
+.rn-obs { font-family: var(--display); font-stretch: 90%; font-weight: 700; font-size: 1.4rem; color: var(--ink); margin-top: var(--s3); }
+@media (min-width: 1000px) { .rn-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); } .rn-side { position: sticky; top: var(--s4); } }

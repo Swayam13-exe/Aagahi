@@ -185,3 +185,31 @@ test("the page head has a static title, icons and share text", async () => {
   const app = fs.readFileSync(new URL("../../web/assets/app.js", import.meta.url), "utf-8");
   assert.ok(!/document\.title\s*=/.test(app), "the app does not change the title");
 });
+
+test("a replay night renders as a forecast card from its own row only", () => {
+  const seed = JSON.parse(readFileSync(new URL("../../web/assets/seed.json", import.meta.url), "utf8"));
+  const n17 = Lib.findNight(seed.replay.nights, "churu", "2023-01-17");
+  const item = Lib.replayItem(n17);
+  assert.deepEqual(Object.keys(item).sort(), ["interval_80_c", "median_c", "probabilities", "warned_tier"]);
+  assert.equal(item.median_c, n17.forecast.median_c);
+  assert.deepEqual(item.interval_80_c, n17.forecast.interval_80_c);
+  assert.deepEqual(item.probabilities, n17.forecast.probabilities);
+  assert.equal(item.warned_tier, "frost_likely"); // all three levels warned: the highest is shown
+  // every night: the tier is the highest one it warned, or safe when none; nothing is added
+  for (const n of seed.replay.nights) {
+    const it = Lib.replayItem(n), names = n.forecast.warned_tiers;
+    assert.equal(it.warned_tier, names.length ? Lib.TIER_OF_NAME[names[names.length - 1]] : "safe", `${n.station} ${n.target_date}`);
+    assert.equal(it.audio, undefined);
+    assert.equal(it.advisory, undefined);
+  }
+  assert.equal(Lib.replayItem({ forecast: { median_c: 9, interval_80_c: [7, 11], probabilities: { watch: 0.1, frost_possible: 0, frost_likely: 0 }, warned_tiers: [] } }).warned_tier, "safe");
+});
+
+test("the replay card strings exist in en, hi and gu and say it is not live", () => {
+  for (const lang of ["en", "hi", "gu"]) {
+    for (const k of ["rn_btn", "rn_back", "rn_eyebrow", "rn_banner", "rn_observed", "rn_missing"]) assert.ok(S[lang][k], `${lang}.${k}`);
+    for (const ph of ["{date}", "{place}"]) assert.ok(S[lang].rn_banner.includes(ph), `${lang} banner ${ph}`);
+    assert.ok(S[lang].rn_observed.includes("{observed}"));
+  }
+  assert.match(S.en.rn_banner, /Not a live forecast\./);
+});

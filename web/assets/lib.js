@@ -126,6 +126,14 @@
     return { w: width, h: height, points: points, grid: grid, x: x, y: y, pxPerKm: unit / 111.2 };
   }
 
+  // A replay night as the fields the Tonight summary card reads. Only what the replay row really holds:
+  // the median, the 80% range, the per-level probabilities and the tiers warned. The tier shown is the highest warned.
+  function replayItem(n) {
+    var warned = (n.forecast.warned_tiers || []).map(function (x) { return TIER_OF_NAME[x]; }).filter(Boolean);
+    var tier = warned.length ? warned.reduce(function (a, b) { return TIERS.indexOf(b) > TIERS.indexOf(a) ? b : a; }) : "safe";
+    return { warned_tier: tier, median_c: n.forecast.median_c, interval_80_c: n.forecast.interval_80_c, probabilities: n.forecast.probabilities };
+  }
+
   // What a map marker shows. Only a current forecast gets a tier colour and shape;
   // stale, missing and not-yet-loaded places are drawn grey and say so.
   function mapMarker(entry) {
@@ -151,7 +159,7 @@
     };
   }
 
-  return { strengths: strengths, mapLayout: mapLayout, mapMarker: mapMarker, TIER_OF_NAME: TIER_OF_NAME, sortNights: sortNights, findNight: findNight, shortDate: shortDate, TIERS: TIERS, TIER_STYLE: TIER_STYLE, TRIGGER_TIERS: TRIGGER_TIERS, STATIONS: STATIONS,
+  return { replayItem: replayItem, strengths: strengths, mapLayout: mapLayout, mapMarker: mapMarker, TIER_OF_NAME: TIER_OF_NAME, sortNights: sortNights, findNight: findNight, shortDate: shortDate, TIERS: TIERS, TIER_STYLE: TIER_STYLE, TRIGGER_TIERS: TRIGGER_TIERS, STATIONS: STATIONS,
            WARM_NOTE_STATIONS: WARM_NOTE_STATIONS, SCALE: SCALE, viewState: viewState,
            evidenceTier: evidenceTier, pct: pct, fmtTemp: fmtTemp, fmtDate: fmtDate, fmtIssued: fmtIssued,
            scalePct: scalePct, fill: fill, evidenceSentence: evidenceSentence, reached: reached,

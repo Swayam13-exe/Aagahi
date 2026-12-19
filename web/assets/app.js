@@ -287,15 +287,15 @@
     return h;
   }
 
-  function summaryHtml(item, seed) {
+  function summaryHtml(item, seed, replay) {
     return '<section class="card summary fade" aria-labelledby="tier-h">' +
       (seed ? '<p style="margin-bottom:12px"><span class="label untested">' + esc(t("sample_label")) + "</span></p>" : "") +
       tierBlock(item) +
       '<div class="sum-grid"><div>' + tempBlock(item) + '</div><div><p class="kicker">' + esc(t("action_title")) + '</p><p class="action" lang="' + state.lang + '">' +
       esc(t("action_" + item.warned_tier)) + "</p></div></div>" +
       '<div class="sum-chances"><p class="kicker">' + esc(t("chances_title")) + "</p>" + chancesHtml(item) + "</div>" +
-      audioHtml(item) +
-      '<div class="sum-foot">' + evidenceLine(item) + '<p class="airline">' + esc(t("air_line")) + "</p></div></section>";
+      (replay ? "" : audioHtml(item)) +
+      '<div class="sum-foot">' + (replay ? "" : evidenceLine(item)) + '<p class="airline">' + esc(t("air_line")) + "</p></div></section>";
   }
 
   // Lower on the page: what the labels mean and the other levels at this place (no counts repeated).
@@ -453,19 +453,23 @@
       parts.map(function (x) { return "<p style=\"margin-top:.5rem\">" + esc(x) + "</p>"; }).join("") + "</section>";
   }
 
-  function nightCard(n) {
-    var rows = Object.keys(L.TIER_OF_NAME).map(function (name) {
+  function outcomeRows(n) {
+    return Object.keys(L.TIER_OF_NAME).map(function (name) {
       var tier = L.TIER_OF_NAME[name], word = L.outcomeWord(n.outcome[name]);
       return '<li style="' + style(tier) + '" class="out ' + word + '"><span class="ico" aria-hidden="true">' + ICON[word] + "</span> " +
         glyph(tier) + "<strong>" + esc(t("tier_" + tier)) + ":</strong> " + esc(t("out_" + word)) +
         ' <span class="small">(' + esc(t("out_" + word + "_long")) + ")</span></li>";
     }).join("");
+  }
+  function nightHref(n) { return "#/replay/night/" + n.station + "/" + n.target_date; }
+  function nightCard(n) {
+    var rows = outcomeRows(n);
     var fold = n.evaluation === "lowo" ? S.en.ev_held : S.en.ev_final;
     return '<article class="card night"><h3>' + esc(t("st_" + n.station)) + " \u00B7 " + esc(longDate(n.target_date)) + "</h3>" +
       '<p class="small" lang="en">' + esc(n.why) + (n.why.indexOf("(" + fold + ")") >= 0 ? "" : " (" + esc(fold) + ")") + "</p>" +
       "<p>" + esc(f("night_forecast", { median: L.fmtTemp(n.forecast.median_c), low: L.fmtTemp(n.forecast.interval_80_c[0]), high: L.fmtTemp(n.forecast.interval_80_c[1]) })) + "</p>" +
       "<p><strong>" + esc(f("night_observed", { observed: L.fmtTemp(n.observed_min_c) })) + "</strong></p>" +
-      '<ul class="outs">' + rows + "</ul></article>";
+      '<ul class="outs">' + rows + '</ul><p class="night-act"><a class="btn alt" href="' + esc(nightHref(n)) + '">' + esc(t("rn_btn")) + "</a></p></article>";
   }
 
   function legendHtml() {
@@ -530,6 +534,34 @@
     }).catch(function () {
       if (token !== state.token) return;
       main.innerHTML = head + '<div class="wrap body">' + retryHtml("replay_error_title") + "</div>";
+    });
+  }
+
+  // One replay night as a forecast card, filled only from that night's replay row. Not Tonight: it carries its own banner.
+  function renderNight(station, date) {
+    var token = ++state.token, main = $("main");
+    setBanner("");
+    main.innerHTML = '<div class="wrap body"><div class="skeleton" role="status" aria-label="' + esc(t("replay_loading")) + '"></div></div>';
+    loadReplay().then(function (res) {
+      if (token !== state.token) return;
+      var n = L.findNight(res.data.nights, station, date);
+      seedBanner(res.seed);
+      if (!n) {
+        document.body.setAttribute("data-tier", "none");
+        main.innerHTML = '<div class="wrap body"><p>' + esc(t("rn_missing")) + '</p><p><a class="btn alt" href="#/replay">' + esc(t("rn_back")) + "</a></p></div>";
+        return;
+      }
+      var item = L.replayItem(n);
+      document.body.setAttribute("data-tier", item.warned_tier);
+      main.innerHTML = '<section class="hero rn-hero">' + horizonSvg() + '<div class="wrap"><p><a class="backlink" href="#/replay">\u2190 ' + esc(t("rn_back")) + "</a></p>" +
+        '<p class="eyebrow">' + esc(t("rn_eyebrow")) + '</p><h1 class="place">' + esc(t("st_" + station)) + "</h1>" +
+        '<div class="rn-grid"><div class="rn-side"><div class="rn-banner" role="note"><p><strong>' + esc(f("rn_banner", { date: longDate(date), place: t("st_" + station) })) + "</strong></p>" +
+        '<p class="rn-obs">' + esc(f("rn_observed", { observed: L.fmtTemp(n.observed_min_c) })) + '</p><ul class="outs">' + outcomeRows(n) + "</ul></div></div>" +
+        '<div class="rn-card">' + summaryHtml(item, false, true) + "</div></div></div></section>";
+      window.scrollTo(0, 0);
+    }).catch(function () {
+      if (token !== state.token) return;
+      main.innerHTML = '<div class="wrap body">' + retryHtml("replay_error_title") + "</div>";
     });
   }
 
@@ -722,13 +754,16 @@
     setChrome();
     if (state.audio) { state.audio.pause(); state.audio = null; }
     if (state.route === "tonight") renderTonight();
+    else if (state.route === "replay" && state.night) renderNight(state.night[0], state.night[1]);
     else if (state.route === "replay") renderReplay();
     else if (state.route === "accuracy") renderAccuracy();
     else renderAbout();
   }
   function route() {
     var r = (location.hash.replace(/^#\/?/, "") || "tonight");
-    state.route = pick(r, ROUTES, "tonight");
+    var m = /^replay\/night\/([a-z]+)\/(\d{4}-\d{2}-\d{2})$/.exec(r);
+    state.night = m && L.STATIONS.indexOf(m[1]) >= 0 ? [m[1], m[2]] : null;
+    state.route = pick(state.night ? "replay" : r, ROUTES, "tonight");
     render();
   }
 
