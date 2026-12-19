@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 
 from aagahi.config import IST_OFFSET, STATIONS, TIER_NAMES
-from aagahi.live.advisory import LANGUAGES, audio_key, compose, warned_tier
+from aagahi.live.advisory import LANGUAGES, audio_key, compose, display_percent, warned_tier
 from aagahi.live.features import MissingInputs, build_row
 from aagahi.live.openmeteo import fetch_live, same_grid
 
@@ -121,7 +121,7 @@ def alert(deps: Deps, station: str, item: dict) -> None:
     message = (f"{item['warned_tier_name']} at {name} for the morning of {item['forecast_date']}.\n"
                f"Forecast minimum air temperature {item['median_c']} C "
                f"(80% range {item['interval_80_c'][0]} to {item['interval_80_c'][1]} C); "
-               f"chance of this tier: {round(100 * float(probability))}%.\n\n"
+               f"chance of this tier: {display_percent(float(probability))}%.\n\n"
                f"{item['advisory']['en']}")
     deps.sns.publish(TopicArn=deps.topic_arn, Subject=f"Aagahi: {item['warned_tier_name']} at {name}"[:100],
                      Message=message)
