@@ -172,6 +172,9 @@ details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: 
 .skeleton { height: 9rem; border-radius: var(--r); background: rgba(255, 255, 255, .12); }
 .body .skeleton { background: var(--muted); }
 .ghost { opacity: .75; }
+.pastcard { background: #EEF1F6; }
+.pastcard h2 { font-size: 1.05rem; color: var(--text-soft); margin: 0 0 var(--s2); }
+.pastcard .ghost { opacity: .6; filter: grayscale(.75); }
 .ghost .tier { border-left-style: dashed; }
 
 /* page band for the other screens */
@@ -265,7 +268,6 @@ tr.grp th { background: var(--page); font-size: .82rem; color: var(--ink); }
   .trust-cap { font-size: .72rem; font-weight: 600; color: var(--on-sky-soft); margin-top: -.65em; background: var(--sky-top); padding: 0 6px; line-height: 1.2; transition: background-color .3s; }
   .hero { padding: var(--s5) 0 112px; }
   .hero-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 13fr); gap: var(--s5); align-items: stretch; }
-  .mapkey { flex-wrap: nowrap; }
   .mapcard { padding: var(--s4) var(--s4); }
   .hero-right { display: flex; flex-direction: column; }
   .hero-right > .summary { flex: 1; display: flex; flex-direction: column; }

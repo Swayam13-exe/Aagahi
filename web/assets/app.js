@@ -170,7 +170,7 @@
       var left = LABEL_LEFT.indexOf(st.id) >= 0, tx = left ? -24 : 24, anchor = left ? "end" : "start";
       s += '<g class="stn" transform="translate(' + p.x + " " + p.y + ')" role="radio" tabindex="0" aria-checked="' + on + '" data-station="' + st.id + '" aria-label="' +
         esc(t("st_" + st.id) + ": " + markerWord(m)) + '"><circle r="26" fill="transparent"/><circle class="foc" r="25"/><circle class="sel" r="21"/><circle class="disc" r="16"/>' + shapeSvg(m.kind, m.tier) +
-        '<text class="nm" x="' + tx + '" y="-2" text-anchor="' + anchor + '">' + esc(t("st_" + st.id)) + '</text><text class="st" x="' + tx + '" y="17" text-anchor="' + anchor + '">' + esc(markerWord(m)) + "</text></g>";
+        '<text class="nm" x="' + tx + '" y="' + (m.kind === "past" ? 6 : -2) + '" text-anchor="' + anchor + '">' + esc(t("st_" + st.id)) + '</text><text class="st" x="' + tx + '" y="17" text-anchor="' + anchor + '">' + (m.kind === "past" ? "" : esc(markerWord(m))) + "</text></g>";
     });
     return s + "</svg>";
   }
@@ -329,8 +329,8 @@
     }
     if (kind === "past") {
       return '<div class="stack fade"><div class="info" role="status"><p>' + esc(f("past_banner", { date: L.fmtDate(item.forecast_date, months) })) + "</p></div>" +
-        '<details class="card"><summary>' + esc(t("past_show")) + '</summary><p><span class="label untested">' + esc(t("past_label")) +
-        '</span></p><div class="ghost">' + ghostHtml(item) + "</div></details></div>";
+        '<section class="card pastcard" aria-labelledby="past-h"><h2 id="past-h">' + esc(f("past_head", { date: L.fmtDate(item.forecast_date, months) })) +
+        '</h2><p><span class="label untested">' + esc(t("past_label")) + '</span></p><div class="ghost">' + ghostHtml(item) + "</div></section></div>";
     }
     return '<div class="stack fade"><div class="alert" role="alert"><h2>' + esc(t("stale_title")) + "</h2><p>" +
       esc(f("stale_body", { station: name, issued: L.fmtIssued(item.issued_at, months), date: L.fmtDate(item.forecast_date, months) })) + "</p>" +
