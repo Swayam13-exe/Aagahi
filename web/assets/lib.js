@@ -131,13 +131,15 @@
   function strengths(metrics) {
     var b = metrics.primary.leave_one_winter_out.all_deployed, m = b.model, bc = b.bias_corrected, raw = b.raw_jma;
     var tiers = TRIGGER_TIERS.map(function (x) { return x[0]; });
-    var sum = function (block, key) { return tiers.reduce(function (acc, k) { return acc + block.tiers[k][key]; }, 0); };
     return {
       mae: { model: m.mae_c, bias: bc.mae_c, raw: raw.mae_c },
       brierBetter: tiers.filter(function (k) { return m.tiers[k].brier < bc.tiers[k].brier; }).length,
       brier: tiers.map(function (k) { return { tier: k, model: m.tiers[k].brier, bias: bc.tiers[k].brier }; }),
-      falseAlarms: { model: sum(m, "false_alarm_spells"), bias: sum(bc, "false_alarm_spells") },
-      caught: { model: sum(m, "spells_caught"), bias: sum(bc, "spells_caught"), spells: sum(m, "spells") }
+      // One level at a time: the counts are never added across levels.
+      levels: tiers.map(function (k) {
+        return { tier: k, spells: m.tiers[k].spells, caught: { model: m.tiers[k].spells_caught, bias: bc.tiers[k].spells_caught },
+                 falseAlarms: { model: m.tiers[k].false_alarm_spells, bias: bc.tiers[k].false_alarm_spells } };
+      })
     };
   }
 

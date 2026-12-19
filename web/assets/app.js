@@ -593,12 +593,22 @@
     function tile(label, value, sub, cls) {
       return '<div class="tile' + (cls ? " " + cls : "") + '"><p class="tl">' + esc(label) + '</p><p class="tv">' + esc(value) + '</p><p class="ts">' + esc(sub) + "</p></div>";
     }
-    var fewer = g.caught.model < g.caught.bias;
+    // A tile with one row per level (model vs bias-corrected JMA); numbers are per level, never summed.
+    function levelTile(label, pick, sub, cls) {
+      var rows = g.levels.map(function (lv) {
+        var c = pick(lv);
+        return '<li style="' + style(lv.tier) + '"><span>' + glyph(lv.tier) + esc(t("tier_" + lv.tier)) + '</span><strong>' + esc(f("well_pair", { a: c.model, b: c.bias })) + "</strong></li>";
+      }).join("");
+      return '<div class="tile' + (cls ? " " + cls : "") + '"><p class="tl">' + esc(label) + '</p><ul class="lv">' + rows + '</ul><p class="ts">' + esc(sub) + "</p></div>";
+    }
+    var fewerAll = g.levels.every(function (lv) { return lv.caught.model < lv.caught.bias; });
+    var fewerAny = g.levels.some(function (lv) { return lv.caught.model < lv.caught.bias; });
+    var caughtNote = fewerAll ? t("well_caught_fewer") : fewerAny ? t("well_caught_mixed") : t("well_caught_more");
     return '<section class="card" aria-labelledby="well-h"><h2 id="well-h">' + esc(t("well_title")) + '</h2><p class="small">' + esc(t("well_intro")) + '</p><div class="tiles">' +
       tile(t("well_mae"), num(g.mae.model, 2) + " \u00B0C", f("well_mae_sub", { bias: num(g.mae.bias, 2), raw: num(g.mae.raw, 2) })) +
       tile(t("well_brier"), f("well_levels", { n: g.brierBetter }), t("well_brier_sub")) +
-      tile(t("well_fa"), f("well_pair", { a: g.falseAlarms.model, b: g.falseAlarms.bias }), t("well_fa_sub")) +
-      tile(t("well_caught"), f("well_pair", { a: g.caught.model, b: g.caught.bias }), t(fewer ? "well_caught_fewer" : "well_caught_more"), fewer ? "cost" : "") +
+      levelTile(t("well_fa"), function (lv) { return lv.falseAlarms; }, t("well_scope")) +
+      levelTile(t("well_caught"), function (lv) { return lv.caught; }, t("well_scope") + " " + caughtNote, fewerAny ? "cost" : "") +
       "</div></section>";
   }
 

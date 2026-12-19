@@ -136,8 +136,19 @@ test("the 'What it does well' numbers come straight from the metrics", async () 
   const g = Lib.strengths(m), b = m.primary.leave_one_winter_out.all_deployed;
   assert.equal(g.mae.model, b.model.mae_c);
   assert.equal(g.mae.bias, b.bias_corrected.mae_c);
-  assert.equal(g.falseAlarms.model, ["watch", "frost_possible", "frost_likely"].reduce((a, k) => a + b.model.tiers[k].false_alarm_spells, 0));
-  assert.equal(g.caught.bias, ["watch", "frost_possible", "frost_likely"].reduce((a, k) => a + b.bias_corrected.tiers[k].spells_caught, 0));
+  // per level, one level at a time; no summed field exists
+  assert.equal(g.falseAlarms, undefined);
+  assert.equal(g.caught, undefined);
+  assert.deepEqual(g.levels.map((l) => l.tier), ["watch", "frost_possible", "frost_likely"]);
+  for (const l of g.levels) {
+    assert.equal(l.caught.model, b.model.tiers[l.tier].spells_caught);
+    assert.equal(l.caught.bias, b.bias_corrected.tiers[l.tier].spells_caught);
+    assert.equal(l.falseAlarms.model, b.model.tiers[l.tier].false_alarm_spells);
+    assert.equal(l.falseAlarms.bias, b.bias_corrected.tiers[l.tier].false_alarm_spells);
+  }
+  // the values shown on the screen (these equal model_results.md)
+  assert.deepEqual(g.levels.map((l) => [l.caught.model, l.caught.bias]), [[110, 118], [45, 52], [24, 30]]);
+  assert.deepEqual(g.levels.map((l) => [l.falseAlarms.model, l.falseAlarms.bias]), [[35, 104], [23, 57], [6, 41]]);
   assert.ok(g.brierBetter >= 0 && g.brierBetter <= 3);
 });
 

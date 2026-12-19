@@ -314,6 +314,10 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
 .tile .tl { font-size: .86rem; font-weight: 600; color: var(--text-soft); }
 .tile .tv { font-family: var(--display); font-stretch: 88%; font-weight: 700; font-size: 2.1rem; line-height: 1.15; color: var(--ink); margin-top: var(--s1); font-variant-numeric: tabular-nums; }
 .tile .ts { font-size: .86rem; color: var(--text); margin-top: var(--s1); }
+.tile .lv { list-style: none; margin: var(--s2) 0 0; padding: 0; }
+.tile .lv li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 6px 0; border-top: 1px solid var(--line); font-size: .95rem; }
+.tile .lv li:first-child { border-top: 0; }
+.tile .lv strong { font-family: var(--display); font-stretch: 88%; font-size: 1.25rem; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
 .tile.cost { background: #FCEDE4; border-color: #F0C9B4; border-left: 5px solid var(--accent); }
 .lead { font-size: 1.12rem; font-weight: 600; color: var(--ink); }
 .about .arch { max-width: 560px; display: block; margin: var(--s4) auto 0; }
@@ -339,3 +343,4 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
 .dcol { display: flex; flex-direction: column; gap: var(--s5); min-width: 0; }
 @media (min-width: 640px) { .dgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .dgrid .band { max-width: 440px; margin-left: auto; margin-right: auto; }
+.tile .lv .g { margin-right: 6px; }
