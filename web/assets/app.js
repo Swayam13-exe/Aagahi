@@ -147,12 +147,14 @@
   }
   // Label side per place, chosen so names never overlap (Bikaner sits just west of Churu).
   var LABEL_LEFT = ["bikaner"];
-  function mapSvg(locations) {
+  function mapSvg(locations, size) {
     var byId = {};
     locations.stations.forEach(function (s) { byId[s.id] = s; });
     var list = L.STATIONS.filter(function (id) { return byId[id]; }).map(function (id) { return byId[id]; });
-    var lay = L.mapLayout(list, 380, 0.45), W = lay.w, H = lay.h;
-    var s = '<svg class="map" viewBox="-36 -24 ' + (W + 165) + " " + (H + 50) + '" aria-hidden="false" role="radiogroup" aria-label="' + esc(t("map_title")) + '">';
+    // The plot fills the space the card gives the map; the schematic is re-projected to that aspect ratio.
+    var box = size || { w: 520, h: 420 }, W = Math.max(200, box.w - 40 - 90), H = Math.max(200, box.h - 24 - 30);
+    var lay = L.mapLayout(list, W, 0.45, H / W);
+    var s = '<svg class="map" viewBox="-40 -24 ' + box.w + " " + box.h + '" aria-hidden="false" role="radiogroup" aria-label="' + esc(t("map_title")) + '">';
     lay.grid.lats.forEach(function (a) {
       var y = lay.y(a);
       s += '<line class="grat" x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '"/><text class="gl" x="-6" y="' + (y + 4) + '" text-anchor="end">' + a + "\u00B0N</text>";
@@ -164,7 +166,7 @@
     var km = 100 * lay.pxPerKm;
     s += '<g transform="translate(' + (W - km - 4) + " " + (H - 14) + ')"><line class="scale" x1="0" x2="' + km.toFixed(1) + '" y1="0" y2="0"/><line class="scale" x1="0" x2="0" y1="-4" y2="4"/><line class="scale" x1="' + km.toFixed(1) +
       '" x2="' + km.toFixed(1) + '" y1="-4" y2="4"/><text class="gl" x="' + (km / 2).toFixed(1) + '" y="-7" text-anchor="middle">100 km</text></g>';
-    s += '<g transform="translate(-14 -14)"><path d="M0 -2L6 12L0 9L-6 12z" fill="#E2E7F5"/><text class="gl" y="26" text-anchor="middle">N</text></g>';
+    s += '<g transform="translate(16 -6)"><path d="M0 -2L6 12L0 9L-6 12z" fill="#E2E7F5"/><text class="gl" y="26" text-anchor="middle">N</text></g>';
     list.forEach(function (st) {
       var p = lay.points[st.id], m = L.mapMarker(state.cache[st.id]), on = st.id === state.station;
       var left = LABEL_LEFT.indexOf(st.id) >= 0, tx = left ? -24 : 24, anchor = left ? "end" : "start";
@@ -181,13 +183,28 @@
   }
   function mapCardHtml() {
     return '<section class="mapcard" aria-labelledby="map-h"><h2 id="map-h">' + esc(t("map_title")) + '</h2><p class="hint">' + esc(t("map_hint")) + "</p>" +
-      '<div id="map-slot"><div class="skeleton" style="height:22rem;margin-top:12px"></div></div>' + mapKey() + '<p class="note-map" style="margin-top:6px">' + esc(t("map_note")) + "</p></section>";
+      '<div id="map-slot"><div class="skeleton" style="height:100%;margin-top:12px"></div></div>' + mapKey() + '<p class="note-map" style="margin-top:6px">' + esc(t("map_note")) + "</p></section>";
+  }
+  var mapObs = null, mapObserved = null, mapSized = "";
+  function watchMap(slot) {
+    if (!window.ResizeObserver || mapObserved === slot) return;
+    if (mapObs) mapObs.disconnect();
+    mapObserved = slot;
+    mapObs = new window.ResizeObserver(function () {
+      var key = slot.clientWidth + "x" + slot.clientHeight;
+      if (key !== mapSized && slot.isConnected) drawMap();
+    });
+    mapObs.observe(slot);
   }
   function drawMap() {
     var slot = $("map-slot");
     if (!slot || !state.locations) return;
+    watchMap(slot);
+    mapSized = slot.clientWidth + "x" + slot.clientHeight;
     var focused = document.activeElement && document.activeElement.closest && document.activeElement.closest("#map-slot [data-station]");
-    slot.innerHTML = mapSvg(state.locations);
+    var w = slot.clientWidth, h = slot.clientHeight;
+    if (!w || !h) return;
+    slot.innerHTML = mapSvg(state.locations, { w: w, h: h });
     if (focused) { var again = slot.querySelector('[data-station="' + focused.getAttribute("data-station") + '"]'); if (again) again.focus(); }
   }
 
@@ -507,8 +524,8 @@
         '<div class="split"><section class="card" aria-labelledby="ch-h"><h2 id="ch-h">' + esc(t("chart_title")) + '</h2><p class="small mob-only">' + esc(t("chart_scroll")) + "</p>" +
         '<div class="chartscroll" id="chart-wrap" tabindex="0" role="group" aria-label="' + esc(t("chart_alt")) + '"><div class="chartbox"><canvas id="replay-chart" aria-label="' + esc(t("chart_alt")) + '" role="img"></canvas></div></div>' +
         legendHtml() + "</section>" + captionHtml(data, nights) + "</div>" +
-        "<h2>" + esc(t("nights_title")) + '</h2><div class="grid3">' + nights.map(nightCard).join("") +
-        '<details class="card span2 rulecard"><summary>' + esc(t("rule_title")) + '</summary><pre class="rule" lang="en">' + esc(data.rule) + "</pre></details></div></div></div>";
+        "<h2>" + esc(t("nights_title")) + '</h2><div class="grid3">' + nights.map(nightCard).join("") + "</div>" +
+        '<details class="card rulecard"><summary>' + esc(t("rule_title")) + '</summary><pre class="rule" lang="en">' + esc(data.rule) + "</pre></details></div></div>";
       loadChartLib().then(function () { if (token === state.token) drawChart(nights); }, function () { if (token === state.token) drawChart(nights); });
     }).catch(function () {
       if (token !== state.token) return;
@@ -596,8 +613,9 @@
   // First screen: what the model does well, read from /metrics, with the cost stated in the same row.
   function strengthsHtml(metrics) {
     var g = L.strengths(metrics);
-    function tile(label, value, sub, cls) {
-      return '<div class="tile' + (cls ? " " + cls : "") + '"><p class="tl">' + esc(label) + '</p><p class="tv">' + esc(value) + '</p><p class="ts">' + esc(sub) + "</p></div>";
+    function tile(label, value, sub, extra) {
+      return '<div class="tile"><p class="tl">' + esc(label) + '</p><p class="tv">' + esc(value) + '</p><p class="ts">' + esc(sub) + "</p>" +
+        (extra ? '<p class="ts ts2">' + esc(extra) + "</p>" : "") + "</div>";
     }
     // A tile with one row per level (model vs bias-corrected JMA); numbers are per level, never summed.
     function levelTile(label, pick, sub, cls) {
@@ -611,8 +629,8 @@
     var fewerAny = g.levels.some(function (lv) { return lv.caught.model < lv.caught.bias; });
     var caughtNote = fewerAll ? t("well_caught_fewer") : fewerAny ? t("well_caught_mixed") : t("well_caught_more");
     return '<section class="card" aria-labelledby="well-h"><h2 id="well-h">' + esc(t("well_title")) + '</h2><p class="small">' + esc(t("well_intro")) + '</p><div class="tiles">' +
-      tile(t("well_mae"), num(g.mae.model, 2) + " \u00B0C", f("well_mae_sub", { bias: num(g.mae.bias, 2), raw: num(g.mae.raw, 2) })) +
-      tile(t("well_brier"), f("well_levels", { n: g.brierBetter }), t("well_brier_sub")) +
+      tile(t("well_mae"), num(g.mae.model, 2) + " \u00B0C", f("well_mae_sub", { bias: num(g.mae.bias, 2), raw: num(g.mae.raw, 2) }), t("well_scope")) +
+      tile(t("well_brier"), f("well_levels", { n: g.brierBetter }), t("well_brier_sub"), t("well_scope")) +
       levelTile(t("well_fa"), function (lv) { return lv.falseAlarms; }, t("well_scope")) +
       levelTile(t("well_caught"), function (lv) { return lv.caught; }, t("well_scope") + " " + caughtNote, fewerAny ? "cost" : "") +
       "</div></section>";
@@ -670,13 +688,15 @@
 
   function renderAbout() {
     setBanner("");
+    // Two columns of about the same height: the story, audience and credits on the left, the diagram on the right,
+    // and the short "built by" card full width underneath.
     $("main").innerHTML = pageHead("about_title", "", false) + '<div class="wrap body fade"><div class="grid2 about">' +
       '<div class="stack"><section class="card"><p class="lead">' + esc(t("about_1")) + "</p><p style=\"margin-top:12px\">" + esc(t("about_2")) + "</p><p style=\"margin-top:12px\">" + esc(t("about_3")) + "</p></section>" +
       '<section class="card"><h3>' + esc(t("about_for_title")) + "</h3><p>" + esc(t("about_for")) + "</p></section>" +
-      '<section class="card"><h3>' + esc(t("about_credits_title")) + "</h3><ul class=\"limits\"><li>" + esc(t("cr_openmeteo")) + "</li><li>" + esc(t("cr_era5")) + "</li><li>" + esc(t("cr_noaa")) + "</li></ul></section>" +
-      '<section class="card"><p><strong>' + esc(t("built_by")) + "</strong></p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("draft_note")) + "</p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("not_official")) + "</p>" +
-      '<p class="small" id="about-model" style="margin-top:6px" hidden></p></section></div>' +
-      '<section class="card"><h3>' + esc(t("about_how_title")) + "</h3><p>" + esc(t("about_how")) + "</p>" + archSvg() + "</section>" +
+      '<section class="card"><h3>' + esc(t("about_credits_title")) + "</h3><ul class=\"limits\"><li>" + esc(t("cr_openmeteo")) + "</li><li>" + esc(t("cr_era5")) + "</li><li>" + esc(t("cr_noaa")) + "</li></ul></section></div>" +
+      '<div class="stack"><section class="card"><h3>' + esc(t("about_how_title")) + "</h3><p>" + esc(t("about_how")) + "</p>" + archSvg() + "</section></div>" +
+      '<section class="card span2"><p><strong>' + esc(t("built_by")) + "</strong></p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("draft_note")) + "</p><p class=\"small\" style=\"margin-top:6px\">" + esc(t("not_official")) + "</p>" +
+      '<p class="small" id="about-model" style="margin-top:6px" hidden></p></section>' +
       "</div></div>";
     // Small print: the model version, as reported with the selected place's forecast (nothing shown if it cannot be read).
     getForecast(state.station).then(function (res) {

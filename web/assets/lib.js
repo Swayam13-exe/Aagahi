@@ -101,13 +101,21 @@
   // Schematic map: an equirectangular projection of the stations' own latitude and longitude,
   // corrected by cos(latitude) so distances look right. No borders or tiles: positions only.
   // stations: [{id, latitude, longitude}]. Returns {w, h, points{id:{x,y}}, grid{lats,lons}, x(lon), y(lat), kmPerUnit}.
-  function mapLayout(stations, width, pad) {
+  // Schematic projection (equal scale in both directions, so the scale bar is true). With `aspect` (height / width of
+  // the space available) the extent is widened on one axis, centred, so the stations fill that space.
+  function mapLayout(stations, width, pad, aspect) {
     var lats = stations.map(function (s) { return s.latitude; }), lons = stations.map(function (s) { return s.longitude; });
     var la0 = Math.min.apply(null, lats) - pad, la1 = Math.max.apply(null, lats) + pad;
     var lo0 = Math.min.apply(null, lons) - pad, lo1 = Math.max.apply(null, lons) + pad;
     var k = Math.cos(((la0 + la1) / 2) * Math.PI / 180);
     var unit = width / ((lo1 - lo0) * k); // pixels per degree of latitude
     var height = Math.round((la1 - la0) * unit);
+    if (aspect) {
+      height = Math.round(width * aspect);
+      unit = Math.min(width / ((lo1 - lo0) * k), height / (la1 - la0));
+      var dLo = width / (k * unit) - (lo1 - lo0), dLa = height / unit - (la1 - la0);
+      lo0 -= dLo / 2; lo1 += dLo / 2; la0 -= dLa / 2; la1 += dLa / 2;
+    }
     var x = function (lon) { return Math.round((lon - lo0) * k * unit * 10) / 10; };
     var y = function (lat) { return Math.round((la1 - lat) * unit * 10) / 10; };
     var points = {};

@@ -88,7 +88,8 @@ a { color: var(--ink); }
 .mapcard h2 { color: var(--on-sky); font-size: 1.1rem; margin-bottom: 0; display: inline; margin-right: var(--s2); }
 .mapcard .hint { display: inline; }
 .mapcard .hint, .mapcard .note-map { font-size: .82rem; color: var(--on-sky-soft); }
-.map { width: 100%; height: auto; display: block; margin: var(--s2) auto; overflow: visible; }
+.map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+#map-slot { position: relative; flex: 1 1 auto; min-height: 26rem; margin: var(--s2) 0; }
 .map .grat { stroke: rgba(255, 255, 255, .16); stroke-width: 1; stroke-dasharray: 2 4; }
 .map .gl { fill: var(--on-sky-soft); font-size: 12px; font-family: var(--body); }
 .map .scale { stroke: var(--on-sky-soft); stroke-width: 2; }
@@ -272,7 +273,7 @@ tr.grp th { background: var(--page); font-size: .82rem; color: var(--ink); }
   .hero-right { display: flex; flex-direction: column; }
   .hero-right > .summary { flex: 1; display: flex; flex-direction: column; }
   .summary .audio { margin-top: auto; padding-top: var(--s4); }
-  .mapcard { display: block; }
+  .mapcard { display: flex; flex-direction: column; }
   .stations { display: none; }
   .place { font-size: 3.4rem; }
   .summary { padding: var(--s6); }
@@ -283,7 +284,7 @@ tr.grp th { background: var(--page); font-size: .82rem; color: var(--ink); }
   .span3 { grid-column: 1 / -1; }
   .pagehead h1 { font-size: 2.6rem; }
   .chartbox { width: 100%; height: 440px; }
-  .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  .split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--s5); align-items: stretch; }
 }
 main > .stack { max-width: 1200px; margin: 0 auto; padding: var(--s5) var(--s4) var(--s7); }
 
@@ -316,10 +317,11 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
 .pagehead .horizon { height: 72px; }
 .pagehead p + p { margin-top: var(--s1); }
 .tiles { display: grid; gap: var(--s3); margin-top: var(--s4); }
-.tile { border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s4); background: var(--page); }
+.tile { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s4); background: var(--page); }
 .tile .tl { font-size: .86rem; font-weight: 600; color: var(--text-soft); }
 .tile .tv { font-family: var(--display); font-stretch: 88%; font-weight: 700; font-size: 2.1rem; line-height: 1.15; color: var(--ink); margin-top: var(--s1); font-variant-numeric: tabular-nums; }
-.tile .ts { font-size: .86rem; color: var(--text); margin-top: var(--s1); }
+.tile .ts { font-size: .86rem; color: var(--text); margin-top: auto; padding-top: var(--s3); }
+.tile .ts2 { margin-top: 0; padding-top: var(--s2); color: var(--text-soft); }
 .tile .lv { list-style: none; margin: var(--s2) 0 0; padding: 0; }
 .tile .lv li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: 6px 0; border-top: 1px solid var(--line); font-size: .95rem; }
 .tile .lv li:first-child { border-top: 0; }
@@ -335,14 +337,22 @@ html:lang(gu) h1, html:lang(gu) h2, html:lang(gu) h3, html:lang(gu) h4, html:lan
   .limits-card .limits { columns: 2; column-gap: var(--s7); }
   .limits-card .limits li { break-inside: avoid; }
   .mob-only { display: none; }
-  .chartscroll { overflow: visible; border: 0; }
-  .chartbox { padding: 0; }
+  .split > .card:first-child { display: flex; flex-direction: column; }
+  .chartscroll { overflow: visible; border: 0; flex: 1 1 auto; display: flex; flex-direction: column; }
+  .chartbox { padding: 0; flex: 1 1 auto; min-height: 440px; height: auto; }
+  .grid3 > .night:last-child:nth-child(3n+1) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s6); align-content: start; }
+  .grid3 > .night:last-child:nth-child(3n+1) > .outs { grid-column: 2; grid-row: 1 / span 4; }
+  .grid3 > .night:last-child:nth-child(3n+1) > :not(.outs) { grid-column: 1; }
 }
 .limits-card .limits li { margin: 0 0 var(--s2); }
-.grid2.about { align-items: start; }
+.grid2.about { align-items: stretch; }
+.grid2.about > .stack { display: flex; flex-direction: column; }
+.grid2.about > .stack > * + * { margin-top: 0; }
+.grid2.about > .stack { gap: var(--s5); }
+.grid2.about > .stack > .card:last-child { flex: 1; }
 
 /* The rules card in the Replay grid: only as tall as its own content. */
-.rulecard { align-self: start; }
+.rulecard { align-self: start; margin-top: var(--s5); }
 
 /* Tonight details: two stacks of cards, each card only as tall as its content. */
 .dgrid { display: grid; gap: var(--s5); align-items: start; }
