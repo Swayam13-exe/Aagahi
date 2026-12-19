@@ -2,7 +2,7 @@
 
 Spoken words are in plain text. Values on the live site (scene 2, and the CloudWatch line in scene 4) are read off the screen at recording time: they stay fixed until the next 18:00 IST run, so check them against the screen before you record and never say a live number you cannot see. The Replay numbers and the accuracy figures are fixed and come from the repository's results files.
 
-Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 55 (plus about 6 s of Hindi audio), 3: 101, 4: 59, 5: 47, 6: 24; 309 in all, about 2:14 of speech plus 6 s of audio, so about 2:20 before the clicks between screens. Scenes 3 and 5 run about 4 s and 2 s over their windows at 2.3 words a second; the pauses absorb it, or read them a little faster (about 2.5 words a second).
+Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 63 (plus about 6 s of Hindi audio), 3: 101, 4: 59, 5: 47, 6: 36; 329 in all, about 2:23 of speech plus 6 s of audio, so about 2:29 before the clicks between screens. Scenes 3 and 5 run about 4 s and 2 s over their windows at 2.3 words a second; the pauses absorb it, or read them a little faster (about 2.5 words a second).
 
 ## 1. The problem (0:00 to 0:10, 10 s)
 
@@ -37,7 +37,7 @@ Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 55 (plus about
 
 "Aagahi: a warning that shows how far to trust it. Built solo on AWS with Claude Code; the Hindi and Gujarati text needs proofreading."
 
-Total: scenes end at 2:18; with about 10 s of pauses and clicks, about 2:28, which leaves about 17 s under the 2:45 limit.
+Total: scenes end at 2:30; with about 8 s of pauses and clicks, about 2:38, which leaves about 7 s under the 2:45 limit. If a dry run is over, read scenes 3 and 5 faster or trim words there, not scenes.
 
 ## Rules for every number you say
 
@@ -67,5 +67,6 @@ If a limit is asked about, the safe extra facts are: Bikaner Frost possible caug
 - [ ] No account ID or e-mail address on screen. The console's top-right menu shows the account: do not open it. Lambda, DynamoDB and Scheduler overview pages show ARNs that contain the account ID: scroll or zoom so those lines are off screen, or blur them in editing. Never open the SNS subscription page (it shows the e-mail address) or Billing.
 - [ ] Region shows Asia Pacific (Mumbai) ap-south-1 in each console tab.
 - [ ] Open the five console tabs in the order of scene 4 before you start.
+- [ ] Put the live URL at the top of the YouTube description.
 - [ ] Do a dry run with a timer; trim words, not scenes, if over 2:45.
 - [ ] After recording, watch the whole video once at full screen, looking only for an account ID, an e-mail address or a name you did not intend to show.
