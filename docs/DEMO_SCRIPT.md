@@ -1,8 +1,8 @@
-# Demo script (the recorded video runs 2:47)
+# Demo script (the recorded video runs 2:48; the official limit is under 3:00)
 
-Spoken words are in plain text. Values on the live site (scene 2, and the CloudWatch line in scene 4) are read off the screen at recording time: they stay fixed until the next 18:00 IST run, so check them against the screen before you record and never say a live number you cannot see. The Replay numbers and the accuracy figures are fixed and come from the repository's results files.
+Spoken words are in plain text. The values on the live site in scene 2 stay fixed until the next 18:00 IST run; never say a live number you cannot see on screen. The Replay numbers and the accuracy figures are fixed and come from the repository's results files.
 
-Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 63 (plus about 6 s of Hindi audio), 3: 101, 4: 59, 5: 47, 6: 36; 329 in all, about 2:23 of speech plus 6 s of audio, so about 2:29 before the clicks between screens; with about 9 s of clicks and pauses, about 2:38 in all. Scenes 3 and 5 run about 4 s and 2 s over their windows at 2.3 words a second; the pauses absorb it, or read them a little faster (about 2.5 words a second).
+Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 63 (plus about 6 s of Hindi audio), 3: 101, 4: 59, 5: 47, 6: 36; 329 in all, about 2:23 of speech plus 6 s of audio, so about 2:29 before the clicks between screens; the recorded video runs 2:48; the official limit is under 3:00. Scenes 3 and 5 run about 4 s and 2 s over their windows at 2.3 words a second; the pauses absorb it, or read them a little faster (about 2.5 words a second).
 
 ## 1. The problem (0:00 to 0:10, 10 s)
 
@@ -37,7 +37,7 @@ Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 63 (plus about
 
 "Aagahi tells mustard and cumin farmers how cold tomorrow's dawn will be, and how far to trust the warning. Built on AWS for Winter Hacks by team Cold Start. Open the link and try it today."
 
-Total: scenes end at 2:30; with about 8 s of pauses and clicks, about 2:38 (hard limit 2:45), which leaves about 7 s under the 2:45 limit. If a dry run is over, read scenes 3 and 5 faster or trim words there, not scenes.
+Total: scenes end at 2:30; the recorded video runs 2:48; the official limit is under 3:00.
 
 ## Rules for every number you say
 

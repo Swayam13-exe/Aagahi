@@ -1,6 +1,6 @@
 # Submission writeup
 
-Live: https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com · Code: this repository · Team Cold Start (solo)
+Live: https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com · Video: <YOUTUBE_URL> · Code: this repository · Team Cold Start (solo)
 
 ## Aagahi: a cold-night warning farmers can check before trusting
 
@@ -12,7 +12,7 @@ I report the weaknesses next to the strengths. Across the six places, with each 
 
 AWS runs all of it, with nothing on all day. Amazon EventBridge Scheduler starts an AWS Lambda container image (in Amazon ECR) that writes Amazon DynamoDB, makes Hindi and English audio with Amazon Polly (stored in private Amazon S3) and sends Amazon SNS alerts. Amazon API Gateway in front of a second Lambda serves the page and the data, and Amazon CloudWatch holds the run logs. CloudFront and Translate were blocked on my account, so I did not use them.
 
-I built it with Claude Code. The Hindi and Gujarati text is a Claude draft that no native speaker has checked yet. Data: Open-Meteo (CC BY 4.0), ERA5 (Copernicus) and NOAA.
+I built it with Claude Code, and used Claude Code with ffmpeg to edit the demo video; the narration is my own voice. The Hindi and Gujarati text is a Claude draft that no native speaker has checked yet. Data: Open-Meteo (CC BY 4.0), ERA5 (Copernicus) and NOAA.
 
 ## What the demo video must show
 
@@ -27,4 +27,4 @@ This is a checklist, not part of the form text.
 7. AWS console: the Scheduler schedule (18:00 Asia/Kolkata), the Lambda function (container image), DynamoDB items, and the CloudWatch log of a scheduled run, with no account ID or e-mail address visible.
 8. The limits said aloud, with each figure's scope and per-level numbers only.
 9. The AI tools used and the draft status of the Hindi and Gujarati text are stated in the writeup and the README, not in the video.
-10. A running time under 2 minutes 45 seconds.
+10. A running time under 3 minutes (the recorded video runs 2:48).

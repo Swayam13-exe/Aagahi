@@ -6,7 +6,7 @@
 
 Team Cold Start · WeMakeDevs × AWS Builder Center Winter Hacks 2026
 
-**Live: https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com**
+**[Live](https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com) · [Video](https://youtu.be/JquYlCnqU6g) · [Writeup](docs/SUBMISSION.md)**
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
