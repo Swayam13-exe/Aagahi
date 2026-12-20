@@ -1,6 +1,6 @@
 # Submission writeup
 
-Live: https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com · Video: <YOUTUBE_URL> · Code: this repository · Team Cold Start (solo)
+Live: https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com · Video: https://youtu.be/JquYlCnqU6g · Code: this repository · Team Cold Start (solo)
 
 ## Aagahi: a cold-night warning farmers can check before trusting
 
