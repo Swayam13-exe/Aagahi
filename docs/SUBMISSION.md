@@ -1,4 +1,4 @@
-# Submission writeup (draft)
+# Submission writeup
 
 Live: https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com · Code: this repository · Team Cold Start (solo)
 
@@ -26,5 +26,5 @@ This is a checklist, not part of the form text.
 6. Accuracy: the "What it does well" tiles with the Limits list directly beneath.
 7. AWS console: the Scheduler schedule (18:00 Asia/Kolkata), the Lambda function (container image), DynamoDB items, and the CloudWatch log of a scheduled run, with no account ID or e-mail address visible.
 8. The limits said aloud, with each figure's scope and per-level numbers only.
-9. A spoken mention of Claude Code and the Hindi and Gujarati text being a draft.
+9. The AI tools used and the draft status of the Hindi and Gujarati text are stated in the writeup and the README, not in the video.
 10. A running time under 2 minutes 45 seconds.

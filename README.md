@@ -19,6 +19,12 @@ Team Cold Start · WeMakeDevs × AWS Builder Center Winter Hacks 2026
 
 </div>
 
+## Quick start
+
+1. Try the live site, no setup needed: https://1uqqrlj7sl.execute-api.ap-south-1.amazonaws.com
+2. Install: `pip install -r requirements-dev.txt` then `pip install -e .` (see [Setup](#setup-powershell) for the virtual environment)
+3. Test: `pytest`
+
 ## What Aagahi is
 
 Every evening at 18:00 IST, Aagahi forecasts the next morning's lowest air temperature at six places (Churu, Bikaner, Jaisalmer, Jodhpur, Barmer and Deesa), with an honest 80% range and the chance of reaching each cold level. It turns that into a plain warning, gives short advice for mustard and cumin, speaks it in Hindi and English, and emails an alert when a level is warned. The text is in English, Hindi and Gujarati. Next to every warning it shows how well that warning has actually been tested at that place.
@@ -175,7 +181,7 @@ The pieces are in the architecture diagram above. If an input is missing, nothin
 pytest -q                                   # Python: model, features, serve parity, API, site files
 node --test tests/web/lib.test.mjs          # web helpers: map layout, evidence lines, strings in all three languages
 
-$env:AAGAHI_ACCOUNT_ID = "<your 12-digit AWS account id>"   # kept out of git; the scripts refuse to run on any other account
+$env:AAGAHI_ACCOUNT_ID = "<your 12-digit AWS account id>"   # kept out of the current files; the scripts refuse to run on any other account
 powershell -File scripts/deploy.ps1 -AlertEmail you@example.com   # full SAM deploy (profile coldstart, Docker running)
 powershell -File scripts/deploy_web.ps1     # only web/ or the API code changed: tests, then replace the API function's code (no alert email)
 powershell -File scripts/aws_evidence.ps1   # read-only: rewrites docs/aws_evidence.md

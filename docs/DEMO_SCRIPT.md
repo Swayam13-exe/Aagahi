@@ -1,4 +1,4 @@
-# Demo script (estimated about 2:38 with pauses, hard limit 2:45)
+# Demo script (the recorded video runs 2:47)
 
 Spoken words are in plain text. Values on the live site (scene 2, and the CloudWatch line in scene 4) are read off the screen at recording time: they stay fixed until the next 18:00 IST run, so check them against the screen before you record and never say a live number you cannot see. The Replay numbers and the accuracy figures are fixed and come from the repository's results files.
 
@@ -23,7 +23,7 @@ Pace: about 2.3 words a second. Spoken words per scene: 1: 23, 2: 63 (plus about
 
 *Screen: browser tabs prepared in this order. Keep every ARN line off screen (see the checklist).*
 
-"Nothing here runs all day. EventBridge Scheduler fires at 18:00 India time. It starts this Lambda, a container image. The forecast lands in DynamoDB, one item per place. And CloudWatch shows the scheduled run: [CONFIRM ON SCREEN: six written, none failed, or already issued]. Polly audio goes to a private S3 bucket, and an HTTP API serves the page."
+"Nothing here runs all day. EventBridge Scheduler fires at 18:00 India time. It starts this Lambda, a container image. The forecast lands in DynamoDB, one item per place. And CloudWatch shows the scheduled run at 18:00 on 19 December: six places written. Polly audio goes to a private S3 bucket, and an HTTP API serves the page."
 
 *Show, in order: Scheduler schedule (18:00, Asia/Kolkata), Lambda configuration (image, 1024 MB), DynamoDB items tab, CloudWatch log line with the scheduled run's start time.*
 
