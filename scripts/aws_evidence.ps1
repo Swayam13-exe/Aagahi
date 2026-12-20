@@ -211,7 +211,7 @@ if ($b -and $b.Budgets) {
         Line "- Budget ``$($x.BudgetName)``: limit $($x.BudgetLimit.Amount) $($x.BudgetLimit.Unit) ($($x.TimeUnit.ToLower())); actual spend **$($act.Amount) $($act.Unit)**$(if ($fc) { ", forecasted $($fc.Amount) $($fc.Unit)" })"
     }
     Line ""
-    Line "Billing data lags by up to a day, so 0.0 USD can mean 'not yet billed' as much as 'cheap'. Cost Explorer (grouped by service) gives the breakdown."
+    Line "AWS Budgets lags billing by up to a day, so 0.0 USD does not mean nothing was spent. The console's Cost and usage page is the source of truth for spend and remaining credits."
 } else { Line "(no budget returned)" }
 
 # ---------- problems ----------

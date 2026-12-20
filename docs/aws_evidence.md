@@ -124,3 +124,5 @@ REPORT Duration: 5369.09 ms Billed Duration: 11515 ms Memory Size: 1024 MB Max M
 - Budget `Winter Hacks Budget`: limit 60.0 USD (monthly); actual spend **0.0 USD**
 
 Billing data lags by up to a day, so 0.0 USD can mean 'not yet billed' as much as 'cheap'. Cost Explorer (grouped by service) gives the breakdown.
+
+AWS Budgets lags billing and showed 0.0 USD when this file was generated (19 Dec 2026, 22:18 IST). The Cost and usage console later showed $0.08 for December 2026 (Amazon Polly), with $159.92 credits remaining, on 20 Dec 2026 around 18:40 IST.

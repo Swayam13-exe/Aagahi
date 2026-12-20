@@ -69,7 +69,7 @@ flowchart LR
 | Lambda (zip, python3.12) | `aagahi-api`: the JSON routes, the web page and the audio redirects | Static files through the same function mean no CORS and one origin |
 | S3 (private bucket) | Only `audio/{hash}.mp3`; the API hands out 15-minute links | No public bucket |
 
-Not used, and why: CloudFront and Amazon Translate were refused on this account (a verification and a subscription error; see [DECISIONS](docs/DECISIONS.md)). The API Lambda serves the site instead, and the Hindi and Gujarati text was drafted by Claude. Typical cost is under $1 a month (the [AWS evidence](docs/aws_evidence.md) shows 0.0 USD billed so far; billing lags by up to a day).
+Not used, and why: CloudFront and Amazon Translate were refused on this account (a verification and a subscription error; see [DECISIONS](docs/DECISIONS.md)). The API Lambda serves the site instead, and the Hindi and Gujarati text was drafted by Claude. Cost so far is a few cents: the AWS console showed $0.08 for December 2026 on the evening of 20 December, all of it Amazon Polly (the other services showed $0.00). Billing data lags by up to a day, so the console is the source of truth.
 
 ## Headline results, and their limits
 
